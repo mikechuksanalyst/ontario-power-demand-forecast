@@ -21,7 +21,9 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("forecast", help="forecast the next seven days")
     sub.add_parser("score", help="score past forecasts against actual demand")
     sub.add_parser("publish", help="write the files the dashboard reads")
-    sub.add_parser("daily", help="the scheduled morning job")
+    daily = sub.add_parser("daily", help="the scheduled morning job")
+    daily.add_argument("--skip-if-done", action="store_true",
+                       help="do nothing if today's forecast already exists (used by the retry run)")
     sub.add_parser("weekly", help="the scheduled weekly retrain")
     args = parser.parse_args(argv)
 
@@ -35,7 +37,7 @@ def main(argv: list[str] | None = None) -> None:
         "score": pipeline.scorecard,
         "publish": lambda: (pipeline.publish_actuals(), pipeline.publish_peak_watch(),
                             pipeline.publish_insights())[-1],
-        "daily": pipeline.daily_job,
+        "daily": lambda: pipeline.daily_job(skip_if_done=args.skip_if_done),
         "weekly": pipeline.weekly_job,
     }
     result = commands[args.command]()

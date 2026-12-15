@@ -1,9 +1,12 @@
 name: Daily forecast
 
 # 14:00 UTC is 09:00 EST, after IESO posts its daily demand file at about 07:30 EST.
+# The 16:00 UTC run retries only if the first one failed, for example when a weather API
+# rate-limits the shared runner.
 on:
   schedule:
     - cron: "0 14 * * *"
+    - cron: "0 16 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -28,7 +31,12 @@ jobs:
       - name: Restore state from the data branch
         run: bash scripts/state.sh restore
       - name: Run the daily job
-        run: ontario-demand daily
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 16 * * *" ]; then
+            ontario-demand daily --skip-if-done
+          else
+            ontario-demand daily
+          fi
       - name: Save state to the data branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

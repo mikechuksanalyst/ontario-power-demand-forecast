@@ -105,10 +105,15 @@ def update_data(full: bool = False) -> dict:
     if full or not WEATHER_ARCHIVE_FILE.exists():
         archive = weather.fetch_archive(date(START_YEAR - 1, 12, 20), today)
     else:
-        old = pd.read_parquet(WEATHER_ARCHIVE_FILE)
-        start = (old.index.max() - pd.Timedelta(days=14)).date()
-        fresh = weather.fetch_archive(start, today)
-        archive = pd.concat([old[old.index < fresh.index.min()], fresh])
+        archive = pd.read_parquet(WEATHER_ARCHIVE_FILE)
+        start = (archive.index.max() - pd.Timedelta(days=14)).date()
+        try:
+            fresh = weather.fetch_archive(start, today)
+            archive = pd.concat([archive[archive.index < fresh.index.min()], fresh])
+        except Exception as exc:
+            # the forecast API below also returns the last two weeks, so the forecast can still
+            # run; the archive catches up on the next successful day
+            log.warning("Weather archive refresh failed, keeping the stored copy: %s", exc)
     last_demand = demand["timestamp"].max()
     archive = archive[archive.index <= last_demand + pd.Timedelta(days=1)]
     archive.to_parquet(WEATHER_ARCHIVE_FILE)
@@ -669,8 +674,14 @@ def weekly_job() -> dict:
     return info
 
 
-def daily_job() -> dict:
+def daily_job(skip_if_done: bool = False) -> dict:
     """What the scheduled workflow runs each morning."""
+    status_file = PUBLISHED_DIR / "status.json"
+    if skip_if_done and status_file.exists():
+        status = json.loads(status_file.read_text())
+        if str(status.get("issued_at", ""))[:10] == str(now_est().date()):
+            log.info("Today's forecast already exists, nothing to do")
+            return status
     update_data()
     forecast = make_forecast()
     scorecard()

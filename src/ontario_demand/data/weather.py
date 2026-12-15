@@ -17,6 +17,7 @@ interval is used.
 from __future__ import annotations
 
 import logging
+import time
 from datetime import date, timedelta
 
 import pandas as pd
@@ -101,7 +102,8 @@ def fetch_recent_and_forecast(past_days: int = 14, forecast_days: int = 9) -> pd
     return to_intervals(raw)
 
 
-def fetch_previous_runs(start: date, end: date, lead_days: tuple[int, ...] = (1,)) -> dict[int, pd.DataFrame]:
+def fetch_previous_runs(start: date, end: date, lead_days: tuple[int, ...] = (1,),
+                        chunk_days: int = 90, pause: float = 5.0) -> dict[int, pd.DataFrame]:
     """Archived forecasts at fixed lead times, returned as one frame per lead day.
 
     Each frame uses the same column names as the archive so it can drop straight into the
@@ -113,7 +115,7 @@ def fetch_previous_runs(start: date, end: date, lead_days: tuple[int, ...] = (1,
         frames = []
         chunk_start = start
         while chunk_start <= end:
-            chunk_end = min(chunk_start + timedelta(days=180), end)
+            chunk_end = min(chunk_start + timedelta(days=chunk_days), end)
             log.info("Previous-run weather, lead %d day(s), %s to %s", lead, chunk_start, chunk_end)
             frames.append(
                 _query(
@@ -124,6 +126,7 @@ def fetch_previous_runs(start: date, end: date, lead_days: tuple[int, ...] = (1,
                 )
             )
             chunk_start = chunk_end + timedelta(days=1)
+            time.sleep(pause)
         raw = pd.concat(frames)
         raw.columns = [c.replace(f"_previous_day{lead}", "") for c in raw.columns]
         results[lead] = to_intervals(raw)
