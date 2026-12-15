@@ -186,7 +186,7 @@ children.push(plain(
   `In a rolling backtest from ${date(N.honest_period.first)} to ${date(N.honest_period.last)}, with weather forecasts made about one day ahead, the model reached a mean absolute percentage error (MAPE) of ${f2(lgbm.mape)}%, against ${f2(bestNaive.mape)}% for the better of two naive baselines and ${f2(ridge.mape)}% for a ridge regression. ` +
   `Over the ${count(h2h.days_compared)} days for which IESO's archived day-ahead forecasts exist, the model recorded a MAPE of ${f2(mine.mape)}% against ${f2(ieso.mape)}% for IESO. ` +
   `The 80% prediction bands covered ${f1(bt.intervals.coverage)}% of actual hours. ` +
-  `A peak-risk screen for the Industrial Conservation Initiative (ICI) gave a day's warning of ${caught === totalTop ? "all " : ""}${count(caught)} of the ${count(totalTop)} peak days in the complete base periods of the backtest. ` +
+  `A peak-risk screen for the Industrial Conservation Initiative (ICI) gave a day's warning of ${caught === totalTop ? `all ${count(totalTop)}` : `${count(caught)} of the ${count(totalTop)}`} peak days in the complete base periods of the backtest. ` +
   `GitHub Actions runs the pipeline every morning, and a FastAPI and Plotly Dash application on Render publishes the forecasts, an accuracy scorecard and a JSON application programming interface (API).`,
   { para: { indent: { firstLine: 0 } } }));
 children.push(new Paragraph({ children: [...runs("*Keywords:* "), ...runs("load forecasting, Ontario, LightGBM, backtesting, prediction intervals, Industrial Conservation Initiative")],
@@ -205,7 +205,7 @@ children.push(body(
 // data
 children.push(h1("Data"));
 children.push(body(
-  `Table ${nextTable("sources")} lists the four sources. IESO publishes hourly demand in one comma-separated file per year, with each hour reported as an hour ending in EST throughout the year (IESO, n.d.-c). The project stores each value against the start of its interval, so hour ending 1 on a given day becomes the interval from 00:00 to 01:00 EST. The modelling window starts on January 1, 2010 and runs to ${date(N.data.last)}, a total of ${int(N.data.rows)} hours.`));
+  `Table ${nextTable("sources")} lists the four sources. IESO publishes hourly demand in one comma-separated file per year, with each value labelled by its hour ending (IESO, n.d.-c). IESO states these hours in EST throughout the year, with no daylight saving shift (IESO, n.d.-b). The project stores each value against the start of its interval, so hour ending 1 on a given day becomes the interval from 00:00 to 01:00 EST. The modelling window starts on January 1, 2010 and runs to ${date(N.data.last)}, a total of ${int(N.data.rows)} hours.`));
 children.push(...table("sources", "Data Sources Used in the Project",
   ["Source", "Content", "Use"],
   [
@@ -236,7 +236,7 @@ children.push(...figure("profiles", "Average Hourly Demand in Winter and Summer,
 
 children.push(h2("Temperature Response"));
 children.push(body(
-  `Figure ${nextFigure("temperature")} plots daily energy against the daily mean temperature of the six cities for ${int(t.days)} days from December 2022. The relationship forms a V. Daily energy reaches its lowest level when the six-city mean sits between ${t.lowest_band_start} °C and ${t.lowest_band_start + 2} °C. The hot side is much steeper. Between the 2 °C bands centred on 17 °C and 25 °C, mean daily energy rises by about ${f1(t.slope_hot_gwh_per_c)} gigawatt-hours (GWh) per degree. Between the bands centred on 11 °C and -9 °C it rises by only about ${f1(t.slope_cold_gwh_per_c)} GWh per degree of cooling. This asymmetry explains why the largest demand peaks fall on hot summer afternoons.`));
+  `Figure ${nextFigure("temperature")} plots daily energy against the daily mean temperature of the six cities for ${int(t.days)} days from December 2022. The relationship forms a V. Daily energy reaches its lowest level when the six-city mean sits between ${t.lowest_band_start} °C and ${t.lowest_band_start + 2} °C. The hot side is much steeper. Between the 2 °C bands centred on 17 °C and 25 °C, mean daily energy rises by about ${f1(t.slope_hot_gwh_per_c)} gigawatt-hours (GWh) per degree. Between the bands centred on 11 °C and -9 °C it rises by only about ${f1(t.slope_cold_gwh_per_c)} GWh per degree of cooling. This asymmetry helps explain why the largest demand peaks fall on hot summer afternoons.`));
 children.push(...figure("temperature", "Daily Ontario Demand Against Daily Mean Temperature", FIG("eda_temperature_response"), 6.0,
   "Each point is one day from December 2022 to December 2026. The black line joins the mean of each 2 °C band. Temperature is the mean of Toronto, Ottawa, London, Windsor, Sudbury and Thunder Bay."));
 
@@ -301,7 +301,7 @@ children.push(body(
 children.push(...figure("months", "Day-Ahead Error by Calendar Month", FIG("eval_error_by_month"), 5.6,
   "MAPE of the LightGBM forecast with archived weather forecasts."));
 children.push(body(
-  `Figure ${nextFigure("week")} shows the week around the highest-demand day in the backtest, ${date(N.peak_week.peak_day)}, when demand reached ${int(N.peak_week.actual_peak)} MW. The model's forecast peak for that day was ${int(N.peak_week.forecast_at_peak_day)} MW, and its MAPE across the week was ${f2(N.peak_week.mape)}%.`));
+  `Figure ${nextFigure("week")} shows the week around the highest-demand day in the backtest, ${date(N.peak_week.peak_day)}, when demand reached ${int(N.peak_week.actual_peak)} MW. The model's forecast peak for that day was ${int(N.peak_week.forecast_at_peak_day)} MW, ${f1((1 - N.peak_week.forecast_at_peak_day / N.peak_week.actual_peak) * 100)}% below the actual peak, and its MAPE across the week was ${f2(N.peak_week.mape)}%. The model anticipated the jump in demand but not its full height, a pattern consistent with the summer weakness in Figure ${figures.months}.`));
 children.push(...figure("week", "Actual Demand and Day-Ahead Forecast Around the Highest-Demand Day", FIG("eval_peak_week"), 6.2,
   "The shaded area marks the 80% prediction band."));
 
@@ -337,7 +337,7 @@ children.push(...figure("importance", "Fifteen Most Influential Inputs to the Da
 
 children.push(h2("Peak-Risk Screen"));
 children.push(body(
-  `Table ${nextTable("alerts")} replays the day-ahead peak alerts through each ICI base period in the backtest. In the ${count(alertsDone.length)} complete periods with a full year of scores, the screen flagged ${caught === totalTop ? "all " : ""}${count(caught)} of the ${count(totalTop)} peak days and raised ${int(alertDays)} alerts across ${int(scoredDays)} scored days. That works out to an average of ${f1(alertDays / Math.max(alertsDone.length, 1))} alert days per base period.`));
+  `Table ${nextTable("alerts")} replays the day-ahead peak alerts through each ICI base period in the backtest. In the ${count(alertsDone.length)} complete periods with a full year of scores, the screen flagged ${caught === totalTop ? `all ${count(totalTop)}` : `${count(caught)} of the ${count(totalTop)}`} peak days and raised ${int(alertDays)} alerts across ${int(scoredDays)} scored days. That works out to about ${int(alertDays / Math.max(alertsDone.length, 1))} alert days per base period.`));
 children.push(...table("alerts", "Replay of Day-Ahead Peak Alerts in the Backtest",
   ["Base period", "Days scored", "Top-five days", "Top-five days flagged", "Alert days"],
   (N.peak_alerts || []).map((a) => [periodLabel(a.base_period) + (a.complete ? "" : " (open)"), a.days_scored, a.top5_days_in_sample, a.top5_days_alerted, a.alert_days]),
@@ -355,7 +355,7 @@ children.push(body(
 // discussion
 children.push(h1("Discussion"));
 children.push(body(
-  `The results support three conclusions. First, a carefully set up gradient boosting model on public data forecasts Ontario's demand one day ahead with an error of about ${f1(lgbm.mape)}%. The ratio target and the recent-shape inputs did more for accuracy than any change to the algorithm. Second, weather forecast error accounts for a noticeable part of the remaining error, ${f2(lgbm.mape - lgbmObs.mape)} percentage points on average and more in summer, which marks better weather input as the most promising next step. Third, ${modelBetter ? "the model matched and slightly beat IESO's day-ahead forecast over the comparison period" : "IESO's own forecast remains slightly more accurate over the comparison period"}, a fair result for a model built only from public data.`));
+  `The results support three conclusions. First, a carefully set up gradient boosting model on public data forecasts Ontario's demand one day ahead with an error of about ${f1(lgbm.mape)}%. During development the largest gain came from the level-free inputs, the recent-shape inputs and the recency weights, which together cut the error of a one-year holdout from 2.44% to 2.14%. Second, weather forecast error accounts for a noticeable part of the remaining error, ${f2(lgbm.mape - lgbmObs.mape)} percentage points on average and more in summer, which marks better weather input as the most promising next step. Third, ${modelBetter ? "the model matched and slightly beat IESO's day-ahead forecast over the comparison period" : "IESO's own forecast remains slightly more accurate over the comparison period"}, a fair result for a model built only from public data.`));
 children.push(body(
   "The work has clear limitations. Six city weather feeds stand in for the whole province. The model cannot see outages, large industrial schedules or demand response. The comparison with IESO spans less than two months. The peak-risk estimate assumes that recent errors describe future errors, and a hot summer with unusual forecast misses would test that assumption. Finally, the archived weather forecasts approximate the issue time, because the previous-runs service stores forecasts at fixed offsets of whole days."));
 
