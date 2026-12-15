@@ -7,6 +7,7 @@ import io
 import pandas as pd
 from a2wsgi import WSGIMiddleware
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import StreamingResponse
 
 from ontario_demand import __version__
@@ -85,6 +86,9 @@ def peak_watch() -> dict:
     """Highest hours of the current ICI base period and the five peaks of the previous one."""
     return _load(ds.peak_watch)
 
+
+# Dash's scripts and layout are about 5 MB as plain text and compress to roughly a quarter of that.
+api.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=6)
 
 dash_app = create_dash()
 api.mount("/", WSGIMiddleware(dash_app.server))

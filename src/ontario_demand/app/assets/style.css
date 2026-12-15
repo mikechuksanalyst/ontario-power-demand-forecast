@@ -140,7 +140,9 @@ a:focus-visible, .tab:focus-visible { outline: 2px solid var(--model-dark); outl
 .day-strip {
   display: grid; grid-template-columns: repeat(7, minmax(132px, 1fr)); gap: 12px;
   margin-top: 24px; overflow-x: auto; padding-bottom: 4px;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
 }
+.day-card { scroll-snap-align: start; }
 .day-card {
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px;
 }
@@ -228,7 +230,13 @@ a:focus-visible, .tab:focus-visible { outline: 2px solid var(--model-dark); outl
 }
 @media (max-width: 640px) {
   .hero-inner, .main, .footer { padding-left: 16px; padding-right: 16px; }
-  .tabs { overflow-x: auto; }
+  .tabs { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap !important;
+          -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto !important; padding-right: 4px !important; }
+  .dash-table-container .dash-spreadsheet-container td,
+  .dash-table-container .dash-spreadsheet-container th { padding: 8px 10px !important; font-size: 13px !important; }
   .hero-number { font-size: 68px; }
   .tab { margin-right: 18px; font-size: 14px; }
   .footer-links a { margin: 0 18px 0 0; }
@@ -237,3 +245,6 @@ a:focus-visible, .tab:focus-visible { outline: 2px solid var(--model-dark); outl
   .live-dot { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Charts never zoom or pan, so a swipe across one scrolls the page and a tap shows the tooltip. */
+.js-plotly-plot .draglayer, .js-plotly-plot .nsewdrag { touch-action: pan-y pinch-zoom; cursor: default !important; }

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import re
+import time
+
 import pandas as pd
 from dash import Dash, dash_table, dcc, html
 
@@ -49,8 +52,8 @@ def _pct(p) -> str:
 def graph(fig, cls: str = "") -> dcc.Graph:
     # a fixed container height keeps responsive figures from collapsing or overflowing
     height = fig.layout.height or 300
-    return dcc.Graph(figure=fig, config=charts.CONFIG, className=f"graph {cls}".strip(),
-                     style={"height": f"{height}px"})
+    return dcc.Graph(figure=charts.lock(fig), config=charts.CONFIG, responsive=True,
+                     className=f"graph {cls}".strip(), style={"height": f"{height}px"})
 
 
 def panel(title: str, figure, caption: str, note: str = "", wide: bool = False) -> html.Section:
@@ -63,6 +66,15 @@ def panel(title: str, figure, caption: str, note: str = "", wide: bool = False) 
     ], className="panel wide" if wide else "panel")
 
 
+def _period(text: str) -> str:
+    """'01 May 2025 to 30 Apr 2026' becomes 'May 2025 to April 2026'."""
+    m = re.fullmatch(r"\d{2} (\w{3}) (\d{4}) to \d{2} (\w{3}) (\d{4})", str(text).strip())
+    if not m:
+        return str(text)
+    full = {"May": "May", "Apr": "April"}
+    return f"{full.get(m[1], m[1])} {m[2]} to {full.get(m[3], m[3])} {m[4]}"
+
+
 def data_table(frame: pd.DataFrame, numeric: tuple[str, ...] = ()) -> dash_table.DataTable:
     return dash_table.DataTable(
         data=frame.to_dict("records"),
@@ -73,9 +85,9 @@ def data_table(frame: pd.DataFrame, numeric: tuple[str, ...] = ()) -> dash_table
         style_header={"fontWeight": 600, "backgroundColor": "#f6f8fb", "border": "none",
                       "borderBottom": "1px solid #dde3ea", "color": charts.INK,
                       "fontFamily": charts.FONT, "fontSize": 13},
-        style_cell={"fontFamily": charts.FONT, "fontSize": 14, "padding": "9px 14px",
+        style_cell={"fontFamily": charts.FONT, "fontSize": 14, "padding": "9px 12px",
                     "textAlign": "left", "border": "none", "borderBottom": "1px solid #edf1f5",
-                    "color": charts.INK, "whiteSpace": "normal", "height": "auto"},
+                    "color": charts.INK, "whiteSpace": "nowrap", "height": "auto"},
         style_cell_conditional=[{"if": {"column_id": c}, "textAlign": "right"} for c in numeric],
     )
 
@@ -287,30 +299,34 @@ def peaks_tab() -> html.Div:
 
     prev = pd.DataFrame(pw["previous_top5"])
     pts = pd.to_datetime(prev["timestamp"])
-    prev_table = pd.DataFrame({"Rank": prev["rank"], "Date": pts.dt.strftime("%a %d %b %Y"),
-                               "Hour ending (EST)": pts.dt.hour + 1,
-                               "Ontario demand (MW)": prev["mw"].map("{:,}".format)})
+    prev_table = pd.DataFrame({"Rank": prev["rank"], "Date": pts.dt.strftime("%a %d %b"),
+                               "Hour ending": pts.dt.hour + 1,
+                               "Demand (MW)": prev["mw"].map("{:,}".format)})
     grid = [
-        panel(f"The highest daily peaks so far, {pw['base_period']}", ladder,
+        panel(f"The highest daily peaks so far, {_period(pw['base_period'])}", ladder,
               "Figure 7. The ten highest daily peaks of the current base period, with the five that count "
               "in blue, against the highest forecast peak of the next three days and its 80% band.",
               "Hours follow IESO's hour-ending convention, so they match the IESO Peak Tracker. IESO "
               "confirms the official hours after each base period closes.", wide=True),
-        table_panel(f"The five peak days of {pw['previous_period']}", prev_table,
-                    "Table 1. Daily peaks from IESO's published hourly demand.",
-                    numeric=("Hour ending (EST)", "Ontario demand (MW)")),
+        table_panel(f"The five peak days of {_period(pw['previous_period'])}", prev_table,
+                    "Table 1. Daily peaks from IESO's published hourly demand. Hours end in "
+                    "Eastern Standard Time.",
+                    numeric=("Hour ending", "Demand (MW)")),
     ]
     alerts = ins.get("peak_alerts")
     if alerts:
         a = pd.DataFrame(alerts).rename(columns={
-            "base_period": "Base period", "days_scored": "Days scored",
-            "top5_days_in_sample": "Peak days", "top5_days_alerted": "Peak days flagged",
-            "alert_days": "Alert days"})
-        a = a[["Base period", "Days scored", "Peak days", "Peak days flagged", "Alert days"]]
+            "base_period": "Base period", "days_scored": "Scored",
+            "top5_days_in_sample": "Peaks", "top5_days_alerted": "Flagged",
+            "alert_days": "Alerts"})
+        a = a[["Base period", "Scored", "Peaks", "Flagged", "Alerts"]]
+        a["Base period"] = a["Base period"].map(_period)
         grid.append(table_panel(
             "The alert caught every peak day in complete base periods", a,
-            "Table 2. Replay of the day-ahead alert in the backtest. " + ins.get("peak_alert_note", ""),
-            numeric=("Days scored", "Peak days", "Peak days flagged", "Alert days")))
+            "Table 2. Replay of the day-ahead alert in the backtest. Scored counts days with a risk "
+            "score, Peaks the five peak days, Flagged the peak days that drew an alert and Alerts every "
+            "alert day. " + ins.get("peak_alert_note", ""),
+            numeric=("Scored", "Peaks", "Flagged", "Alerts")))
     return html.Div([
         html.P("Class A customers in the Industrial Conservation Initiative (ICI) pay the Global "
                "Adjustment by their share of the five highest demand hours of each May to April base "
@@ -401,7 +417,18 @@ def _safe(builder):
                         "The next scheduled run will refresh it.", className="error")
 
 
+_LAYOUT_CACHE: dict = {"at": 0.0, "layout": None}
+LAYOUT_TTL = 300  # seconds; published files change once a day, so rebuilding every visit wastes time
+
+
 def serve_layout() -> html.Div:
+    now = time.monotonic()
+    if _LAYOUT_CACHE["layout"] is None or now - _LAYOUT_CACHE["at"] > LAYOUT_TTL:
+        _LAYOUT_CACHE.update(layout=build_layout(), at=now)
+    return _LAYOUT_CACHE["layout"]
+
+
+def build_layout() -> html.Div:
     tab = dict(className="tab", selected_className="tab-selected")
     return html.Div([
         _safe(hero),

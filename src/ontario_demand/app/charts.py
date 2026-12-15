@@ -37,7 +37,22 @@ BLUES = [[0.0, "#f1f6fd"], [0.2, "#cfe0f8"], [0.4, "#9cc1f1"], [0.6, "#5b97e4"],
 
 FONT = "IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif"
 DISPLAY = "Barlow Semi Condensed, IBM Plex Sans, Arial Narrow, sans-serif"
-CONFIG = {"displaylogo": False, "displayModeBar": False, "responsive": True}
+# Charts are read, never zoomed. Plotly's default drag mode is box zoom, and with the mode bar hidden a
+# tap that moves a few pixels on a phone zoomed into an empty sliver with no way back. Locking the axes and
+# turning off drag, double click and scroll zoom keeps every chart where it is while tap tooltips still work.
+CONFIG = {"displaylogo": False, "displayModeBar": False, "responsive": True, "scrollZoom": False,
+          "doubleClick": False, "showTips": False, "showAxisDragHandles": False}
+
+
+def lock(fig: go.Figure) -> go.Figure:
+    """Freeze every axis and disable dragging so taps and swipes cannot zoom or pan the chart."""
+    fig.update_layout(dragmode=False, clickmode="none")
+    fig.update_xaxes(fixedrange=True)
+    fig.update_yaxes(fixedrange=True)
+    for trace in fig.data:
+        if trace.type == "heatmap":
+            trace.update(hoverongaps=False)
+    return fig
 
 
 def _base(fig: go.Figure, height: int, dark: bool = False, y_title: str = "") -> go.Figure:
@@ -111,9 +126,11 @@ def hero_chart(actuals: pd.DataFrame, today: pd.DataFrame, day1: pd.DataFrame,
     if ieso is not None and len(ieso.dropna()):
         li = ieso.dropna().iloc[-1]
         _label(fig, li["timestamp"], li["ieso_forecast"], "IESO", IESO_DARK, yshift=9, bold=True)
-    first_today = today.iloc[0]
-    _label(fig, first_today["timestamp"] + pd.Timedelta(hours=7), float(today["forecast"].iloc[7]),
-           "Today, forecast", MODEL_DARK, yshift=-14, size=11)
+    # label today's dotted line under its overnight low, where it never touches the line itself
+    low = today.loc[today["forecast"].idxmin()]
+    fig.add_annotation(x=low["timestamp"], y=float(low["forecast"]), text="Today, forecast",
+                       showarrow=False, xanchor="left", yanchor="top", xshift=4, yshift=-6,
+                       font=dict(family=FONT, size=11, color=MODEL_DARK))
 
     # boundary between published actuals and forecasts
     boundary = today["timestamp"].min()
@@ -124,7 +141,7 @@ def hero_chart(actuals: pd.DataFrame, today: pd.DataFrame, day1: pd.DataFrame,
                        xanchor="left", xshift=6, yanchor="bottom", font=dict(size=11, color=NIGHT_INK_2))
     fig = _base(fig, 360, dark=True)
     fig.update_xaxes(dtick=24 * 3600 * 1000, tickformat="%a %d", tickangle=0, ticklabelmode="period",
-                     showgrid=True, gridcolor=NIGHT_GRID,
+                     showgrid=True, gridcolor=NIGHT_GRID, hoverformat="%a %d %b, %H:00",
                      range=[start, day1["timestamp"].max() + pd.Timedelta(hours=1)])
     fig.update_layout(margin=dict(l=4, r=46, t=26, b=4))
     return fig
@@ -158,16 +175,19 @@ def outlook_chart(hourly: pd.DataFrame) -> go.Figure:
                              hovertemplate="Model %{y:,.0f} MW<extra></extra>"))
     days = h.groupby(h["timestamp"].dt.normalize())
     peaks = h.loc[days["forecast"].idxmax()]
-    fig.add_trace(go.Scatter(x=peaks["timestamp"], y=peaks["upper"], mode="text",
+    # alternate label heights so neighbouring peaks never collide on a narrow phone screen
+    span = h["upper"].max() - h["lower"].min()
+    label_y = peaks["upper"].to_numpy() + [span * 0.15 * (i % 2) for i in range(len(peaks))]
+    fig.add_trace(go.Scatter(x=peaks["timestamp"], y=label_y, mode="text", cliponaxis=False,
                              text=[f"{v:,.0f}" for v in peaks["forecast"]], textposition="top center",
                              textfont=dict(family=DISPLAY, size=13, color=INK), hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=peaks["timestamp"], y=peaks["forecast"], mode="markers",
                              marker=dict(size=8, color=MODEL, line=dict(color=SURFACE, width=2)),
                              hoverinfo="skip"))
     fig = _base(fig, 300, y_title="MW")
-    fig.update_xaxes(dtick=24 * 3600 * 1000, tickformat="%a %d %b", ticklabelmode="period",
-                     showgrid=True, gridcolor=GRID)
-    fig.update_yaxes(range=[h["lower"].min() * 0.97, h["upper"].max() * 1.06])
+    fig.update_xaxes(dtick=24 * 3600 * 1000, tickformat="%a", tickangle=0, ticklabelmode="period",
+                     showgrid=True, gridcolor=GRID, hoverformat="%a %d %b, %H:00")
+    fig.update_yaxes(range=[h["lower"].min() * 0.97, h["upper"].max() + span * 0.3])
     return fig
 
 
@@ -225,19 +245,28 @@ def coverage_chart(coverage: list[float]) -> go.Figure:
     return fig
 
 
+def _names_above(fig: go.Figure, names, highlight=None, size: int = 12) -> None:
+    """Write each bar's name above it, left aligned, so long names never squeeze the bars on a phone."""
+    for i, name in enumerate(names):
+        strong = highlight is not None and highlight[i]
+        fig.add_annotation(x=0, y=i + 0.24, text=name, showarrow=False, xanchor="left", yanchor="bottom",
+                           font=dict(family=FONT, size=size, color=INK if strong else INK_2))
+
+
 def model_bars(models: list[dict]) -> go.Figure:
-    m = pd.DataFrame(models).sort_values("mape", ascending=False)
+    # names sit above their bars, so long model names fit on a phone without squeezing the bars
+    m = pd.DataFrame(models).sort_values("mape", ascending=False).reset_index(drop=True)
     colours = [MODEL if mod == "lgbm" else MUTED for mod in m["model"]]
-    fig = go.Figure(go.Bar(x=m["mape"], y=m["label"], orientation="h",
-                           marker=dict(color=colours, cornerradius=3),
+    fig = go.Figure(go.Bar(x=m["mape"], y=m.index, orientation="h", width=0.42,
+                           marker=dict(color=colours, cornerradius=3), customdata=m["label"],
                            text=[f"{v:.2f}%" for v in m["mape"]], textposition="outside",
                            textfont=dict(family=DISPLAY, size=14, color=INK),
-                           hovertemplate="%{y}: %{x:.2f}%<extra></extra>", cliponaxis=False))
-    fig = _base(fig, 280)
-    fig.update_xaxes(visible=False, range=[0, m["mape"].max() * 1.18])
-    fig.update_yaxes(gridcolor="rgba(0,0,0,0)", tickformat="", ticksuffix="  ",
-                     tickfont=dict(color=INK, size=12))
-    fig.update_layout(hovermode="closest", bargap=0.35)
+                           hovertemplate="%{customdata}: %{x:.2f}%<extra></extra>", cliponaxis=False))
+    _names_above(fig, m["label"], highlight=list(m["model"] == "lgbm"))
+    fig = _base(fig, 330)
+    fig.update_xaxes(visible=False, range=[0, m["mape"].max() * 1.2])
+    fig.update_yaxes(visible=False, range=[-0.5, len(m) - 0.2])
+    fig.update_layout(hovermode="closest", margin=dict(l=4, r=8, t=4, b=4))
     return fig
 
 
@@ -278,7 +307,7 @@ def peak_ladder(top: pd.DataFrame, threshold: float | None, forecast_peak: float
     if threshold:
         fig.add_vline(x=threshold, line=dict(color=INK, width=1.4, dash="dot"))
         fig.add_annotation(x=threshold, y=1.0, yref="paper", text=f"Fifth peak {threshold:,.0f} MW",
-                           showarrow=False, xanchor="center", yanchor="bottom",
+                           showarrow=False, xanchor="right", yanchor="bottom", xshift=-4,
                            font=dict(size=11, color=INK))
     if forecast_peak:
         band = forecast_band or (forecast_peak, forecast_peak)
@@ -289,7 +318,8 @@ def peak_ladder(top: pd.DataFrame, threshold: float | None, forecast_peak: float
                          arrayminus=[forecast_peak - band[0]], color=IESO, thickness=2, width=7),
             hovertemplate="Forecast peak %{x:,.0f} MW<extra></extra>"))
     fig = _base(fig, 440)
-    fig.update_xaxes(range=[lo, t["mw"].max() * 1.02], tickformat=",", showgrid=True, gridcolor=GRID,
+    fig.update_xaxes(range=[lo, t["mw"].max() * 1.02], tickformat="~s", showgrid=True, gridcolor=GRID,
+                     nticks=5, tickangle=0,
                      title=dict(text="Daily peak (MW)", font=dict(size=11)))
     fig.update_yaxes(gridcolor="rgba(0,0,0,0)", tickformat="", ticksuffix="  ",
                      tickfont=dict(color=INK, size=12),
@@ -313,7 +343,7 @@ def demand_heatmap(data: dict) -> go.Figure:
     fig = _base(fig, 360)
     fig.update_yaxes(autorange="reversed", dtick=6, tickformat="", gridcolor="rgba(0,0,0,0)",
                      title=dict(text="Hour starting (EST)", font=dict(size=11)))
-    fig.update_xaxes(tickformat="%b %Y", dtick="M2")
+    fig.update_xaxes(tickformat="%b<br>%Y", dtick="M2", tickangle=0)
     fig.update_layout(hovermode="closest")
     return fig
 
@@ -383,15 +413,15 @@ def shape_chart(shapes: dict) -> go.Figure:
 
 
 def importance_chart(importance: list[dict]) -> go.Figure:
-    imp = pd.DataFrame(importance).sort_values("share")
-    fig = go.Figure(go.Bar(x=imp["share"], y=imp["label"], orientation="h",
-                           marker=dict(color=MODEL, cornerradius=3),
+    imp = pd.DataFrame(importance).sort_values("share").reset_index(drop=True)
+    fig = go.Figure(go.Bar(x=imp["share"], y=imp.index, orientation="h", width=0.4,
+                           marker=dict(color=MODEL, cornerradius=3), customdata=imp["label"],
                            text=[f"{v:.1f}%" for v in imp["share"]], textposition="outside",
                            textfont=dict(size=11, color=INK_2), cliponaxis=False,
-                           hovertemplate="%{y}: %{x:.1f}% of total gain<extra></extra>"))
-    fig = _base(fig, 440)
-    fig.update_xaxes(visible=False, range=[0, imp["share"].max() * 1.2])
-    fig.update_yaxes(gridcolor="rgba(0,0,0,0)", tickformat="", ticksuffix="  ",
-                     tickfont=dict(color=INK, size=12))
-    fig.update_layout(hovermode="closest", bargap=0.3)
+                           hovertemplate="%{customdata}: %{x:.1f}% of total gain<extra></extra>"))
+    _names_above(fig, imp["label"], highlight=[True] * len(imp))
+    fig = _base(fig, 34 * len(imp) + 20)
+    fig.update_xaxes(visible=False, range=[0, imp["share"].max() * 1.15])
+    fig.update_yaxes(visible=False, range=[-0.5, len(imp) - 0.2])
+    fig.update_layout(hovermode="closest", margin=dict(l=4, r=8, t=4, b=4))
     return fig
