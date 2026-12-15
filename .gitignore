@@ -10,5 +10,5 @@ build/
 dist/
 
 # pipeline state lives on the data branch
-data/
-models/
+/data/
+/models/
