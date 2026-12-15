@@ -314,9 +314,18 @@ def serve_layout() -> html.Div:
                     selected_className="tab-selected"),
         ], className="tabs"),
         html.Footer([
-            "Built by Michael Chukwudi. ",
-            html.A("GitHub", href=GITHUB_URL), " ",
-            html.A("LinkedIn", href="https://www.linkedin.com/in/chuksmike321"),
+            html.Div([
+                "Demand data from the ",
+                html.A("IESO public reports", href="https://reports-public.ieso.ca/public/"),
+                ". ",
+                html.A("Weather data by Open-Meteo.com", href="https://open-meteo.com/"),
+                ", licensed under CC BY 4.0.",
+            ]),
+            html.Div([
+                "Built by Michael Chukwudi. ",
+                html.A("GitHub", href=GITHUB_URL), " ",
+                html.A("LinkedIn", href="https://www.linkedin.com/in/chuksmike321"),
+            ]),
         ], className="footer"),
     ], className="page")
 
