@@ -162,7 +162,7 @@ bands.T
     md("""
 Figure 3 plots each day's energy against its mean temperature across the six weather cities, and Table 5 averages it in 2 °C bands.
 The relationship forms a V. Daily energy bottoms out when the six-city mean sits between about
-10 °C and 12 °C and rises on both sides. The hot side is much steeper. Between the bands centred
+10 °C and 14 °C and rises on both sides. The hot side is much steeper. Between the bands centred
 on 17 °C and 25 °C, mean daily energy climbs by roughly 15 gigawatt-hours (GWh) per degree, while
 between the bands centred on 11 °C and -9 °C it climbs by roughly 4 GWh per degree of cooling. Temperature therefore enters
 the model in several forms: the hourly value, heating and cooling degree hours, the daily high
@@ -217,7 +217,7 @@ dashboard.
 * Demand dipped through the 2010s and has grown quickly since 2023, so a model trained on raw
   megawatts would underpredict recent years.
 * Winter and summer days have different shapes and peak hours.
-* Temperature drives demand in a V shape, with the lowest daily energy at about 10 °C to 12 °C.
+* Temperature drives demand in a V shape, with the lowest daily energy between about 10 °C and 14 °C.
 * The overnight share of demand has risen and the midday share has fallen since 2012.
 * ICI peak days fall on hot summer afternoons, with one counted hour per day.
 """),

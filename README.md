@@ -96,7 +96,7 @@ of a one-year development holdout from 2.44% to 2.14%.
 * Annual demand fell from 142.2 TWh in 2010 to 132.1 TWh in 2017, then rose to 145.6 TWh in 2025.
   The highest hour since 2010 came on 14 July 2026 at 25,646 MW.
 * Demand follows temperature in a V shape with its lowest point at a six-city mean of about
-  10 °C to 12 °C. The hot side is about three and a half times steeper than the cold side, which is why the
+  10 °C to 14 °C. The hot side is about three and a half times steeper than the cold side, which is why the
   biggest peaks land on summer afternoons.
 * Weekends run about 6% below weekdays and statutory holidays about 8% below.
 * Every ICI peak day since May 2022 fell between June and September.

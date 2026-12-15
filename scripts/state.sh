@@ -15,7 +15,7 @@ case "${1:-}" in
   restore)
     if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
       git fetch --depth 1 origin "$BRANCH"
-      git --work-tree="$STATE_DIR" checkout "origin/$BRANCH" -- .
+      git --work-tree="$STATE_DIR" checkout FETCH_HEAD -- .
       mkdir -p data models
       cp -a "$STATE_DIR/data/." data/ 2>/dev/null || true
       cp -a "$STATE_DIR/models/." models/ 2>/dev/null || true

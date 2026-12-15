@@ -58,7 +58,8 @@ def main() -> dict:
     daily = daily[(daily["hours"] == 24) & (daily.index >= "2022-12-01")]
     bands = daily.groupby((daily["temp"] // 2) * 2)["gwh"].mean()
     n["temperature"] = {
-        "lowest_band_start": float(bands.idxmin()),
+        "lowest_band_start": float(bands[bands <= bands.min() * 1.01].index.min()),
+        "lowest_band_end": float(bands[bands <= bands.min() * 1.01].index.max()) + 2,
         "slope_hot_gwh_per_c": round((bands.loc[24] - bands.loc[16]) / 8, 1),
         "slope_cold_gwh_per_c": round((bands.loc[-10] - bands.loc[10]) / 20, 1),
         "days": int(len(daily)),

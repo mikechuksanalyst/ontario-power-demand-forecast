@@ -225,6 +225,12 @@ def make_forecast() -> dict:
     hourly["issue_day"] = issue_day
     hourly["issued_at"] = now_est().round("s")
 
+    # IESO has not yet posted actual demand for the issue day itself, so the chart shows the
+    # day-ahead forecast for it instead, built only from data up to the day before
+    today_targets = pd.date_range(issue_day, issue_day + pd.Timedelta(hours=23), freq="h")
+    X_today = build_features(demand, None, today_targets, 1, wf)
+    today = pd.DataFrame({"timestamp": today_targets, "forecast": day_ahead.predict(X_today)})
+
     period_start = base_period_start(issue_day + pd.Timedelta(days=1))
     known = daily_peaks(demand[(demand.index >= period_start) & (demand.index <= last_known)])
     threshold = float(known.nlargest(5).min()) if len(known) >= 5 else float("nan")
@@ -257,6 +263,8 @@ def make_forecast() -> dict:
         "base_period": base_period_label(period_start),
         "top5_threshold_mw": None if np.isnan(threshold) else round(threshold),
         "days": days,
+        "today": [{"timestamp": str(r.timestamp), "forecast": round(float(r.forecast))}
+                  for r in today.itertuples()],
         "hourly": [
             {"timestamp": str(r.timestamp), "horizon": int(r.horizon),
              "forecast": round(float(r.forecast)),
@@ -539,8 +547,9 @@ def publish_insights() -> dict:
     }).dropna()
     daily = daily[(daily["hours"] == 24) & (daily.index >= last - pd.DateOffset(years=4))]
     coldest = daily.loc[daily["temp_mean"].idxmin()]
-    lowest_bin = daily.groupby((daily["temp_mean"] // 2) * 2)["energy_gwh"].mean()
-    balance = float(lowest_bin.idxmin()) + 1
+    bins = daily.groupby((daily["temp_mean"] // 2) * 2)["energy_gwh"].mean()
+    flat = bins[bins <= bins.min() * 1.01]
+    flat_low, flat_high = float(flat.index.min()), float(flat.index.max()) + 2
 
     # hourly profiles over the last three complete years
     years = full["year"].tail(3).tolist()
@@ -625,8 +634,9 @@ def publish_insights() -> dict:
             f"TWh in {int(latest['year'])}. The highest hour since {int(first['year'])} came on "
             f"{pd.Timestamp(record['peak_time']):%d %B %Y} at {int(record['peak_mw']):,} MW."),
         "temperature_text": (
-            f"Demand follows temperature in a V shape. Daily energy bottoms out at around "
-            f"{balance:.0f} °C and rises in both directions as homes and businesses heat or cool. "
+            f"Demand follows temperature in a V shape. Daily energy bottoms out when the six-city "
+            f"mean sits between about {flat_low:.0f} °C and {flat_high:.0f} °C and rises in both "
+            f"directions as homes and businesses heat or cool. "
             f"The coldest day of the last four years, {coldest.name:%d %B %Y}, averaged "
             f"{coldest['temp_mean']:.1f} °C across the six cities and used "
             f"{coldest['energy_gwh']:,.0f} GWh."),
@@ -641,9 +651,43 @@ def publish_insights() -> dict:
             f"comes from recent demand patterns and the calendar. "
             f"The top input is {importance[0]['label'].lower()}."),
     }
+    # demand by day and hour over the last year, for the heatmap
+    year_back = demand[demand.index > last.normalize() - pd.Timedelta(days=365)]
+    grid = year_back.to_frame("mw")
+    grid["day"] = grid.index.normalize()
+    grid["hour"] = grid.index.hour
+    grid = grid.pivot_table(index="day", columns="hour", values="mw").dropna()
+    demand_heatmap = {"days": [str(d.date()) for d in grid.index],
+                      "values": [[round(float(v)) for v in row] for row in grid.to_numpy()]}
+
+    # backtest error by month and hour of day
+    error_heatmap = None
+    if bt_out:
+        bt = pd.read_parquet(BACKTEST_FILE)
+        main = bt_out["main_model"]
+        e = bt.dropna(subset=["actual", main])
+        ape = (e[main] - e["actual"]).abs() / e["actual"] * 100
+        table = ape.groupby([e.index.month, e.index.hour]).mean().unstack()
+        error_heatmap = {"months": [int(m) for m in table.index],
+                         "values": [[round(float(v), 2) for v in row] for row in table.to_numpy()]}
+        banded = e.dropna(subset=["lower", "upper"])
+        inside = (banded["actual"] >= banded["lower"]) & (banded["actual"] <= banded["upper"])
+        bt_out["coverage_by_hour"] = [round(float(v) * 100, 1)
+                                      for v in inside.groupby(banded.index.hour).mean()]
+
+    # the average day as a share of the year's mean hour, first full year against the latest
+    shape = {}
+    for year in (2012, int(latest["year"])):
+        sy = demand[demand.index.year == year]
+        prof = sy.groupby(sy.index.hour).mean()
+        shape[str(year)] = [round(float(v), 4) for v in (prof / prof.mean())]
+
     out = {
         "updated_at": str(now_est().round("s")),
         "data_through": str(last),
+        "demand_heatmap": demand_heatmap,
+        "shape_profiles": shape,
+        "error_heatmap": error_heatmap,
         "annual": annual,
         "temperature_points": [{"date": str(i.date()), "temp_mean": round(float(r.temp_mean), 2),
                                 "energy_gwh": round(float(r.energy_gwh), 1)}

@@ -49,5 +49,5 @@ def test_dashboard_renders_every_panel():
     layout = client.get("/_dash-layout")
     assert layout.status_code == 200
     assert "could not load its data" not in layout.text
-    for title in ("Figure 1.", "Table 2.", "Figure 7.", "How the forecast works"):
+    for title in ("Figure 1.", "Figure 12.", "Table 2.", "Figure 7.", "Today, forecast", "Quality checks"):
         assert title in layout.text

@@ -9,331 +9,417 @@ from ontario_demand.app import charts
 from ontario_demand.app import data_source as ds
 
 GITHUB_URL = "https://github.com/mikechuksanalyst/ontario-power-demand-forecast"
-GRAPH_CONFIG = {"displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]}
+REPORT_URL = GITHUB_URL + "/blob/main/reports/Ontario_Power_Demand_Forecast_Technical_Report.pdf"
+FONTS = ("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700"
+         "&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
 
-RISK_TEXT = {
+RISK = {
     "high": ("High", "risk-high", "▲"),
-    "elevated": ("Elevated", "risk-elevated", "●"),
+    "elevated": ("Elevated", "risk-elevated", "◆"),
     "low": ("Low", "risk-low", "▼"),
     "unknown": ("Not available", "risk-unknown", "○"),
 }
 
 
-def _mw(value) -> str:
-    return "n/a" if value is None or pd.isna(value) else f"{value:,.0f} MW"
+# ------------------------------------------------------------------------------- helpers
 
 
 def _hour(h: int) -> str:
-    return f"{h:02d}:00"
+    return f"{int(h):02d}:00"
 
 
-def kpi(label: str, value: str, note: str = "", extra_class: str = "") -> html.Div:
-    return html.Div(
-        [html.Div(label, className="kpi-label"), html.Div(value, className="kpi-value"),
-         html.Div(note, className="kpi-note")],
-        className=f"kpi {extra_class}",
+def _relative_day(day: pd.Timestamp) -> str:
+    """'Tomorrow, ' or 'Today, ' when the forecast day is that close to now in EST."""
+    now = pd.Timestamp.now(tz="UTC").tz_localize(None) - pd.Timedelta(hours=5)
+    gap = (day.normalize() - now.normalize()).days
+    return {0: "Today, ", 1: "Tomorrow, "}.get(gap, "")
+
+
+def _temp(value: float) -> str:
+    rounded = round(value) + 0  # avoids printing -0
+    return f"{rounded:.0f} °C"
+
+
+def _pct(p) -> str:
+    if p is None:
+        return "n/a"
+    return "Under 1%" if p < 0.01 else f"{p:.0%}"
+
+
+def graph(fig, cls: str = "") -> dcc.Graph:
+    # a fixed container height keeps responsive figures from collapsing or overflowing
+    height = fig.layout.height or 300
+    return dcc.Graph(figure=fig, config=charts.CONFIG, className=f"graph {cls}".strip(),
+                     style={"height": f"{height}px"})
+
+
+def panel(title: str, figure, caption: str, note: str = "", wide: bool = False) -> html.Section:
+    """A chart panel whose title states the finding and whose caption describes the chart."""
+    return html.Section([
+        html.H3(title, className="panel-title"),
+        graph(figure),
+        html.P(caption, className="caption"),
+        html.P(note, className="note") if note else None,
+    ], className="panel wide" if wide else "panel")
+
+
+def data_table(frame: pd.DataFrame, numeric: tuple[str, ...] = ()) -> dash_table.DataTable:
+    return dash_table.DataTable(
+        data=frame.to_dict("records"),
+        columns=[{"name": c, "id": c} for c in frame.columns],
+        style_as_list_view=True,
+        cell_selectable=False,
+        style_table={"overflowX": "auto"},
+        style_header={"fontWeight": 600, "backgroundColor": "#f6f8fb", "border": "none",
+                      "borderBottom": "1px solid #dde3ea", "color": charts.INK,
+                      "fontFamily": charts.FONT, "fontSize": 13},
+        style_cell={"fontFamily": charts.FONT, "fontSize": 14, "padding": "9px 14px",
+                    "textAlign": "left", "border": "none", "borderBottom": "1px solid #edf1f5",
+                    "color": charts.INK, "whiteSpace": "normal", "height": "auto"},
+        style_cell_conditional=[{"if": {"column_id": c}, "textAlign": "right"} for c in numeric],
     )
 
 
-def figure_block(number: int, caption: str, figure, note: str = "") -> html.Figure:
-    return html.Figure(
-        [html.Figcaption([html.Span(f"Figure {number}. ", className="fig-num"), caption]),
-         dcc.Graph(figure=figure, config=GRAPH_CONFIG),
-         html.P(note, className="fig-note") if note else None],
-        className="figure",
-    )
+def table_panel(title: str, frame: pd.DataFrame, caption: str, numeric=(), wide=False) -> html.Section:
+    return html.Section([html.H3(title, className="panel-title"), data_table(frame, numeric),
+                        html.P(caption, className="caption")],
+                       className="panel wide" if wide else "panel")
 
 
-def table_block(number: int, caption: str, frame: pd.DataFrame, note: str = "") -> html.Div:
-    return html.Div(
-        [html.Div([html.Span(f"Table {number}. ", className="fig-num"), caption],
-                  className="table-caption"),
-         dash_table.DataTable(
-             data=frame.to_dict("records"),
-             columns=[{"name": c, "id": c} for c in frame.columns],
-             style_as_list_view=True,
-             style_header={"fontWeight": 600, "backgroundColor": "#fafafa", "border": "none",
-                           "borderBottom": "1px solid #e5e5e5"},
-             style_cell={"fontFamily": charts.FONT, "fontSize": 14, "padding": "8px 12px",
-                         "textAlign": "left", "border": "none",
-                         "borderBottom": "1px solid #f0f0f0", "color": charts.INK},
-         ),
-         html.P(note, className="fig-note") if note else None],
-        className="table-block",
-    )
+# ---------------------------------------------------------------------------------- hero
 
 
-# ------------------------------------------------------------------------------- tabs
-
-
-def forecast_tab() -> html.Div:
+def hero() -> html.Header:
     fc = ds.forecast()
     hourly = ds.forecast_hourly()
-    act = ds.actuals()
+    actuals = ds.actuals()
     recent = ds.recent_forecasts()
+    insights = ds.insights()
     tomorrow = fc["days"][0]
     t_day = pd.Timestamp(tomorrow["date"])
-
-    ieso = recent[recent["timestamp"].dt.normalize() == t_day][["timestamp", "ieso_forecast"]] \
-        if "ieso_forecast" in recent else None
-    if ieso is not None and ieso["ieso_forecast"].isna().all():
-        ieso = None
-
-    last_week = act[act["timestamp"].dt.normalize() == t_day - pd.Timedelta(days=7)]
-    if len(last_week) == 24:
-        change = (tomorrow["energy_gwh"] * 1000 / last_week["actual"].sum() - 1) * 100
-        energy_note = f"{change:+.1f}% against the same weekday last week"
+    day1 = hourly[hourly["horizon"] == 1]
+    today = pd.DataFrame(fc.get("today", []))
+    if len(today):
+        today["timestamp"] = pd.to_datetime(today["timestamp"])
     else:
-        energy_note = "Comparison with last week not available"
+        today = day1[["timestamp", "forecast"]].head(1)
 
-    label, css, icon = RISK_TEXT[tomorrow["peak_risk"]]
-    prob = tomorrow["peak_probability"]
-    prob_text = "Under 1%" if prob is not None and prob < 0.01 else (
-        f"{prob:.0%}" if prob is not None else "")
-    risk_note = (
-        f"{prob_text} chance of beating {fc['top5_threshold_mw']:,} MW, the fifth-highest daily "
-        f"peak of the current base period"
-        if prob is not None and fc.get("top5_threshold_mw") else "Risk estimate not available"
-    )
+    ieso = None
+    if "ieso_forecast" in recent:
+        ieso = recent[recent["timestamp"].dt.normalize() == t_day][["timestamp", "ieso_forecast"]]
+        if ieso["ieso_forecast"].isna().all():
+            ieso = None
+
+    chips = []
+    last_week = actuals[actuals["timestamp"].dt.normalize() == t_day - pd.Timedelta(days=7)]
+    if len(last_week) == 24:
+        change = (tomorrow["peak_mw"] / last_week["actual"].max() - 1) * 100
+        chips.append(html.Span(f"{change:+.1f}% on the same day last week", className="hero-chip"))
+    if ieso is not None:
+        chips.append(html.Span([html.Span(className="key key-ieso"),
+                                f"IESO forecasts {ieso['ieso_forecast'].max():,.0f} MW"],
+                               className="hero-chip"))
+
+    label, css, icon = RISK[tomorrow["peak_risk"]]
+    bt = insights.get("backtest", {})
+    lgbm = next((m for m in bt.get("models", []) if m["model"] == bt.get("main_model")), None)
+    naive = min((m["mape"] for m in bt.get("models", []) if m["model"].startswith("naive")), default=None)
+    issued = pd.Timestamp(fc["issued_at"])
+    through = pd.Timestamp(fc["data_through"])
+
+    def stat(name, value, unit, note, extra=""):
+        return html.Div([html.Div(name, className="stat-label"),
+                         html.Div([value, html.Span(unit, className="unit")],
+                                  className=f"stat-value {extra}"),
+                         html.Div(note, className="stat-note")], className="stat")
+
+    stats = [
+        stat("Energy for the day", f"{tomorrow['energy_gwh']:,.1f}", " GWh", "Sum of the 24 forecast hours"),
+        stat("Six-city temperature", f"{tomorrow['temp_mean_c']:.1f}", " °C mean",
+             f"Warmest hour {tomorrow['temp_max_c']:.1f} °C"),
+        stat("Peak-day risk", html.Span([html.Span(icon, className="risk-icon"), f" {label}"]), "",
+             f"{_pct(tomorrow['peak_probability'])} chance of a top-five day" if fc.get("top5_threshold_mw")
+             else "No threshold yet this base period", css),
+    ]
+    if lgbm and naive:
+        stats.append(stat("Backtest error", f"{lgbm['mape']:.2f}", "% MAPE",
+                          f"{(1 - lgbm['mape'] / naive) * 100:.0f}% below the naive baseline"))
 
     band = ""
     if tomorrow["peak_lower_mw"] is not None:
-        band = f", 80% band {tomorrow['peak_lower_mw']:,} to {tomorrow['peak_upper_mw']:,} MW"
+        band = f"80% likely between {tomorrow['peak_lower_mw']:,} and {tomorrow['peak_upper_mw']:,} MW"
 
-    outlook = pd.DataFrame(fc["days"])
-    outlook_table = pd.DataFrame({
-        "Date": pd.to_datetime(outlook["date"]).dt.strftime("%a %d %b %Y"),
-        "Peak (MW)": outlook["peak_mw"].map("{:,}".format),
-        "80% band (MW)": [
-            f"{int(lo):,} to {int(hi):,}" if pd.notna(lo) else "n/a"
-            for lo, hi in zip(outlook["peak_lower_mw"], outlook["peak_upper_mw"], strict=True)
-        ],
-        "Peak hour (EST)": outlook["peak_hour_start_est"].map(_hour),
-        "Energy (GWh)": outlook["energy_gwh"].map("{:,.1f}".format),
-        "Mean temp. (°C)": outlook["temp_mean_c"].map("{:.1f}".format),
-        "Peak risk": outlook["peak_risk"].map(lambda r: RISK_TEXT[r][0]),
-    })
-
-    return html.Div([
+    return html.Header(html.Div([
         html.Div([
-            kpi(f"Peak for {t_day:%A %d %B}", _mw(tomorrow["peak_mw"]),
-                f"Hour starting {_hour(tomorrow['peak_hour_start_est'])} EST{band}"),
-            kpi("Energy for the day", f"{tomorrow['energy_gwh']:,.1f} GWh", energy_note),
-            kpi("Mean temperature", f"{tomorrow['temp_mean_c']:.1f} °C",
-                f"Average of six cities, daily high {tomorrow['temp_max_c']:.1f} °C"),
-            kpi("Peak-hour risk", html.Span([html.Span(icon, className="risk-icon"), f" {label}"]),
-                risk_note, css),
-        ], className="kpi-row"),
-        figure_block(
-            1, f"Ontario demand over the last three days and the day-ahead forecast for "
-               f"{t_day:%d %B %Y}",
-            charts.forecast_chart(act, hourly, ieso),
-            "Times are interval starts in Eastern Standard Time, the convention in IESO reports. "
-            "The shaded area marks the 80% prediction band.",
-        ),
-        figure_block(2, "Seven-day outlook of daily peak demand with 80% bands",
-                     charts.outlook_chart(fc["days"])),
-        table_block(1, "Seven-day outlook", outlook_table,
-                    "Peak risk compares each day's forecast peak with the fifth-highest daily peak "
-                    "so far in the Industrial Conservation Initiative base period."),
-        html.P([
-            "The same numbers are available as JSON at ",
-            html.A("/api/forecast", href="/api/forecast"), " and as CSV at ",
-            html.A("/api/forecast.csv", href="/api/forecast.csv"), ".",
-        ], className="muted"),
+            html.Div([html.Span(className="brand-mark"), "Ontario Power Demand Forecast"], className="brand"),
+            html.Div([
+                html.Span([html.Span(className="live-dot"), f"Issued {issued:%a %d %b, %H:%M} EST"],
+                          className="status"),
+                html.Span(f"IESO data to {through:%d %b, %H:00} EST", className="status muted"),
+            ], className="status-row"),
+        ], className="topbar"),
+        html.Div([
+            html.Div([
+                html.P(f"{_relative_day(t_day)}{t_day:%A %d %B}", className="hero-day"),
+                html.H1([f"{tomorrow['peak_mw']:,}", html.Span("MW", className="hero-unit")],
+                        className="hero-number"),
+                html.P(f"Forecast peak for Ontario, in the hour starting "
+                       f"{_hour(tomorrow['peak_hour_start_est'])} EST", className="hero-sub"),
+                html.P(band, className="hero-band"),
+                html.Div(chips, className="hero-chips"),
+                html.Div([
+                    html.Span([html.Span(className="key key-actual"), "Actual"]),
+                    html.Span([html.Span(className="key key-model"), "Model"]),
+                    html.Span([html.Span(className="key key-band"), "80% band"]),
+                ], className="hero-key"),
+            ], className="hero-copy"),
+            html.Div(graph(charts.hero_chart(actuals, today, day1, ieso), "hero-graph"),
+                     className="hero-chart"),
+        ], className="hero-grid"),
+        html.Div(stats, className="stat-strip"),
+    ], className="hero-inner"), className="hero")
+
+
+# ---------------------------------------------------------------------------------- tabs
+
+
+def week_tab() -> html.Div:
+    fc = ds.forecast()
+    hourly = ds.forecast_hourly()
+    insights = ds.insights()
+    cards = []
+    for d in fc["days"]:
+        date = pd.Timestamp(d["date"])
+        values = hourly.loc[hourly["horizon"] == d["horizon"], "forecast"].tolist()
+        label, css, icon = RISK[d["peak_risk"]]
+        cards.append(html.Div([
+            html.Div([html.Span(f"{date:%A}", className="day-name"), html.Span(f"{date:%d %b}")],
+                     className="day-head"),
+            html.Div(f"{d['peak_mw']:,}", className="day-peak"),
+            html.Div(f"MW peak at {_hour(d['peak_hour_start_est'])}", className="day-sub"),
+            graph(charts.sparkline(values), "spark"),
+            html.Div([html.Span(_temp(d["temp_mean_c"])),
+                      html.Span([html.Span(icon, className="risk-icon"), f" {label}"], className=css)],
+                     className="day-foot"),
+        ], className="day-card first" if d["horizon"] == 1 else "day-card"))
+    by_h = insights.get("backtest", {}).get("by_horizon", [])
+    note = ""
+    if by_h:
+        note = (f"In the backtest the error grows from {by_h[0]['mape']:.2f}% one day ahead to "
+                f"{by_h[-1]['mape']:.2f}% seven days ahead, and the bands widen to match.")
+    return html.Div([
+        html.Div(cards, className="day-strip"),
+        html.Div([
+            panel("Seven days of hourly demand, with each daily peak marked", charts.outlook_chart(hourly),
+                  "Figure 1. Hourly forecast with its 80% prediction band. Days two to seven come from the "
+                  "outlook model, which learns all seven horizons at once.", note, wide=True),
+        ], className="grid"),
+        html.P(["Download the hourly forecast as ", html.A("CSV", href="/api/forecast.csv"),
+                " or read it from the ", html.A("JSON API", href="/docs"), "."], className="aside"),
     ])
 
 
-def scorecard_tab() -> html.Div:
+def accuracy_tab() -> html.Div:
     sc = ds.scorecard()
+    ins = ds.insights()
     daily = ds.daily_errors()
-    ins = ds.insights()
-    h2h = sc.get("head_to_head") or {}
-    children = []
-    if h2h.get("hours"):
-        m, i = h2h["model"], h2h["ieso"]
-        children.append(html.Div([
-            kpi("Model MAPE", f"{m['mape']:.2f}%",
-                f"Day-ahead, {pd.Timestamp(h2h['first_day']):%d %b %Y} to "
-                f"{pd.Timestamp(h2h['last_day']):%d %b %Y}"),
-            kpi("IESO MAPE", f"{i['mape']:.2f}%", "Same hours, IESO forecast issued before 09:00 EST"),
-            kpi("Days the model was closer", f"{h2h['days_model_closer']} of {h2h['days_compared']}",
-                "Judged on each day's mean absolute percentage error"),
-            kpi("Model mean error", f"{m['bias']:+,.0f} MW", "Positive values mean the model ran high"),
-        ], className="kpi-row"))
-    children.append(figure_block(
-        3, "Daily mean absolute percentage error over the last 90 days", charts.daily_error_chart(daily),
-        "Days before the live service started use backtest forecasts made with weather forecasts "
-        "at the matching lead time where available.",
-    ))
     bt = ins.get("backtest", {})
-    if bt.get("models"):
-        tbl = pd.DataFrame(bt["models"])[["label", "mape", "mae", "rmse", "bias"]]
-        tbl.columns = ["Model", "MAPE (%)", "MAE (MW)", "RMSE (MW)", "Mean error (MW)"]
-        for c in tbl.columns[1:]:
-            tbl[c] = tbl[c].map(lambda v: f"{v:,.2f}" if abs(v) < 100 else f"{v:,.0f}")
-        children.append(table_block(2, f"Day-ahead backtest, {bt['period']}", tbl, bt.get("note", "")))
+    h2h = sc.get("head_to_head") or {}
+    models = {m["model"]: m for m in bt.get("models", [])}
+    main = models.get(bt.get("main_model"))
+    naive = min((m["mape"] for k, m in models.items() if k.startswith("naive")), default=None)
+
+    facts = []
+    if main and naive:
+        facts.append(html.Div([html.Div(f"{main['mape']:.2f}%", className="fact-value"),
+                               html.P(f"Day-ahead MAPE from {bt['period']}, against {naive:.2f}% for the "
+                                      "best naive baseline", className="fact-text")], className="fact"))
+    if h2h.get("hours"):
+        facts.append(html.Div([
+            html.Div([html.Span(f"{h2h['model']['mape']:.2f}%", className="vs-model"),
+                      html.Span("vs", className="vs"),
+                      html.Span(f"{h2h['ieso']['mape']:.2f}%", className="vs-ieso")], className="fact-value"),
+            html.P(f"Model against IESO's own day-ahead forecast over {h2h['days_compared']} days. "
+                   f"The model was closer on {h2h['days_model_closer']} of them.", className="fact-text")],
+            className="fact"))
     if bt.get("intervals"):
-        iv = bt["intervals"]
-        children.append(html.P(
-            f"The 80% bands covered {iv['coverage']:.1f}% of actual hours in the backtest, with a "
-            f"mean width of {iv['mean_width']:,.0f} MW.", className="muted"))
-    return html.Div(children)
+        facts.append(html.Div([html.Div(f"{bt['intervals']['coverage']:.1f}%", className="fact-value"),
+                               html.P("Share of actual hours inside the 80% band, with a mean width of "
+                                      f"{bt['intervals']['mean_width']:,.0f} MW", className="fact-text")],
+                              className="fact"))
+
+    panels = [
+        panel("Error sits near 2% in winter and climbs on hot summer days",
+              charts.rolling_error_chart(daily),
+              "Figure 2. Daily MAPE of the day-ahead forecast with its 30-day mean, and IESO's daily MAPE "
+              "where IESO's archived forecast exists.",
+              "Backtest days use weather forecasts made about one day ahead. Live days take their place "
+              "as the service runs.", wide=True),
+        panel("LightGBM beats every benchmark on the same hours", charts.model_bars(bt["models"]),
+              "Figure 3. Day-ahead MAPE by model over the backtest. The blue bar is the live model.")
+        if bt.get("models") else None,
+        panel("The hardest hours are summer afternoons", charts.error_heatmap(ins["error_heatmap"]),
+              "Figure 4. Mean absolute percentage error by month and hour of day.")
+        if ins.get("error_heatmap") else None,
+        panel("The bands stay close to their 80% target at every hour",
+              charts.coverage_chart(bt["coverage_by_hour"]),
+              "Figure 5. Share of actual hours inside the 80% band by hour of day. Each month's band "
+              "uses only errors from the previous 365 days.") if bt.get("coverage_by_hour") else None,
+        panel("Accuracy fades gently across the week", charts.horizon_chart(bt["by_horizon"]),
+              "Figure 6. Outlook MAPE by days ahead, with weather forecasts at each lead time.")
+        if bt.get("by_horizon") else None,
+    ]
+    return html.Div([html.Div(facts, className="facts"),
+                     html.Div([p for p in panels if p is not None], className="grid")])
 
 
-def peak_tab() -> html.Div:
+def peaks_tab() -> html.Div:
     pw = ds.peak_watch()
+    fc = ds.forecast()
     ins = ds.insights()
-    def peaks_table(rows: list[dict]) -> pd.DataFrame:
-        frame = pd.DataFrame(rows)
-        ts = pd.to_datetime(frame["timestamp"])
-        # IESO's own tracker labels hours by hour ending, so the table does too
-        return pd.DataFrame({
-            "Rank": frame["rank"],
-            "Date": ts.dt.strftime("%a %d %b %Y"),
-            "Hour ending (EST)": ts.dt.hour + 1,
-            "Ontario demand (MW)": frame["mw"].map("{:,}".format),
-        })
+    top = pd.DataFrame(pw["top10"])
+    ts = pd.to_datetime(top["timestamp"])
+    top["label"] = ts.dt.strftime("%d %b") + ", hour ending " + (ts.dt.hour + 1).astype(str)
+    nxt = max(fc["days"][:3], key=lambda d: d["peak_mw"])
+    nxt_label = f"Forecast, {pd.Timestamp(nxt['date']):%a %d %b}"
+    band = (nxt["peak_lower_mw"], nxt["peak_upper_mw"]) if nxt["peak_lower_mw"] else None
+    ladder = charts.peak_ladder(top, fc.get("top5_threshold_mw"), nxt["peak_mw"], band, nxt_label)
 
-    top = peaks_table(pw["top10"])
-    prev = peaks_table(pw["previous_top5"])
-
-    children = [
-        html.P(
-            "Class A customers in the Industrial Conservation Initiative (ICI) pay the Global "
-            "Adjustment according to their share of the five highest hours of Ontario demand in a "
-            "base period that runs from 1 May to 30 April. Only one hour per day can count, so the "
-            "five peaks fall on five separate days. A business that cuts load on those days lowers "
-            "its electricity costs for the following year. The tables track the daily peaks from "
-            "IESO's published hourly demand.", className="lead"),
-        table_block(3, f"Ten highest daily peaks so far, base period {pw['base_period']}",
-                    top,
-                    f"Data through {pd.Timestamp(pw['data_through']):%d %B %Y}. IESO confirms the "
-                    "official ICI hours after each base period closes."),
-        table_block(4, f"Five highest daily peaks, base period {pw['previous_period']}",
-                    prev),
+    prev = pd.DataFrame(pw["previous_top5"])
+    pts = pd.to_datetime(prev["timestamp"])
+    prev_table = pd.DataFrame({"Rank": prev["rank"], "Date": pts.dt.strftime("%a %d %b %Y"),
+                               "Hour ending (EST)": pts.dt.hour + 1,
+                               "Ontario demand (MW)": prev["mw"].map("{:,}".format)})
+    grid = [
+        panel(f"The highest daily peaks so far, {pw['base_period']}", ladder,
+              "Figure 7. The ten highest daily peaks of the current base period, with the five that count "
+              "in blue, against the highest forecast peak of the next three days and its 80% band.",
+              "Hours follow IESO's hour-ending convention, so they match the IESO Peak Tracker. IESO "
+              "confirms the official hours after each base period closes.", wide=True),
+        table_panel(f"The five peak days of {pw['previous_period']}", prev_table,
+                    "Table 1. Daily peaks from IESO's published hourly demand.",
+                    numeric=("Hour ending (EST)", "Ontario demand (MW)")),
     ]
     alerts = ins.get("peak_alerts")
     if alerts:
-        a = pd.DataFrame(alerts)
-        a = a.rename(columns={
+        a = pd.DataFrame(alerts).rename(columns={
             "base_period": "Base period", "days_scored": "Days scored",
-            "top5_days_in_sample": "Top-five days", "top5_days_alerted": "Top-five days flagged",
-            "alert_days": "Alert days",
-        })[["Base period", "Days scored", "Top-five days", "Top-five days flagged", "Alert days"]]
-        children.append(table_block(
-            5, "Replay of day-ahead peak alerts in the backtest", a,
-            ins.get("peak_alert_note", "")))
-    return html.Div(children)
-
-
-def insights_tab() -> html.Div:
-    ins = ds.insights()
-    f = ins["findings"]
+            "top5_days_in_sample": "Peak days", "top5_days_alerted": "Peak days flagged",
+            "alert_days": "Alert days"})
+        a = a[["Base period", "Days scored", "Peak days", "Peak days flagged", "Alert days"]]
+        grid.append(table_panel(
+            "The alert caught every peak day in complete base periods", a,
+            "Table 2. Replay of the day-ahead alert in the backtest. " + ins.get("peak_alert_note", ""),
+            numeric=("Days scored", "Peak days", "Peak days flagged", "Alert days")))
     return html.Div([
-        html.P(f["annual_text"], className="lead"),
-        figure_block(4, "Annual Ontario demand, complete years", charts.annual_chart(ins["annual"])),
-        html.P(f["temperature_text"], className="lead"),
-        figure_block(5, "Daily energy against daily mean temperature",
-                     charts.temperature_chart(ins["temperature_points"]), f["temperature_note"]),
-        html.P(f["profile_text"], className="lead"),
-        figure_block(6, f"Average hourly demand profile, {f['profile_years']}",
-                     charts.profile_chart(ins["profiles"])),
-        html.P(f["importance_text"], className="lead"),
-        figure_block(7, "Fifteen most influential inputs to the day-ahead model",
-                     charts.importance_chart(ins["importance"]),
-                     "Gain measures how much each input reduced training error across all trees."),
+        html.P("Class A customers in the Industrial Conservation Initiative (ICI) pay the Global "
+               "Adjustment by their share of the five highest demand hours of each May to April base "
+               "period. Only one hour per day counts, so the five peaks fall on five separate days. A "
+               "business that cuts load on those days lowers its electricity costs for the following year.",
+               className="lead"),
+        html.Div(grid, className="grid"),
     ])
 
 
+def patterns_tab() -> html.Div:
+    ins = ds.insights()
+    f = ins["findings"]
+    panels = []
+    if ins.get("demand_heatmap"):
+        panels.append(panel("A year of Ontario demand, hour by hour",
+                            charts.demand_heatmap(ins["demand_heatmap"]),
+                            "Figure 8. Each column is one of the last 365 days and each row one hour. Summer "
+                            "heat shows as dark afternoon streaks and winter as two bands a day.", wide=True))
+    panels += [
+        panel("Demand follows temperature in a V", charts.temperature_chart(ins["temperature_points"]),
+              "Figure 9. Daily demand against the daily mean temperature of six cities over four years. "
+              "The line joins the mean of each 2 °C band.", f["temperature_text"]),
+        panel("Nights have grown and middays have shrunk", charts.shape_chart(ins["shape_profiles"]),
+              "Figure 10. The average day as a share of the year's mean hour, in 2012 and the latest "
+              "full year.") if ins.get("shape_profiles") else None,
+        panel("Annual demand has passed its 2010 level", charts.annual_chart(ins["annual"]),
+              "Figure 11. Annual Ontario demand in complete years.", f["annual_text"]),
+        panel("Recent shape and weather drive the model", charts.importance_chart(ins["importance"]),
+              "Figure 12. The 15 inputs with the largest share of total gain in the day-ahead model.",
+              f["importance_text"]),
+    ]
+    return html.Div(html.Div([p for p in panels if p is not None], className="grid"))
+
+
 def method_tab() -> html.Div:
+    steps = [
+        ("Collect", "At 09:00 EST a GitHub Actions workflow downloads IESO's daily demand file, IESO's "
+                    "own forecast and Open-Meteo weather for six cities."),
+        ("Check", "Quality checks stop the run on gaps, duplicates or impossible values."),
+        ("Forecast", "LightGBM predicts each hour as a ratio to the last seven days, using only data "
+                     "that existed at 09:00 the day before."),
+        ("Score", "Each forecast meets the actual demand once IESO posts it, beside IESO's forecast."),
+        ("Publish", "Results land on a data branch, and this site reads them without a redeploy."),
+    ]
     return html.Div([
-        html.H3("How the forecast works"),
-        html.P(
-            "Every morning at about 09:00 EST a scheduled GitHub Actions workflow downloads the "
-            "latest hourly demand file from the Independent Electricity System Operator (IESO), "
-            "observed and forecast weather for Toronto, Ottawa, London, Windsor, Sudbury and Thunder "
-            "Bay from Open-Meteo, and IESO's own forecast for the next day. A LightGBM gradient "
-            "boosting model then forecasts each hour of the next seven days."),
-        html.P(
-            "The model only uses information that exists at issue time. IESO posts each day's file "
-            "at about 07:30 EST with data to the first hour of that day, so the forecast never reads "
-            "a later hour. Demand inputs enter as ratios to the mean of the last seven known days, "
-            "which lets the recent level carry the trend while the trees learn the daily shape from "
-            "weather and the calendar."),
-        html.P(
-            "Prediction bands come from the model's own past errors over the most recent year, "
-            "grouped by horizon and hour of day. The workflow retrains both models every week and "
-            "scores each forecast once the actual demand arrives."),
-        html.H3("Data and credits"),
-        html.Ul([
-            html.Li(["Hourly demand and Adequacy reports: ",
-                     html.A("IESO public reports", href="https://reports-public.ieso.ca/public/")]),
-            html.Li(["Weather: ", html.A("Open-Meteo", href="https://open-meteo.com/"),
-                     ", licensed under CC BY 4.0"]),
-            html.Li("Ontario statutory holidays: the holidays Python package"),
-        ]),
-        html.H3("Limitations"),
-        html.Ul([
-            html.Li("Six city weather feeds stand in for the whole province."),
-            html.Li("The model does not see outages, large industrial schedules or market events."),
-            html.Li("The peak-hour risk is a statistical estimate and not advice on load reduction."),
-        ]),
-        html.P(["Source code, notebooks and the technical report: ",
-                html.A("GitHub repository", href=GITHUB_URL), ". API documentation: ",
-                html.A("/docs", href="/docs"), "."]),
-    ], className="prose")
+        html.Ol([html.Li([html.H3(t), html.P(d)]) for t, d in steps], className="steps"),
+        html.Div([
+            html.Section([
+                html.H3("Why the backtest is honest", className="panel-title"),
+                html.P("Each quarter's model trains only on data IESO had already published, and every "
+                       "forecast uses the weather forecast that existed at the time. A unit test overwrites "
+                       "every hour after the cutoff with an impossible value and checks that no input "
+                       "changes."),
+                html.P("The prediction bands use only errors from the year before each month, grouped by "
+                       "horizon and hour of day."),
+            ], className="panel prose"),
+            html.Section([
+                html.H3("Limits", className="panel-title"),
+                html.Ul([
+                    html.Li("Six city weather feeds stand in for the whole province."),
+                    html.Li("The model cannot see outages, industrial schedules or demand response."),
+                    html.Li("The head-to-head with IESO covers one late-autumn season so far."),
+                    html.Li("The peak-day risk is a statistical estimate, not advice on cutting load."),
+                ]),
+            ], className="panel prose"),
+            html.Section([
+                html.H3("Read more", className="panel-title"),
+                html.Ul([
+                    html.Li(html.A("Technical report (APA, PDF)", href=REPORT_URL)),
+                    html.Li(html.A("Source code and notebooks", href=GITHUB_URL)),
+                    html.Li(html.A("API documentation", href="/docs")),
+                ]),
+                html.P(["Demand and Adequacy data from the ",
+                        html.A("IESO public reports", href="https://reports-public.ieso.ca/public/"),
+                        ". ", html.A("Weather data by Open-Meteo.com", href="https://open-meteo.com/"),
+                        ", licensed under CC BY 4.0."], className="note"),
+            ], className="panel prose"),
+        ], className="grid three"),
+    ])
 
 
 def _safe(builder):
     try:
         return builder()
-    except Exception as exc:  # one broken panel should not take down the page
-        return html.Div(f"This panel could not load its data ({type(exc).__name__}).",
-                        className="error")
+    except Exception as exc:  # one broken section should not take down the page
+        return html.Div(f"This section could not load its data ({type(exc).__name__}). "
+                        "The next scheduled run will refresh it.", className="error")
 
 
 def serve_layout() -> html.Div:
-    try:
-        fc = ds.forecast()
-        issued = f"Issued {pd.Timestamp(fc['issued_at']):%d %B %Y, %H:%M} EST"
-        through = f"Demand data through {pd.Timestamp(fc['data_through']):%d %B %Y, %H:00} EST"
-    except Exception:
-        issued, through = "Forecast not available", ""
+    tab = dict(className="tab", selected_className="tab-selected")
     return html.Div([
-        html.Header([
-            html.Div([
-                html.H1("Ontario Power Demand Forecast"),
-                html.P("Hourly electricity demand for Ontario, forecast each morning from public "
-                       "IESO and Open-Meteo data.", className="subtitle"),
-            ]),
-            html.Div([html.Div(issued), html.Div(through)], className="stamp"),
-        ], className="header"),
-        dcc.Tabs([
-            dcc.Tab(label="Forecast", children=_safe(forecast_tab), className="tab",
-                    selected_className="tab-selected"),
-            dcc.Tab(label="Scorecard", children=_safe(scorecard_tab), className="tab",
-                    selected_className="tab-selected"),
-            dcc.Tab(label="Peak watch", children=_safe(peak_tab), className="tab",
-                    selected_className="tab-selected"),
-            dcc.Tab(label="Insights", children=_safe(insights_tab), className="tab",
-                    selected_className="tab-selected"),
-            dcc.Tab(label="Method", children=_safe(method_tab), className="tab",
-                    selected_className="tab-selected"),
-        ], className="tabs", mobile_breakpoint=0),
+        _safe(hero),
+        html.Main([
+            dcc.Tabs([
+                dcc.Tab(label="Week ahead", children=_safe(week_tab), **tab),
+                dcc.Tab(label="Accuracy", children=_safe(accuracy_tab), **tab),
+                dcc.Tab(label="Peak watch", children=_safe(peaks_tab), **tab),
+                dcc.Tab(label="Patterns", children=_safe(patterns_tab), **tab),
+                dcc.Tab(label="Method", children=_safe(method_tab), **tab),
+            ], className="tabs", parent_className="tabs-wrap", mobile_breakpoint=0),
+        ], className="main"),
         html.Footer([
-            html.Div([
-                "Demand data from the ",
-                html.A("IESO public reports", href="https://reports-public.ieso.ca/public/"),
-                ". ",
-                html.A("Weather data by Open-Meteo.com", href="https://open-meteo.com/"),
-                ", licensed under CC BY 4.0.",
-            ]),
-            html.Div([
-                "Built by Michael Chukwudi. ",
-                html.A("GitHub", href=GITHUB_URL), " ",
-                html.A("LinkedIn", href="https://www.linkedin.com/in/chuksmike321"),
-            ]),
+            html.Span(["Built by Michael Chukwudi with public data from IESO and ",
+                       html.A("Open-Meteo.com", href="https://open-meteo.com/"), "."]),
+            html.Span([html.A("GitHub", href=GITHUB_URL),
+                       html.A("LinkedIn", href="https://www.linkedin.com/in/chuksmike321"),
+                       html.A("API", href="/docs")], className="footer-links"),
         ], className="footer"),
     ], className="page")
 
@@ -344,9 +430,11 @@ def create_dash(requests_pathname_prefix: str = "/") -> Dash:
         requests_pathname_prefix=requests_pathname_prefix,
         title="Ontario Power Demand Forecast",
         update_title=None,
+        external_stylesheets=[FONTS],
         meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"},
                    {"name": "description",
-                    "content": "Day-ahead and seven-day forecasts of Ontario electricity demand."}],
+                    "content": "Day-ahead and seven-day forecasts of Ontario electricity demand."},
+                   {"name": "theme-color", "content": charts.NIGHT}],
     )
     app.layout = serve_layout
     return app
