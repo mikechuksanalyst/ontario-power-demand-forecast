@@ -20,3 +20,20 @@ jobs:
         run: ruff check src tests
       - name: Test
         run: pytest
+
+  deploy:
+    # Render redeploys the web service when this hook is called. Add the hook URL from the Render
+    # dashboard (Settings, Deploy Hook) as the repository secret RENDER_DEPLOY_HOOK to enable it.
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Render deploy hook
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK is not set, skipping deploy"
+          else
+            curl -fsS -X POST "$HOOK" > /dev/null && echo "Deploy triggered"
+          fi
