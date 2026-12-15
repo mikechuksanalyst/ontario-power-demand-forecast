@@ -1,6 +1,14 @@
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
 .env
-data/raw/
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
+build/
+dist/
+
+# pipeline state lives on the data branch
+data/
+models/

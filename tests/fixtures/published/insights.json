@@ -1,0 +1,7688 @@
+{
+  "updated_at": "2026-12-14 22:43:01",
+  "data_through": "2026-12-14 00:00:00",
+  "annual": [
+    {
+      "year": 2010,
+      "twh": 142.19,
+      "peak_mw": 25075,
+      "peak_time": "2010-07-08 14:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2011,
+      "twh": 141.47,
+      "peak_mw": 25450,
+      "peak_time": "2011-07-21 15:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2012,
+      "twh": 141.29,
+      "peak_mw": 24636,
+      "peak_time": "2012-07-17 15:00:00",
+      "hours": 8784,
+      "complete": true
+    },
+    {
+      "year": 2013,
+      "twh": 140.74,
+      "peak_mw": 24927,
+      "peak_time": "2013-07-17 13:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2014,
+      "twh": 139.8,
+      "peak_mw": 22774,
+      "peak_time": "2014-01-07 18:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2015,
+      "twh": 137.01,
+      "peak_mw": 22516,
+      "peak_time": "2015-07-28 16:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2016,
+      "twh": 136.99,
+      "peak_mw": 23213,
+      "peak_time": "2016-09-07 16:00:00",
+      "hours": 8784,
+      "complete": true
+    },
+    {
+      "year": 2017,
+      "twh": 132.09,
+      "peak_mw": 21786,
+      "peak_time": "2017-09-25 16:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2018,
+      "twh": 137.44,
+      "peak_mw": 23240,
+      "peak_time": "2018-09-05 17:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2019,
+      "twh": 135.1,
+      "peak_mw": 21791,
+      "peak_time": "2019-07-29 16:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2020,
+      "twh": 132.23,
+      "peak_mw": 24446,
+      "peak_time": "2020-07-09 16:00:00",
+      "hours": 8784,
+      "complete": true
+    },
+    {
+      "year": 2021,
+      "twh": 133.84,
+      "peak_mw": 22986,
+      "peak_time": "2021-08-24 16:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2022,
+      "twh": 137.57,
+      "peak_mw": 22607,
+      "peak_time": "2022-07-19 17:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2023,
+      "twh": 137.13,
+      "peak_mw": 23713,
+      "peak_time": "2023-09-05 16:00:00",
+      "hours": 8760,
+      "complete": true
+    },
+    {
+      "year": 2024,
+      "twh": 140.42,
+      "peak_mw": 23852,
+      "peak_time": "2024-06-19 16:00:00",
+      "hours": 8784,
+      "complete": true
+    },
+    {
+      "year": 2025,
+      "twh": 145.59,
+      "peak_mw": 24862,
+      "peak_time": "2025-06-24 18:00:00",
+      "hours": 8759,
+      "complete": true
+    },
+    {
+      "year": 2026,
+      "twh": 139.41,
+      "peak_mw": 25646,
+      "peak_time": "2026-07-14 16:00:00",
+      "hours": 8329,
+      "complete": false
+    }
+  ],
+  "temperature_points": [
+    {
+      "date": "2022-12-14",
+      "temp_mean": -2.41,
+      "energy_gwh": 414.1
+    },
+    {
+      "date": "2022-12-15",
+      "temp_mean": 1.03,
+      "energy_gwh": 423.3
+    },
+    {
+      "date": "2022-12-16",
+      "temp_mean": 0.63,
+      "energy_gwh": 412.6
+    },
+    {
+      "date": "2022-12-17",
+      "temp_mean": -1.73,
+      "energy_gwh": 389.4
+    },
+    {
+      "date": "2022-12-18",
+      "temp_mean": -4.22,
+      "energy_gwh": 387.2
+    },
+    {
+      "date": "2022-12-19",
+      "temp_mean": -5.29,
+      "energy_gwh": 419.7
+    },
+    {
+      "date": "2022-12-20",
+      "temp_mean": -5.38,
+      "energy_gwh": 418.8
+    },
+    {
+      "date": "2022-12-21",
+      "temp_mean": -7.14,
+      "energy_gwh": 415.3
+    },
+    {
+      "date": "2022-12-22",
+      "temp_mean": -3.02,
+      "energy_gwh": 410.9
+    },
+    {
+      "date": "2022-12-23",
+      "temp_mean": -7.54,
+      "energy_gwh": 409.0
+    },
+    {
+      "date": "2022-12-24",
+      "temp_mean": -11.72,
+      "energy_gwh": 411.4
+    },
+    {
+      "date": "2022-12-25",
+      "temp_mean": -9.86,
+      "energy_gwh": 388.0
+    },
+    {
+      "date": "2022-12-26",
+      "temp_mean": -9.72,
+      "energy_gwh": 396.3
+    },
+    {
+      "date": "2022-12-27",
+      "temp_mean": -6.37,
+      "energy_gwh": 394.0
+    },
+    {
+      "date": "2022-12-28",
+      "temp_mean": -0.4,
+      "energy_gwh": 380.2
+    },
+    {
+      "date": "2022-12-29",
+      "temp_mean": 4.28,
+      "energy_gwh": 362.5
+    },
+    {
+      "date": "2022-12-30",
+      "temp_mean": 5.88,
+      "energy_gwh": 353.8
+    },
+    {
+      "date": "2022-12-31",
+      "temp_mean": 1.58,
+      "energy_gwh": 354.9
+    },
+    {
+      "date": "2023-01-01",
+      "temp_mean": 1.39,
+      "energy_gwh": 347.2
+    },
+    {
+      "date": "2023-01-02",
+      "temp_mean": 1.35,
+      "energy_gwh": 364.5
+    },
+    {
+      "date": "2023-01-03",
+      "temp_mean": 0.83,
+      "energy_gwh": 392.7
+    },
+    {
+      "date": "2023-01-04",
+      "temp_mean": 1.59,
+      "energy_gwh": 400.8
+    },
+    {
+      "date": "2023-01-05",
+      "temp_mean": -1.93,
+      "energy_gwh": 404.4
+    },
+    {
+      "date": "2023-01-06",
+      "temp_mean": -2.58,
+      "energy_gwh": 400.2
+    },
+    {
+      "date": "2023-01-07",
+      "temp_mean": -4.93,
+      "energy_gwh": 385.8
+    },
+    {
+      "date": "2023-01-08",
+      "temp_mean": -5.0,
+      "energy_gwh": 396.3
+    },
+    {
+      "date": "2023-01-09",
+      "temp_mean": -2.45,
+      "energy_gwh": 404.9
+    },
+    {
+      "date": "2023-01-10",
+      "temp_mean": -4.16,
+      "energy_gwh": 413.1
+    },
+    {
+      "date": "2023-01-11",
+      "temp_mean": -3.33,
+      "energy_gwh": 420.5
+    },
+    {
+      "date": "2023-01-12",
+      "temp_mean": -0.23,
+      "energy_gwh": 414.0
+    },
+    {
+      "date": "2023-01-13",
+      "temp_mean": -5.6,
+      "energy_gwh": 417.7
+    },
+    {
+      "date": "2023-01-14",
+      "temp_mean": -8.6,
+      "energy_gwh": 409.5
+    },
+    {
+      "date": "2023-01-15",
+      "temp_mean": -6.3,
+      "energy_gwh": 399.5
+    },
+    {
+      "date": "2023-01-16",
+      "temp_mean": -2.92,
+      "energy_gwh": 409.1
+    },
+    {
+      "date": "2023-01-17",
+      "temp_mean": 0.41,
+      "energy_gwh": 409.6
+    },
+    {
+      "date": "2023-01-18",
+      "temp_mean": -0.01,
+      "energy_gwh": 403.5
+    },
+    {
+      "date": "2023-01-19",
+      "temp_mean": -1.35,
+      "energy_gwh": 410.0
+    },
+    {
+      "date": "2023-01-20",
+      "temp_mean": -2.88,
+      "energy_gwh": 412.0
+    },
+    {
+      "date": "2023-01-21",
+      "temp_mean": -3.96,
+      "energy_gwh": 397.4
+    },
+    {
+      "date": "2023-01-22",
+      "temp_mean": -2.1,
+      "energy_gwh": 392.2
+    },
+    {
+      "date": "2023-01-23",
+      "temp_mean": -2.36,
+      "energy_gwh": 407.8
+    },
+    {
+      "date": "2023-01-24",
+      "temp_mean": -3.16,
+      "energy_gwh": 405.4
+    },
+    {
+      "date": "2023-01-25",
+      "temp_mean": -4.38,
+      "energy_gwh": 417.3
+    },
+    {
+      "date": "2023-01-26",
+      "temp_mean": -5.63,
+      "energy_gwh": 418.8
+    },
+    {
+      "date": "2023-01-27",
+      "temp_mean": -5.88,
+      "energy_gwh": 412.0
+    },
+    {
+      "date": "2023-01-28",
+      "temp_mean": -5.76,
+      "energy_gwh": 390.2
+    },
+    {
+      "date": "2023-01-29",
+      "temp_mean": -8.26,
+      "energy_gwh": 397.3
+    },
+    {
+      "date": "2023-01-30",
+      "temp_mean": -11.36,
+      "energy_gwh": 431.7
+    },
+    {
+      "date": "2023-01-31",
+      "temp_mean": -13.44,
+      "energy_gwh": 434.4
+    },
+    {
+      "date": "2023-02-01",
+      "temp_mean": -12.24,
+      "energy_gwh": 428.5
+    },
+    {
+      "date": "2023-02-02",
+      "temp_mean": -8.81,
+      "energy_gwh": 421.2
+    },
+    {
+      "date": "2023-02-03",
+      "temp_mean": -20.08,
+      "energy_gwh": 458.8
+    },
+    {
+      "date": "2023-02-04",
+      "temp_mean": -13.16,
+      "energy_gwh": 443.8
+    },
+    {
+      "date": "2023-02-05",
+      "temp_mean": -3.25,
+      "energy_gwh": 391.6
+    },
+    {
+      "date": "2023-02-06",
+      "temp_mean": -5.8,
+      "energy_gwh": 412.8
+    },
+    {
+      "date": "2023-02-07",
+      "temp_mean": -0.1,
+      "energy_gwh": 404.8
+    },
+    {
+      "date": "2023-02-08",
+      "temp_mean": -0.06,
+      "energy_gwh": 391.6
+    },
+    {
+      "date": "2023-02-09",
+      "temp_mean": 1.35,
+      "energy_gwh": 403.3
+    },
+    {
+      "date": "2023-02-10",
+      "temp_mean": -0.99,
+      "energy_gwh": 395.7
+    },
+    {
+      "date": "2023-02-11",
+      "temp_mean": -2.65,
+      "energy_gwh": 376.8
+    },
+    {
+      "date": "2023-02-12",
+      "temp_mean": 0.14,
+      "energy_gwh": 361.2
+    },
+    {
+      "date": "2023-02-13",
+      "temp_mean": 1.06,
+      "energy_gwh": 380.5
+    },
+    {
+      "date": "2023-02-14",
+      "temp_mean": 1.52,
+      "energy_gwh": 370.7
+    },
+    {
+      "date": "2023-02-15",
+      "temp_mean": 5.1,
+      "energy_gwh": 372.6
+    },
+    {
+      "date": "2023-02-16",
+      "temp_mean": -3.06,
+      "energy_gwh": 398.6
+    },
+    {
+      "date": "2023-02-17",
+      "temp_mean": -8.24,
+      "energy_gwh": 417.8
+    },
+    {
+      "date": "2023-02-18",
+      "temp_mean": -3.19,
+      "energy_gwh": 387.2
+    },
+    {
+      "date": "2023-02-19",
+      "temp_mean": 1.53,
+      "energy_gwh": 353.6
+    },
+    {
+      "date": "2023-02-20",
+      "temp_mean": -2.5,
+      "energy_gwh": 359.8
+    },
+    {
+      "date": "2023-02-21",
+      "temp_mean": -5.09,
+      "energy_gwh": 397.5
+    },
+    {
+      "date": "2023-02-22",
+      "temp_mean": -7.74,
+      "energy_gwh": 424.6
+    },
+    {
+      "date": "2023-02-23",
+      "temp_mean": -7.83,
+      "energy_gwh": 432.9
+    },
+    {
+      "date": "2023-02-24",
+      "temp_mean": -11.63,
+      "energy_gwh": 422.8
+    },
+    {
+      "date": "2023-02-25",
+      "temp_mean": -9.53,
+      "energy_gwh": 408.7
+    },
+    {
+      "date": "2023-02-26",
+      "temp_mean": -4.68,
+      "energy_gwh": 377.2
+    },
+    {
+      "date": "2023-02-27",
+      "temp_mean": -4.83,
+      "energy_gwh": 416.2
+    },
+    {
+      "date": "2023-02-28",
+      "temp_mean": -1.28,
+      "energy_gwh": 414.5
+    },
+    {
+      "date": "2023-03-01",
+      "temp_mean": -1.66,
+      "energy_gwh": 401.6
+    },
+    {
+      "date": "2023-03-02",
+      "temp_mean": -2.7,
+      "energy_gwh": 399.3
+    },
+    {
+      "date": "2023-03-03",
+      "temp_mean": -3.2,
+      "energy_gwh": 400.0
+    },
+    {
+      "date": "2023-03-04",
+      "temp_mean": -0.51,
+      "energy_gwh": 369.7
+    },
+    {
+      "date": "2023-03-05",
+      "temp_mean": 0.48,
+      "energy_gwh": 357.4
+    },
+    {
+      "date": "2023-03-06",
+      "temp_mean": -0.66,
+      "energy_gwh": 387.4
+    },
+    {
+      "date": "2023-03-07",
+      "temp_mean": -2.4,
+      "energy_gwh": 383.4
+    },
+    {
+      "date": "2023-03-08",
+      "temp_mean": -2.64,
+      "energy_gwh": 384.3
+    },
+    {
+      "date": "2023-03-09",
+      "temp_mean": -2.75,
+      "energy_gwh": 387.5
+    },
+    {
+      "date": "2023-03-10",
+      "temp_mean": -3.03,
+      "energy_gwh": 403.4
+    },
+    {
+      "date": "2023-03-11",
+      "temp_mean": -4.2,
+      "energy_gwh": 373.4
+    },
+    {
+      "date": "2023-03-12",
+      "temp_mean": -4.68,
+      "energy_gwh": 380.8
+    },
+    {
+      "date": "2023-03-13",
+      "temp_mean": -3.47,
+      "energy_gwh": 403.8
+    },
+    {
+      "date": "2023-03-14",
+      "temp_mean": -4.44,
+      "energy_gwh": 400.8
+    },
+    {
+      "date": "2023-03-15",
+      "temp_mean": -2.06,
+      "energy_gwh": 387.5
+    },
+    {
+      "date": "2023-03-16",
+      "temp_mean": 2.16,
+      "energy_gwh": 378.4
+    },
+    {
+      "date": "2023-03-17",
+      "temp_mean": 1.45,
+      "energy_gwh": 386.3
+    },
+    {
+      "date": "2023-03-18",
+      "temp_mean": -4.56,
+      "energy_gwh": 370.9
+    },
+    {
+      "date": "2023-03-19",
+      "temp_mean": -4.61,
+      "energy_gwh": 366.8
+    },
+    {
+      "date": "2023-03-20",
+      "temp_mean": -0.58,
+      "energy_gwh": 375.8
+    },
+    {
+      "date": "2023-03-21",
+      "temp_mean": 0.47,
+      "energy_gwh": 370.8
+    },
+    {
+      "date": "2023-03-22",
+      "temp_mean": 2.2,
+      "energy_gwh": 385.5
+    },
+    {
+      "date": "2023-03-23",
+      "temp_mean": 2.96,
+      "energy_gwh": 386.8
+    },
+    {
+      "date": "2023-03-24",
+      "temp_mean": -0.64,
+      "energy_gwh": 375.5
+    },
+    {
+      "date": "2023-03-25",
+      "temp_mean": 0.98,
+      "energy_gwh": 372.3
+    },
+    {
+      "date": "2023-03-26",
+      "temp_mean": 2.99,
+      "energy_gwh": 341.6
+    },
+    {
+      "date": "2023-03-27",
+      "temp_mean": 1.02,
+      "energy_gwh": 386.8
+    },
+    {
+      "date": "2023-03-28",
+      "temp_mean": 0.17,
+      "energy_gwh": 371.0
+    },
+    {
+      "date": "2023-03-29",
+      "temp_mean": -1.49,
+      "energy_gwh": 382.1
+    },
+    {
+      "date": "2023-03-30",
+      "temp_mean": -2.84,
+      "energy_gwh": 382.9
+    },
+    {
+      "date": "2023-03-31",
+      "temp_mean": 2.02,
+      "energy_gwh": 392.4
+    },
+    {
+      "date": "2023-04-01",
+      "temp_mean": 2.86,
+      "energy_gwh": 347.5
+    },
+    {
+      "date": "2023-04-02",
+      "temp_mean": -1.57,
+      "energy_gwh": 345.6
+    },
+    {
+      "date": "2023-04-03",
+      "temp_mean": 4.76,
+      "energy_gwh": 368.6
+    },
+    {
+      "date": "2023-04-04",
+      "temp_mean": 3.2,
+      "energy_gwh": 362.8
+    },
+    {
+      "date": "2023-04-05",
+      "temp_mean": 6.15,
+      "energy_gwh": 377.3
+    },
+    {
+      "date": "2023-04-06",
+      "temp_mean": 4.31,
+      "energy_gwh": 350.9
+    },
+    {
+      "date": "2023-04-07",
+      "temp_mean": -0.42,
+      "energy_gwh": 328.8
+    },
+    {
+      "date": "2023-04-08",
+      "temp_mean": 0.04,
+      "energy_gwh": 335.1
+    },
+    {
+      "date": "2023-04-09",
+      "temp_mean": 3.06,
+      "energy_gwh": 320.4
+    },
+    {
+      "date": "2023-04-10",
+      "temp_mean": 7.58,
+      "energy_gwh": 332.7
+    },
+    {
+      "date": "2023-04-11",
+      "temp_mean": 11.04,
+      "energy_gwh": 332.9
+    },
+    {
+      "date": "2023-04-12",
+      "temp_mean": 12.95,
+      "energy_gwh": 329.5
+    },
+    {
+      "date": "2023-04-13",
+      "temp_mean": 15.09,
+      "energy_gwh": 338.5
+    },
+    {
+      "date": "2023-04-14",
+      "temp_mean": 13.53,
+      "energy_gwh": 342.7
+    },
+    {
+      "date": "2023-04-15",
+      "temp_mean": 14.23,
+      "energy_gwh": 320.9
+    },
+    {
+      "date": "2023-04-16",
+      "temp_mean": 12.3,
+      "energy_gwh": 312.1
+    },
+    {
+      "date": "2023-04-17",
+      "temp_mean": 4.08,
+      "energy_gwh": 340.6
+    },
+    {
+      "date": "2023-04-18",
+      "temp_mean": 2.74,
+      "energy_gwh": 360.3
+    },
+    {
+      "date": "2023-04-19",
+      "temp_mean": 3.2,
+      "energy_gwh": 359.1
+    },
+    {
+      "date": "2023-04-20",
+      "temp_mean": 6.18,
+      "energy_gwh": 344.2
+    },
+    {
+      "date": "2023-04-21",
+      "temp_mean": 8.4,
+      "energy_gwh": 345.2
+    },
+    {
+      "date": "2023-04-22",
+      "temp_mean": 6.62,
+      "energy_gwh": 329.2
+    },
+    {
+      "date": "2023-04-23",
+      "temp_mean": 4.51,
+      "energy_gwh": 329.2
+    },
+    {
+      "date": "2023-04-24",
+      "temp_mean": 3.35,
+      "energy_gwh": 357.7
+    },
+    {
+      "date": "2023-04-25",
+      "temp_mean": 3.6,
+      "energy_gwh": 356.2
+    },
+    {
+      "date": "2023-04-26",
+      "temp_mean": 3.72,
+      "energy_gwh": 355.2
+    },
+    {
+      "date": "2023-04-27",
+      "temp_mean": 5.7,
+      "energy_gwh": 341.6
+    },
+    {
+      "date": "2023-04-28",
+      "temp_mean": 8.35,
+      "energy_gwh": 340.0
+    },
+    {
+      "date": "2023-04-29",
+      "temp_mean": 7.78,
+      "energy_gwh": 335.4
+    },
+    {
+      "date": "2023-04-30",
+      "temp_mean": 7.53,
+      "energy_gwh": 331.3
+    },
+    {
+      "date": "2023-05-01",
+      "temp_mean": 5.39,
+      "energy_gwh": 348.9
+    },
+    {
+      "date": "2023-05-02",
+      "temp_mean": 4.26,
+      "energy_gwh": 353.8
+    },
+    {
+      "date": "2023-05-03",
+      "temp_mean": 6.15,
+      "energy_gwh": 355.9
+    },
+    {
+      "date": "2023-05-04",
+      "temp_mean": 7.7,
+      "energy_gwh": 353.1
+    },
+    {
+      "date": "2023-05-05",
+      "temp_mean": 9.39,
+      "energy_gwh": 334.7
+    },
+    {
+      "date": "2023-05-06",
+      "temp_mean": 11.14,
+      "energy_gwh": 306.3
+    },
+    {
+      "date": "2023-05-07",
+      "temp_mean": 11.96,
+      "energy_gwh": 311.2
+    },
+    {
+      "date": "2023-05-08",
+      "temp_mean": 11.49,
+      "energy_gwh": 329.4
+    },
+    {
+      "date": "2023-05-09",
+      "temp_mean": 10.97,
+      "energy_gwh": 328.9
+    },
+    {
+      "date": "2023-05-10",
+      "temp_mean": 12.9,
+      "energy_gwh": 330.1
+    },
+    {
+      "date": "2023-05-11",
+      "temp_mean": 15.91,
+      "energy_gwh": 336.9
+    },
+    {
+      "date": "2023-05-12",
+      "temp_mean": 17.36,
+      "energy_gwh": 350.8
+    },
+    {
+      "date": "2023-05-13",
+      "temp_mean": 14.76,
+      "energy_gwh": 318.8
+    },
+    {
+      "date": "2023-05-14",
+      "temp_mean": 11.62,
+      "energy_gwh": 297.2
+    },
+    {
+      "date": "2023-05-15",
+      "temp_mean": 14.69,
+      "energy_gwh": 329.6
+    },
+    {
+      "date": "2023-05-16",
+      "temp_mean": 12.74,
+      "energy_gwh": 333.7
+    },
+    {
+      "date": "2023-05-17",
+      "temp_mean": 5.77,
+      "energy_gwh": 332.5
+    },
+    {
+      "date": "2023-05-18",
+      "temp_mean": 8.73,
+      "energy_gwh": 337.0
+    },
+    {
+      "date": "2023-05-19",
+      "temp_mean": 13.63,
+      "energy_gwh": 334.6
+    },
+    {
+      "date": "2023-05-20",
+      "temp_mean": 13.17,
+      "energy_gwh": 319.6
+    },
+    {
+      "date": "2023-05-21",
+      "temp_mean": 14.06,
+      "energy_gwh": 296.8
+    },
+    {
+      "date": "2023-05-22",
+      "temp_mean": 12.44,
+      "energy_gwh": 296.1
+    },
+    {
+      "date": "2023-05-23",
+      "temp_mean": 15.25,
+      "energy_gwh": 337.0
+    },
+    {
+      "date": "2023-05-24",
+      "temp_mean": 11.02,
+      "energy_gwh": 331.6
+    },
+    {
+      "date": "2023-05-25",
+      "temp_mean": 9.78,
+      "energy_gwh": 328.9
+    },
+    {
+      "date": "2023-05-26",
+      "temp_mean": 13.31,
+      "energy_gwh": 332.1
+    },
+    {
+      "date": "2023-05-27",
+      "temp_mean": 16.48,
+      "energy_gwh": 316.1
+    },
+    {
+      "date": "2023-05-28",
+      "temp_mean": 18.1,
+      "energy_gwh": 326.1
+    },
+    {
+      "date": "2023-05-29",
+      "temp_mean": 18.34,
+      "energy_gwh": 362.1
+    },
+    {
+      "date": "2023-05-30",
+      "temp_mean": 19.27,
+      "energy_gwh": 378.8
+    },
+    {
+      "date": "2023-05-31",
+      "temp_mean": 21.26,
+      "energy_gwh": 408.0
+    },
+    {
+      "date": "2023-06-01",
+      "temp_mean": 22.08,
+      "energy_gwh": 429.8
+    },
+    {
+      "date": "2023-06-02",
+      "temp_mean": 22.56,
+      "energy_gwh": 435.7
+    },
+    {
+      "date": "2023-06-03",
+      "temp_mean": 19.69,
+      "energy_gwh": 362.5
+    },
+    {
+      "date": "2023-06-04",
+      "temp_mean": 17.52,
+      "energy_gwh": 325.4
+    },
+    {
+      "date": "2023-06-05",
+      "temp_mean": 18.24,
+      "energy_gwh": 363.8
+    },
+    {
+      "date": "2023-06-06",
+      "temp_mean": 16.58,
+      "energy_gwh": 357.9
+    },
+    {
+      "date": "2023-06-07",
+      "temp_mean": 15.33,
+      "energy_gwh": 344.5
+    },
+    {
+      "date": "2023-06-08",
+      "temp_mean": 15.09,
+      "energy_gwh": 349.4
+    },
+    {
+      "date": "2023-06-09",
+      "temp_mean": 16.56,
+      "energy_gwh": 343.6
+    },
+    {
+      "date": "2023-06-10",
+      "temp_mean": 17.83,
+      "energy_gwh": 333.2
+    },
+    {
+      "date": "2023-06-11",
+      "temp_mean": 15.53,
+      "energy_gwh": 331.1
+    },
+    {
+      "date": "2023-06-12",
+      "temp_mean": 15.15,
+      "energy_gwh": 357.1
+    },
+    {
+      "date": "2023-06-13",
+      "temp_mean": 15.68,
+      "energy_gwh": 344.6
+    },
+    {
+      "date": "2023-06-14",
+      "temp_mean": 15.31,
+      "energy_gwh": 346.7
+    },
+    {
+      "date": "2023-06-15",
+      "temp_mean": 16.33,
+      "energy_gwh": 349.3
+    },
+    {
+      "date": "2023-06-16",
+      "temp_mean": 16.81,
+      "energy_gwh": 351.4
+    },
+    {
+      "date": "2023-06-17",
+      "temp_mean": 17.11,
+      "energy_gwh": 332.1
+    },
+    {
+      "date": "2023-06-18",
+      "temp_mean": 17.48,
+      "energy_gwh": 336.5
+    },
+    {
+      "date": "2023-06-19",
+      "temp_mean": 18.6,
+      "energy_gwh": 378.0
+    },
+    {
+      "date": "2023-06-20",
+      "temp_mean": 20.18,
+      "energy_gwh": 393.2
+    },
+    {
+      "date": "2023-06-21",
+      "temp_mean": 20.75,
+      "energy_gwh": 407.1
+    },
+    {
+      "date": "2023-06-22",
+      "temp_mean": 20.01,
+      "energy_gwh": 402.6
+    },
+    {
+      "date": "2023-06-23",
+      "temp_mean": 20.86,
+      "energy_gwh": 401.6
+    },
+    {
+      "date": "2023-06-24",
+      "temp_mean": 20.99,
+      "energy_gwh": 389.3
+    },
+    {
+      "date": "2023-06-25",
+      "temp_mean": 21.1,
+      "energy_gwh": 398.6
+    },
+    {
+      "date": "2023-06-26",
+      "temp_mean": 19.8,
+      "energy_gwh": 410.2
+    },
+    {
+      "date": "2023-06-27",
+      "temp_mean": 17.93,
+      "energy_gwh": 395.4
+    },
+    {
+      "date": "2023-06-28",
+      "temp_mean": 17.33,
+      "energy_gwh": 372.4
+    },
+    {
+      "date": "2023-06-29",
+      "temp_mean": 18.93,
+      "energy_gwh": 380.5
+    },
+    {
+      "date": "2023-06-30",
+      "temp_mean": 21.01,
+      "energy_gwh": 396.3
+    },
+    {
+      "date": "2023-07-01",
+      "temp_mean": 21.47,
+      "energy_gwh": 389.7
+    },
+    {
+      "date": "2023-07-02",
+      "temp_mean": 21.02,
+      "energy_gwh": 373.1
+    },
+    {
+      "date": "2023-07-03",
+      "temp_mean": 21.01,
+      "energy_gwh": 391.6
+    },
+    {
+      "date": "2023-07-04",
+      "temp_mean": 22.75,
+      "energy_gwh": 441.1
+    },
+    {
+      "date": "2023-07-05",
+      "temp_mean": 23.87,
+      "energy_gwh": 466.9
+    },
+    {
+      "date": "2023-07-06",
+      "temp_mean": 22.05,
+      "energy_gwh": 453.4
+    },
+    {
+      "date": "2023-07-07",
+      "temp_mean": 20.73,
+      "energy_gwh": 417.0
+    },
+    {
+      "date": "2023-07-08",
+      "temp_mean": 19.34,
+      "energy_gwh": 361.5
+    },
+    {
+      "date": "2023-07-09",
+      "temp_mean": 19.32,
+      "energy_gwh": 368.7
+    },
+    {
+      "date": "2023-07-10",
+      "temp_mean": 20.94,
+      "energy_gwh": 415.3
+    },
+    {
+      "date": "2023-07-11",
+      "temp_mean": 21.3,
+      "energy_gwh": 422.5
+    },
+    {
+      "date": "2023-07-12",
+      "temp_mean": 18.88,
+      "energy_gwh": 391.5
+    },
+    {
+      "date": "2023-07-13",
+      "temp_mean": 19.22,
+      "energy_gwh": 389.2
+    },
+    {
+      "date": "2023-07-14",
+      "temp_mean": 20.04,
+      "energy_gwh": 393.1
+    },
+    {
+      "date": "2023-07-15",
+      "temp_mean": 20.7,
+      "energy_gwh": 374.0
+    },
+    {
+      "date": "2023-07-16",
+      "temp_mean": 20.5,
+      "energy_gwh": 381.3
+    },
+    {
+      "date": "2023-07-17",
+      "temp_mean": 20.29,
+      "energy_gwh": 406.0
+    },
+    {
+      "date": "2023-07-18",
+      "temp_mean": 19.09,
+      "energy_gwh": 405.7
+    },
+    {
+      "date": "2023-07-19",
+      "temp_mean": 18.79,
+      "energy_gwh": 400.6
+    },
+    {
+      "date": "2023-07-20",
+      "temp_mean": 20.13,
+      "energy_gwh": 412.4
+    },
+    {
+      "date": "2023-07-21",
+      "temp_mean": 19.88,
+      "energy_gwh": 394.5
+    },
+    {
+      "date": "2023-07-22",
+      "temp_mean": 20.02,
+      "energy_gwh": 380.0
+    },
+    {
+      "date": "2023-07-23",
+      "temp_mean": 20.51,
+      "energy_gwh": 377.9
+    },
+    {
+      "date": "2023-07-24",
+      "temp_mean": 20.65,
+      "energy_gwh": 415.9
+    },
+    {
+      "date": "2023-07-25",
+      "temp_mean": 21.25,
+      "energy_gwh": 428.5
+    },
+    {
+      "date": "2023-07-26",
+      "temp_mean": 21.81,
+      "energy_gwh": 444.6
+    },
+    {
+      "date": "2023-07-27",
+      "temp_mean": 22.75,
+      "energy_gwh": 450.9
+    },
+    {
+      "date": "2023-07-28",
+      "temp_mean": 22.84,
+      "energy_gwh": 451.8
+    },
+    {
+      "date": "2023-07-29",
+      "temp_mean": 19.69,
+      "energy_gwh": 384.4
+    },
+    {
+      "date": "2023-07-30",
+      "temp_mean": 18.65,
+      "energy_gwh": 348.6
+    },
+    {
+      "date": "2023-07-31",
+      "temp_mean": 17.91,
+      "energy_gwh": 375.9
+    },
+    {
+      "date": "2023-08-01",
+      "temp_mean": 17.98,
+      "energy_gwh": 377.8
+    },
+    {
+      "date": "2023-08-02",
+      "temp_mean": 20.65,
+      "energy_gwh": 385.3
+    },
+    {
+      "date": "2023-08-03",
+      "temp_mean": 21.68,
+      "energy_gwh": 425.7
+    },
+    {
+      "date": "2023-08-04",
+      "temp_mean": 20.57,
+      "energy_gwh": 412.3
+    },
+    {
+      "date": "2023-08-05",
+      "temp_mean": 19.64,
+      "energy_gwh": 362.6
+    },
+    {
+      "date": "2023-08-06",
+      "temp_mean": 20.05,
+      "energy_gwh": 347.1
+    },
+    {
+      "date": "2023-08-07",
+      "temp_mean": 19.3,
+      "energy_gwh": 374.2
+    },
+    {
+      "date": "2023-08-08",
+      "temp_mean": 20.2,
+      "energy_gwh": 390.5
+    },
+    {
+      "date": "2023-08-09",
+      "temp_mean": 20.76,
+      "energy_gwh": 416.2
+    },
+    {
+      "date": "2023-08-10",
+      "temp_mean": 19.37,
+      "energy_gwh": 410.4
+    },
+    {
+      "date": "2023-08-11",
+      "temp_mean": 18.32,
+      "energy_gwh": 389.9
+    },
+    {
+      "date": "2023-08-12",
+      "temp_mean": 19.82,
+      "energy_gwh": 386.6
+    },
+    {
+      "date": "2023-08-13",
+      "temp_mean": 19.06,
+      "energy_gwh": 368.2
+    },
+    {
+      "date": "2023-08-14",
+      "temp_mean": 18.89,
+      "energy_gwh": 396.9
+    },
+    {
+      "date": "2023-08-15",
+      "temp_mean": 19.23,
+      "energy_gwh": 386.9
+    },
+    {
+      "date": "2023-08-16",
+      "temp_mean": 20.12,
+      "energy_gwh": 409.3
+    },
+    {
+      "date": "2023-08-17",
+      "temp_mean": 19.62,
+      "energy_gwh": 405.8
+    },
+    {
+      "date": "2023-08-18",
+      "temp_mean": 16.77,
+      "energy_gwh": 357.8
+    },
+    {
+      "date": "2023-08-19",
+      "temp_mean": 18.36,
+      "energy_gwh": 338.5
+    },
+    {
+      "date": "2023-08-20",
+      "temp_mean": 21.66,
+      "energy_gwh": 372.4
+    },
+    {
+      "date": "2023-08-21",
+      "temp_mean": 19.38,
+      "energy_gwh": 400.6
+    },
+    {
+      "date": "2023-08-22",
+      "temp_mean": 18.37,
+      "energy_gwh": 383.2
+    },
+    {
+      "date": "2023-08-23",
+      "temp_mean": 18.63,
+      "energy_gwh": 371.7
+    },
+    {
+      "date": "2023-08-24",
+      "temp_mean": 20.1,
+      "energy_gwh": 391.2
+    },
+    {
+      "date": "2023-08-25",
+      "temp_mean": 20.01,
+      "energy_gwh": 398.2
+    },
+    {
+      "date": "2023-08-26",
+      "temp_mean": 17.63,
+      "energy_gwh": 356.2
+    },
+    {
+      "date": "2023-08-27",
+      "temp_mean": 16.1,
+      "energy_gwh": 332.1
+    },
+    {
+      "date": "2023-08-28",
+      "temp_mean": 17.02,
+      "energy_gwh": 374.8
+    },
+    {
+      "date": "2023-08-29",
+      "temp_mean": 17.36,
+      "energy_gwh": 384.8
+    },
+    {
+      "date": "2023-08-30",
+      "temp_mean": 15.36,
+      "energy_gwh": 363.8
+    },
+    {
+      "date": "2023-08-31",
+      "temp_mean": 15.72,
+      "energy_gwh": 357.6
+    },
+    {
+      "date": "2023-09-01",
+      "temp_mean": 17.97,
+      "energy_gwh": 367.7
+    },
+    {
+      "date": "2023-09-02",
+      "temp_mean": 20.97,
+      "energy_gwh": 353.4
+    },
+    {
+      "date": "2023-09-03",
+      "temp_mean": 23.17,
+      "energy_gwh": 382.6
+    },
+    {
+      "date": "2023-09-04",
+      "temp_mean": 23.9,
+      "energy_gwh": 428.7
+    },
+    {
+      "date": "2023-09-05",
+      "temp_mean": 24.39,
+      "energy_gwh": 478.0
+    },
+    {
+      "date": "2023-09-06",
+      "temp_mean": 22.67,
+      "energy_gwh": 477.9
+    },
+    {
+      "date": "2023-09-07",
+      "temp_mean": 19.03,
+      "energy_gwh": 446.3
+    },
+    {
+      "date": "2023-09-08",
+      "temp_mean": 15.92,
+      "energy_gwh": 382.0
+    },
+    {
+      "date": "2023-09-09",
+      "temp_mean": 16.43,
+      "energy_gwh": 343.9
+    },
+    {
+      "date": "2023-09-10",
+      "temp_mean": 17.62,
+      "energy_gwh": 351.1
+    },
+    {
+      "date": "2023-09-11",
+      "temp_mean": 17.26,
+      "energy_gwh": 388.0
+    },
+    {
+      "date": "2023-09-12",
+      "temp_mean": 16.49,
+      "energy_gwh": 383.3
+    },
+    {
+      "date": "2023-09-13",
+      "temp_mean": 14.12,
+      "energy_gwh": 353.9
+    },
+    {
+      "date": "2023-09-14",
+      "temp_mean": 13.66,
+      "energy_gwh": 347.3
+    },
+    {
+      "date": "2023-09-15",
+      "temp_mean": 14.85,
+      "energy_gwh": 347.9
+    },
+    {
+      "date": "2023-09-16",
+      "temp_mean": 15.74,
+      "energy_gwh": 326.4
+    },
+    {
+      "date": "2023-09-17",
+      "temp_mean": 15.83,
+      "energy_gwh": 331.2
+    },
+    {
+      "date": "2023-09-18",
+      "temp_mean": 14.51,
+      "energy_gwh": 353.9
+    },
+    {
+      "date": "2023-09-19",
+      "temp_mean": 13.92,
+      "energy_gwh": 346.0
+    },
+    {
+      "date": "2023-09-20",
+      "temp_mean": 14.88,
+      "energy_gwh": 350.0
+    },
+    {
+      "date": "2023-09-21",
+      "temp_mean": 17.18,
+      "energy_gwh": 356.9
+    },
+    {
+      "date": "2023-09-22",
+      "temp_mean": 17.09,
+      "energy_gwh": 353.5
+    },
+    {
+      "date": "2023-09-23",
+      "temp_mean": 16.17,
+      "energy_gwh": 326.8
+    },
+    {
+      "date": "2023-09-24",
+      "temp_mean": 16.67,
+      "energy_gwh": 323.6
+    },
+    {
+      "date": "2023-09-25",
+      "temp_mean": 16.67,
+      "energy_gwh": 355.7
+    },
+    {
+      "date": "2023-09-26",
+      "temp_mean": 15.75,
+      "energy_gwh": 354.2
+    },
+    {
+      "date": "2023-09-27",
+      "temp_mean": 15.23,
+      "energy_gwh": 348.0
+    },
+    {
+      "date": "2023-09-28",
+      "temp_mean": 15.16,
+      "energy_gwh": 350.8
+    },
+    {
+      "date": "2023-09-29",
+      "temp_mean": 15.98,
+      "energy_gwh": 352.0
+    },
+    {
+      "date": "2023-09-30",
+      "temp_mean": 16.84,
+      "energy_gwh": 336.4
+    },
+    {
+      "date": "2023-10-01",
+      "temp_mean": 17.58,
+      "energy_gwh": 342.3
+    },
+    {
+      "date": "2023-10-02",
+      "temp_mean": 19.07,
+      "energy_gwh": 382.2
+    },
+    {
+      "date": "2023-10-03",
+      "temp_mean": 20.29,
+      "energy_gwh": 403.9
+    },
+    {
+      "date": "2023-10-04",
+      "temp_mean": 20.5,
+      "energy_gwh": 403.5
+    },
+    {
+      "date": "2023-10-05",
+      "temp_mean": 18.3,
+      "energy_gwh": 391.0
+    },
+    {
+      "date": "2023-10-06",
+      "temp_mean": 15.06,
+      "energy_gwh": 365.1
+    },
+    {
+      "date": "2023-10-07",
+      "temp_mean": 10.17,
+      "energy_gwh": 322.3
+    },
+    {
+      "date": "2023-10-08",
+      "temp_mean": 7.6,
+      "energy_gwh": 316.8
+    },
+    {
+      "date": "2023-10-09",
+      "temp_mean": 7.27,
+      "energy_gwh": 321.8
+    },
+    {
+      "date": "2023-10-10",
+      "temp_mean": 8.46,
+      "energy_gwh": 357.6
+    },
+    {
+      "date": "2023-10-11",
+      "temp_mean": 9.29,
+      "energy_gwh": 358.3
+    },
+    {
+      "date": "2023-10-12",
+      "temp_mean": 9.44,
+      "energy_gwh": 349.2
+    },
+    {
+      "date": "2023-10-13",
+      "temp_mean": 9.76,
+      "energy_gwh": 352.3
+    },
+    {
+      "date": "2023-10-14",
+      "temp_mean": 9.55,
+      "energy_gwh": 331.2
+    },
+    {
+      "date": "2023-10-15",
+      "temp_mean": 8.3,
+      "energy_gwh": 328.0
+    },
+    {
+      "date": "2023-10-16",
+      "temp_mean": 9.51,
+      "energy_gwh": 358.5
+    },
+    {
+      "date": "2023-10-17",
+      "temp_mean": 8.88,
+      "energy_gwh": 352.7
+    },
+    {
+      "date": "2023-10-18",
+      "temp_mean": 10.04,
+      "energy_gwh": 347.0
+    },
+    {
+      "date": "2023-10-19",
+      "temp_mean": 11.52,
+      "energy_gwh": 350.2
+    },
+    {
+      "date": "2023-10-20",
+      "temp_mean": 11.03,
+      "energy_gwh": 356.0
+    },
+    {
+      "date": "2023-10-21",
+      "temp_mean": 8.51,
+      "energy_gwh": 332.9
+    },
+    {
+      "date": "2023-10-22",
+      "temp_mean": 5.67,
+      "energy_gwh": 326.9
+    },
+    {
+      "date": "2023-10-23",
+      "temp_mean": 6.79,
+      "energy_gwh": 354.5
+    },
+    {
+      "date": "2023-10-24",
+      "temp_mean": 11.69,
+      "energy_gwh": 348.5
+    },
+    {
+      "date": "2023-10-25",
+      "temp_mean": 13.98,
+      "energy_gwh": 353.1
+    },
+    {
+      "date": "2023-10-26",
+      "temp_mean": 13.79,
+      "energy_gwh": 355.1
+    },
+    {
+      "date": "2023-10-27",
+      "temp_mean": 15.32,
+      "energy_gwh": 350.0
+    },
+    {
+      "date": "2023-10-28",
+      "temp_mean": 8.65,
+      "energy_gwh": 323.8
+    },
+    {
+      "date": "2023-10-29",
+      "temp_mean": 4.7,
+      "energy_gwh": 341.0
+    },
+    {
+      "date": "2023-10-30",
+      "temp_mean": 2.55,
+      "energy_gwh": 378.2
+    },
+    {
+      "date": "2023-10-31",
+      "temp_mean": 0.34,
+      "energy_gwh": 378.5
+    },
+    {
+      "date": "2023-11-01",
+      "temp_mean": 0.24,
+      "energy_gwh": 383.2
+    },
+    {
+      "date": "2023-11-02",
+      "temp_mean": 3.48,
+      "energy_gwh": 375.2
+    },
+    {
+      "date": "2023-11-03",
+      "temp_mean": 7.23,
+      "energy_gwh": 358.8
+    },
+    {
+      "date": "2023-11-04",
+      "temp_mean": 5.38,
+      "energy_gwh": 352.4
+    },
+    {
+      "date": "2023-11-05",
+      "temp_mean": 3.84,
+      "energy_gwh": 348.7
+    },
+    {
+      "date": "2023-11-06",
+      "temp_mean": 6.68,
+      "energy_gwh": 373.0
+    },
+    {
+      "date": "2023-11-07",
+      "temp_mean": 4.76,
+      "energy_gwh": 376.4
+    },
+    {
+      "date": "2023-11-08",
+      "temp_mean": 1.6,
+      "energy_gwh": 398.6
+    },
+    {
+      "date": "2023-11-09",
+      "temp_mean": 4.6,
+      "energy_gwh": 386.9
+    },
+    {
+      "date": "2023-11-10",
+      "temp_mean": 3.82,
+      "energy_gwh": 379.5
+    },
+    {
+      "date": "2023-11-11",
+      "temp_mean": 1.29,
+      "energy_gwh": 371.1
+    },
+    {
+      "date": "2023-11-12",
+      "temp_mean": 1.99,
+      "energy_gwh": 358.2
+    },
+    {
+      "date": "2023-11-13",
+      "temp_mean": 4.69,
+      "energy_gwh": 378.1
+    },
+    {
+      "date": "2023-11-14",
+      "temp_mean": 4.33,
+      "energy_gwh": 380.8
+    },
+    {
+      "date": "2023-11-15",
+      "temp_mean": 6.1,
+      "energy_gwh": 368.7
+    },
+    {
+      "date": "2023-11-16",
+      "temp_mean": 6.53,
+      "energy_gwh": 369.0
+    },
+    {
+      "date": "2023-11-17",
+      "temp_mean": 6.57,
+      "energy_gwh": 374.4
+    },
+    {
+      "date": "2023-11-18",
+      "temp_mean": 2.25,
+      "energy_gwh": 354.3
+    },
+    {
+      "date": "2023-11-19",
+      "temp_mean": 1.23,
+      "energy_gwh": 359.0
+    },
+    {
+      "date": "2023-11-20",
+      "temp_mean": -0.88,
+      "energy_gwh": 396.6
+    },
+    {
+      "date": "2023-11-21",
+      "temp_mean": 2.09,
+      "energy_gwh": 410.9
+    },
+    {
+      "date": "2023-11-22",
+      "temp_mean": 2.56,
+      "energy_gwh": 398.1
+    },
+    {
+      "date": "2023-11-23",
+      "temp_mean": 0.62,
+      "energy_gwh": 395.0
+    },
+    {
+      "date": "2023-11-24",
+      "temp_mean": -3.62,
+      "energy_gwh": 405.2
+    },
+    {
+      "date": "2023-11-25",
+      "temp_mean": -1.45,
+      "energy_gwh": 385.3
+    },
+    {
+      "date": "2023-11-26",
+      "temp_mean": 0.22,
+      "energy_gwh": 377.6
+    },
+    {
+      "date": "2023-11-27",
+      "temp_mean": -2.31,
+      "energy_gwh": 405.2
+    },
+    {
+      "date": "2023-11-28",
+      "temp_mean": -5.55,
+      "energy_gwh": 419.3
+    },
+    {
+      "date": "2023-11-29",
+      "temp_mean": -2.24,
+      "energy_gwh": 423.5
+    },
+    {
+      "date": "2023-11-30",
+      "temp_mean": 2.07,
+      "energy_gwh": 393.7
+    },
+    {
+      "date": "2023-12-01",
+      "temp_mean": 1.37,
+      "energy_gwh": 403.8
+    },
+    {
+      "date": "2023-12-02",
+      "temp_mean": 0.73,
+      "energy_gwh": 386.3
+    },
+    {
+      "date": "2023-12-03",
+      "temp_mean": 0.73,
+      "energy_gwh": 386.8
+    },
+    {
+      "date": "2023-12-04",
+      "temp_mean": 0.01,
+      "energy_gwh": 412.9
+    },
+    {
+      "date": "2023-12-05",
+      "temp_mean": -1.54,
+      "energy_gwh": 420.1
+    },
+    {
+      "date": "2023-12-06",
+      "temp_mean": -3.29,
+      "energy_gwh": 419.0
+    },
+    {
+      "date": "2023-12-07",
+      "temp_mean": -0.24,
+      "energy_gwh": 418.5
+    },
+    {
+      "date": "2023-12-08",
+      "temp_mean": 2.69,
+      "energy_gwh": 400.3
+    },
+    {
+      "date": "2023-12-09",
+      "temp_mean": 6.19,
+      "energy_gwh": 366.5
+    },
+    {
+      "date": "2023-12-10",
+      "temp_mean": 1.58,
+      "energy_gwh": 372.0
+    },
+    {
+      "date": "2023-12-11",
+      "temp_mean": -1.71,
+      "energy_gwh": 407.2
+    },
+    {
+      "date": "2023-12-12",
+      "temp_mean": -1.02,
+      "energy_gwh": 408.6
+    },
+    {
+      "date": "2023-12-13",
+      "temp_mean": -3.37,
+      "energy_gwh": 415.6
+    },
+    {
+      "date": "2023-12-14",
+      "temp_mean": 0.92,
+      "energy_gwh": 406.2
+    },
+    {
+      "date": "2023-12-15",
+      "temp_mean": 3.92,
+      "energy_gwh": 384.0
+    },
+    {
+      "date": "2023-12-16",
+      "temp_mean": 2.6,
+      "energy_gwh": 371.4
+    },
+    {
+      "date": "2023-12-17",
+      "temp_mean": 4.1,
+      "energy_gwh": 373.1
+    },
+    {
+      "date": "2023-12-18",
+      "temp_mean": 0.26,
+      "energy_gwh": 395.6
+    },
+    {
+      "date": "2023-12-19",
+      "temp_mean": -3.67,
+      "energy_gwh": 414.6
+    },
+    {
+      "date": "2023-12-20",
+      "temp_mean": -1.92,
+      "energy_gwh": 413.1
+    },
+    {
+      "date": "2023-12-21",
+      "temp_mean": -2.75,
+      "energy_gwh": 408.5
+    },
+    {
+      "date": "2023-12-22",
+      "temp_mean": -1.74,
+      "energy_gwh": 409.2
+    },
+    {
+      "date": "2023-12-23",
+      "temp_mean": 1.07,
+      "energy_gwh": 384.0
+    },
+    {
+      "date": "2023-12-24",
+      "temp_mean": 3.16,
+      "energy_gwh": 362.9
+    },
+    {
+      "date": "2023-12-25",
+      "temp_mean": 4.42,
+      "energy_gwh": 341.1
+    },
+    {
+      "date": "2023-12-26",
+      "temp_mean": 4.82,
+      "energy_gwh": 342.2
+    },
+    {
+      "date": "2023-12-27",
+      "temp_mean": 4.8,
+      "energy_gwh": 362.2
+    },
+    {
+      "date": "2023-12-28",
+      "temp_mean": 4.13,
+      "energy_gwh": 364.3
+    },
+    {
+      "date": "2023-12-29",
+      "temp_mean": 2.15,
+      "energy_gwh": 366.7
+    },
+    {
+      "date": "2023-12-30",
+      "temp_mean": -0.9,
+      "energy_gwh": 377.4
+    },
+    {
+      "date": "2023-12-31",
+      "temp_mean": -2.42,
+      "energy_gwh": 374.2
+    },
+    {
+      "date": "2024-01-01",
+      "temp_mean": -3.45,
+      "energy_gwh": 370.3
+    },
+    {
+      "date": "2024-01-02",
+      "temp_mean": -1.23,
+      "energy_gwh": 396.5
+    },
+    {
+      "date": "2024-01-03",
+      "temp_mean": -1.3,
+      "energy_gwh": 410.1
+    },
+    {
+      "date": "2024-01-04",
+      "temp_mean": -6.78,
+      "energy_gwh": 416.2
+    },
+    {
+      "date": "2024-01-05",
+      "temp_mean": -4.24,
+      "energy_gwh": 423.9
+    },
+    {
+      "date": "2024-01-06",
+      "temp_mean": -3.24,
+      "energy_gwh": 406.3
+    },
+    {
+      "date": "2024-01-07",
+      "temp_mean": -3.7,
+      "energy_gwh": 405.4
+    },
+    {
+      "date": "2024-01-08",
+      "temp_mean": -3.24,
+      "energy_gwh": 414.6
+    },
+    {
+      "date": "2024-01-09",
+      "temp_mean": -0.42,
+      "energy_gwh": 417.6
+    },
+    {
+      "date": "2024-01-10",
+      "temp_mean": -1.9,
+      "energy_gwh": 408.0
+    },
+    {
+      "date": "2024-01-11",
+      "temp_mean": -5.16,
+      "energy_gwh": 421.0
+    },
+    {
+      "date": "2024-01-12",
+      "temp_mean": -5.1,
+      "energy_gwh": 420.1
+    },
+    {
+      "date": "2024-01-13",
+      "temp_mean": -4.86,
+      "energy_gwh": 401.2
+    },
+    {
+      "date": "2024-01-14",
+      "temp_mean": -11.93,
+      "energy_gwh": 406.5
+    },
+    {
+      "date": "2024-01-15",
+      "temp_mean": -13.91,
+      "energy_gwh": 441.7
+    },
+    {
+      "date": "2024-01-16",
+      "temp_mean": -12.87,
+      "energy_gwh": 448.4
+    },
+    {
+      "date": "2024-01-17",
+      "temp_mean": -13.43,
+      "energy_gwh": 447.2
+    },
+    {
+      "date": "2024-01-18",
+      "temp_mean": -10.88,
+      "energy_gwh": 447.5
+    },
+    {
+      "date": "2024-01-19",
+      "temp_mean": -13.81,
+      "energy_gwh": 447.7
+    },
+    {
+      "date": "2024-01-20",
+      "temp_mean": -13.35,
+      "energy_gwh": 439.9
+    },
+    {
+      "date": "2024-01-21",
+      "temp_mean": -9.29,
+      "energy_gwh": 417.7
+    },
+    {
+      "date": "2024-01-22",
+      "temp_mean": -4.56,
+      "energy_gwh": 436.1
+    },
+    {
+      "date": "2024-01-23",
+      "temp_mean": -3.29,
+      "energy_gwh": 433.9
+    },
+    {
+      "date": "2024-01-24",
+      "temp_mean": -0.99,
+      "energy_gwh": 428.8
+    },
+    {
+      "date": "2024-01-25",
+      "temp_mean": 0.96,
+      "energy_gwh": 412.0
+    },
+    {
+      "date": "2024-01-26",
+      "temp_mean": 1.8,
+      "energy_gwh": 411.2
+    },
+    {
+      "date": "2024-01-27",
+      "temp_mean": 1.29,
+      "energy_gwh": 386.8
+    },
+    {
+      "date": "2024-01-28",
+      "temp_mean": 0.37,
+      "energy_gwh": 384.7
+    },
+    {
+      "date": "2024-01-29",
+      "temp_mean": -1.8,
+      "energy_gwh": 407.4
+    },
+    {
+      "date": "2024-01-30",
+      "temp_mean": -1.3,
+      "energy_gwh": 416.8
+    },
+    {
+      "date": "2024-01-31",
+      "temp_mean": 0.19,
+      "energy_gwh": 407.3
+    },
+    {
+      "date": "2024-02-01",
+      "temp_mean": 0.67,
+      "energy_gwh": 403.6
+    },
+    {
+      "date": "2024-02-02",
+      "temp_mean": -2.86,
+      "energy_gwh": 401.0
+    },
+    {
+      "date": "2024-02-03",
+      "temp_mean": -4.55,
+      "energy_gwh": 386.2
+    },
+    {
+      "date": "2024-02-04",
+      "temp_mean": -2.21,
+      "energy_gwh": 378.4
+    },
+    {
+      "date": "2024-02-05",
+      "temp_mean": -0.91,
+      "energy_gwh": 406.5
+    },
+    {
+      "date": "2024-02-06",
+      "temp_mean": -2.09,
+      "energy_gwh": 400.0
+    },
+    {
+      "date": "2024-02-07",
+      "temp_mean": -0.57,
+      "energy_gwh": 403.0
+    },
+    {
+      "date": "2024-02-08",
+      "temp_mean": 2.68,
+      "energy_gwh": 388.5
+    },
+    {
+      "date": "2024-02-09",
+      "temp_mean": 6.26,
+      "energy_gwh": 372.5
+    },
+    {
+      "date": "2024-02-10",
+      "temp_mean": 2.25,
+      "energy_gwh": 356.2
+    },
+    {
+      "date": "2024-02-11",
+      "temp_mean": -1.12,
+      "energy_gwh": 377.9
+    },
+    {
+      "date": "2024-02-12",
+      "temp_mean": -1.72,
+      "energy_gwh": 400.4
+    },
+    {
+      "date": "2024-02-13",
+      "temp_mean": -3.5,
+      "energy_gwh": 410.2
+    },
+    {
+      "date": "2024-02-14",
+      "temp_mean": -5.31,
+      "energy_gwh": 413.5
+    },
+    {
+      "date": "2024-02-15",
+      "temp_mean": -3.35,
+      "energy_gwh": 421.8
+    },
+    {
+      "date": "2024-02-16",
+      "temp_mean": -6.16,
+      "energy_gwh": 423.5
+    },
+    {
+      "date": "2024-02-17",
+      "temp_mean": -9.25,
+      "energy_gwh": 402.1
+    },
+    {
+      "date": "2024-02-18",
+      "temp_mean": -4.83,
+      "energy_gwh": 395.3
+    },
+    {
+      "date": "2024-02-19",
+      "temp_mean": -8.58,
+      "energy_gwh": 393.8
+    },
+    {
+      "date": "2024-02-20",
+      "temp_mean": -3.65,
+      "energy_gwh": 405.4
+    },
+    {
+      "date": "2024-02-21",
+      "temp_mean": 1.55,
+      "energy_gwh": 393.6
+    },
+    {
+      "date": "2024-02-22",
+      "temp_mean": 2.86,
+      "energy_gwh": 390.6
+    },
+    {
+      "date": "2024-02-23",
+      "temp_mean": -3.86,
+      "energy_gwh": 388.1
+    },
+    {
+      "date": "2024-02-24",
+      "temp_mean": -9.28,
+      "energy_gwh": 393.0
+    },
+    {
+      "date": "2024-02-25",
+      "temp_mean": -1.07,
+      "energy_gwh": 372.8
+    },
+    {
+      "date": "2024-02-26",
+      "temp_mean": 0.96,
+      "energy_gwh": 378.2
+    },
+    {
+      "date": "2024-02-27",
+      "temp_mean": 5.74,
+      "energy_gwh": 374.1
+    },
+    {
+      "date": "2024-02-28",
+      "temp_mean": -1.02,
+      "energy_gwh": 389.0
+    },
+    {
+      "date": "2024-02-29",
+      "temp_mean": -8.51,
+      "energy_gwh": 418.1
+    },
+    {
+      "date": "2024-03-01",
+      "temp_mean": -0.05,
+      "energy_gwh": 393.0
+    },
+    {
+      "date": "2024-03-02",
+      "temp_mean": 3.44,
+      "energy_gwh": 373.6
+    },
+    {
+      "date": "2024-03-03",
+      "temp_mean": 4.29,
+      "energy_gwh": 358.2
+    },
+    {
+      "date": "2024-03-04",
+      "temp_mean": 7.37,
+      "energy_gwh": 360.0
+    },
+    {
+      "date": "2024-03-05",
+      "temp_mean": 6.52,
+      "energy_gwh": 362.8
+    },
+    {
+      "date": "2024-03-06",
+      "temp_mean": 3.6,
+      "energy_gwh": 376.3
+    },
+    {
+      "date": "2024-03-07",
+      "temp_mean": 3.61,
+      "energy_gwh": 362.5
+    },
+    {
+      "date": "2024-03-08",
+      "temp_mean": 3.48,
+      "energy_gwh": 363.8
+    },
+    {
+      "date": "2024-03-09",
+      "temp_mean": 3.89,
+      "energy_gwh": 358.5
+    },
+    {
+      "date": "2024-03-10",
+      "temp_mean": -0.84,
+      "energy_gwh": 367.2
+    },
+    {
+      "date": "2024-03-11",
+      "temp_mean": 2.06,
+      "energy_gwh": 371.6
+    },
+    {
+      "date": "2024-03-12",
+      "temp_mean": 5.82,
+      "energy_gwh": 356.1
+    },
+    {
+      "date": "2024-03-13",
+      "temp_mean": 7.81,
+      "energy_gwh": 349.4
+    },
+    {
+      "date": "2024-03-14",
+      "temp_mean": 5.84,
+      "energy_gwh": 372.0
+    },
+    {
+      "date": "2024-03-15",
+      "temp_mean": 4.29,
+      "energy_gwh": 366.0
+    },
+    {
+      "date": "2024-03-16",
+      "temp_mean": 3.25,
+      "energy_gwh": 352.8
+    },
+    {
+      "date": "2024-03-17",
+      "temp_mean": 0.73,
+      "energy_gwh": 352.1
+    },
+    {
+      "date": "2024-03-18",
+      "temp_mean": -1.73,
+      "energy_gwh": 397.0
+    },
+    {
+      "date": "2024-03-19",
+      "temp_mean": -0.9,
+      "energy_gwh": 400.5
+    },
+    {
+      "date": "2024-03-20",
+      "temp_mean": -3.81,
+      "energy_gwh": 394.5
+    },
+    {
+      "date": "2024-03-21",
+      "temp_mean": -6.6,
+      "energy_gwh": 408.4
+    },
+    {
+      "date": "2024-03-22",
+      "temp_mean": -5.08,
+      "energy_gwh": 419.5
+    },
+    {
+      "date": "2024-03-23",
+      "temp_mean": -4.29,
+      "energy_gwh": 381.0
+    },
+    {
+      "date": "2024-03-24",
+      "temp_mean": -3.63,
+      "energy_gwh": 364.3
+    },
+    {
+      "date": "2024-03-25",
+      "temp_mean": 3.57,
+      "energy_gwh": 374.6
+    },
+    {
+      "date": "2024-03-26",
+      "temp_mean": 5.1,
+      "energy_gwh": 381.3
+    },
+    {
+      "date": "2024-03-27",
+      "temp_mean": 2.91,
+      "energy_gwh": 376.0
+    },
+    {
+      "date": "2024-03-28",
+      "temp_mean": 0.94,
+      "energy_gwh": 361.3
+    },
+    {
+      "date": "2024-03-29",
+      "temp_mean": 0.67,
+      "energy_gwh": 344.5
+    },
+    {
+      "date": "2024-03-30",
+      "temp_mean": 1.4,
+      "energy_gwh": 346.4
+    },
+    {
+      "date": "2024-03-31",
+      "temp_mean": 2.82,
+      "energy_gwh": 339.0
+    },
+    {
+      "date": "2024-04-01",
+      "temp_mean": 3.44,
+      "energy_gwh": 355.0
+    },
+    {
+      "date": "2024-04-02",
+      "temp_mean": 4.69,
+      "energy_gwh": 371.1
+    },
+    {
+      "date": "2024-04-03",
+      "temp_mean": 3.65,
+      "energy_gwh": 387.9
+    },
+    {
+      "date": "2024-04-04",
+      "temp_mean": 2.41,
+      "energy_gwh": 391.6
+    },
+    {
+      "date": "2024-04-05",
+      "temp_mean": 2.54,
+      "energy_gwh": 372.8
+    },
+    {
+      "date": "2024-04-06",
+      "temp_mean": 4.74,
+      "energy_gwh": 331.6
+    },
+    {
+      "date": "2024-04-07",
+      "temp_mean": 6.09,
+      "energy_gwh": 317.6
+    },
+    {
+      "date": "2024-04-08",
+      "temp_mean": 8.24,
+      "energy_gwh": 350.9
+    },
+    {
+      "date": "2024-04-09",
+      "temp_mean": 10.38,
+      "energy_gwh": 341.1
+    },
+    {
+      "date": "2024-04-10",
+      "temp_mean": 9.98,
+      "energy_gwh": 338.6
+    },
+    {
+      "date": "2024-04-11",
+      "temp_mean": 9.12,
+      "energy_gwh": 359.3
+    },
+    {
+      "date": "2024-04-12",
+      "temp_mean": 7.73,
+      "energy_gwh": 354.5
+    },
+    {
+      "date": "2024-04-13",
+      "temp_mean": 6.33,
+      "energy_gwh": 329.7
+    },
+    {
+      "date": "2024-04-14",
+      "temp_mean": 8.87,
+      "energy_gwh": 324.6
+    },
+    {
+      "date": "2024-04-15",
+      "temp_mean": 8.61,
+      "energy_gwh": 340.4
+    },
+    {
+      "date": "2024-04-16",
+      "temp_mean": 8.29,
+      "energy_gwh": 339.4
+    },
+    {
+      "date": "2024-04-17",
+      "temp_mean": 7.55,
+      "energy_gwh": 359.2
+    },
+    {
+      "date": "2024-04-18",
+      "temp_mean": 9.43,
+      "energy_gwh": 361.3
+    },
+    {
+      "date": "2024-04-19",
+      "temp_mean": 7.95,
+      "energy_gwh": 353.5
+    },
+    {
+      "date": "2024-04-20",
+      "temp_mean": 4.85,
+      "energy_gwh": 337.7
+    },
+    {
+      "date": "2024-04-21",
+      "temp_mean": 4.73,
+      "energy_gwh": 329.8
+    },
+    {
+      "date": "2024-04-22",
+      "temp_mean": 6.36,
+      "energy_gwh": 343.3
+    },
+    {
+      "date": "2024-04-23",
+      "temp_mean": 8.72,
+      "energy_gwh": 349.9
+    },
+    {
+      "date": "2024-04-24",
+      "temp_mean": 2.81,
+      "energy_gwh": 352.6
+    },
+    {
+      "date": "2024-04-25",
+      "temp_mean": 3.33,
+      "energy_gwh": 353.9
+    },
+    {
+      "date": "2024-04-26",
+      "temp_mean": 6.97,
+      "energy_gwh": 335.9
+    },
+    {
+      "date": "2024-04-27",
+      "temp_mean": 11.21,
+      "energy_gwh": 324.3
+    },
+    {
+      "date": "2024-04-28",
+      "temp_mean": 13.26,
+      "energy_gwh": 321.8
+    },
+    {
+      "date": "2024-04-29",
+      "temp_mean": 9.95,
+      "energy_gwh": 347.3
+    },
+    {
+      "date": "2024-04-30",
+      "temp_mean": 10.75,
+      "energy_gwh": 352.3
+    },
+    {
+      "date": "2024-05-01",
+      "temp_mean": 11.03,
+      "energy_gwh": 338.2
+    },
+    {
+      "date": "2024-05-02",
+      "temp_mean": 11.87,
+      "energy_gwh": 334.2
+    },
+    {
+      "date": "2024-05-03",
+      "temp_mean": 12.65,
+      "energy_gwh": 337.6
+    },
+    {
+      "date": "2024-05-04",
+      "temp_mean": 14.35,
+      "energy_gwh": 312.9
+    },
+    {
+      "date": "2024-05-05",
+      "temp_mean": 13.55,
+      "energy_gwh": 321.3
+    },
+    {
+      "date": "2024-05-06",
+      "temp_mean": 12.15,
+      "energy_gwh": 335.3
+    },
+    {
+      "date": "2024-05-07",
+      "temp_mean": 13.11,
+      "energy_gwh": 336.0
+    },
+    {
+      "date": "2024-05-08",
+      "temp_mean": 12.74,
+      "energy_gwh": 341.1
+    },
+    {
+      "date": "2024-05-09",
+      "temp_mean": 10.4,
+      "energy_gwh": 340.4
+    },
+    {
+      "date": "2024-05-10",
+      "temp_mean": 10.6,
+      "energy_gwh": 335.6
+    },
+    {
+      "date": "2024-05-11",
+      "temp_mean": 10.43,
+      "energy_gwh": 314.5
+    },
+    {
+      "date": "2024-05-12",
+      "temp_mean": 12.2,
+      "energy_gwh": 309.4
+    },
+    {
+      "date": "2024-05-13",
+      "temp_mean": 15.12,
+      "energy_gwh": 339.4
+    },
+    {
+      "date": "2024-05-14",
+      "temp_mean": 13.92,
+      "energy_gwh": 351.5
+    },
+    {
+      "date": "2024-05-15",
+      "temp_mean": 13.57,
+      "energy_gwh": 346.9
+    },
+    {
+      "date": "2024-05-16",
+      "temp_mean": 14.42,
+      "energy_gwh": 352.3
+    },
+    {
+      "date": "2024-05-17",
+      "temp_mean": 15.17,
+      "energy_gwh": 353.9
+    },
+    {
+      "date": "2024-05-18",
+      "temp_mean": 16.33,
+      "energy_gwh": 331.8
+    },
+    {
+      "date": "2024-05-19",
+      "temp_mean": 18.12,
+      "energy_gwh": 331.2
+    },
+    {
+      "date": "2024-05-20",
+      "temp_mean": 18.27,
+      "energy_gwh": 348.8
+    },
+    {
+      "date": "2024-05-21",
+      "temp_mean": 19.02,
+      "energy_gwh": 401.1
+    },
+    {
+      "date": "2024-05-22",
+      "temp_mean": 19.5,
+      "energy_gwh": 415.4
+    },
+    {
+      "date": "2024-05-23",
+      "temp_mean": 17.35,
+      "energy_gwh": 386.4
+    },
+    {
+      "date": "2024-05-24",
+      "temp_mean": 14.99,
+      "energy_gwh": 370.2
+    },
+    {
+      "date": "2024-05-25",
+      "temp_mean": 15.77,
+      "energy_gwh": 336.6
+    },
+    {
+      "date": "2024-05-26",
+      "temp_mean": 16.3,
+      "energy_gwh": 325.4
+    },
+    {
+      "date": "2024-05-27",
+      "temp_mean": 16.61,
+      "energy_gwh": 361.8
+    },
+    {
+      "date": "2024-05-28",
+      "temp_mean": 15.5,
+      "energy_gwh": 354.2
+    },
+    {
+      "date": "2024-05-29",
+      "temp_mean": 13.12,
+      "energy_gwh": 340.0
+    },
+    {
+      "date": "2024-05-30",
+      "temp_mean": 12.76,
+      "energy_gwh": 336.4
+    },
+    {
+      "date": "2024-05-31",
+      "temp_mean": 15.54,
+      "energy_gwh": 343.9
+    },
+    {
+      "date": "2024-06-01",
+      "temp_mean": 16.92,
+      "energy_gwh": 328.4
+    },
+    {
+      "date": "2024-06-02",
+      "temp_mean": 16.72,
+      "energy_gwh": 333.0
+    },
+    {
+      "date": "2024-06-03",
+      "temp_mean": 17.21,
+      "energy_gwh": 378.6
+    },
+    {
+      "date": "2024-06-04",
+      "temp_mean": 19.07,
+      "energy_gwh": 405.2
+    },
+    {
+      "date": "2024-06-05",
+      "temp_mean": 20.17,
+      "energy_gwh": 409.5
+    },
+    {
+      "date": "2024-06-06",
+      "temp_mean": 18.33,
+      "energy_gwh": 396.9
+    },
+    {
+      "date": "2024-06-07",
+      "temp_mean": 15.98,
+      "energy_gwh": 356.4
+    },
+    {
+      "date": "2024-06-08",
+      "temp_mean": 16.11,
+      "energy_gwh": 326.4
+    },
+    {
+      "date": "2024-06-09",
+      "temp_mean": 14.79,
+      "energy_gwh": 318.2
+    },
+    {
+      "date": "2024-06-10",
+      "temp_mean": 12.73,
+      "energy_gwh": 343.6
+    },
+    {
+      "date": "2024-06-11",
+      "temp_mean": 13.55,
+      "energy_gwh": 349.2
+    },
+    {
+      "date": "2024-06-12",
+      "temp_mean": 17.72,
+      "energy_gwh": 361.7
+    },
+    {
+      "date": "2024-06-13",
+      "temp_mean": 20.86,
+      "energy_gwh": 399.7
+    },
+    {
+      "date": "2024-06-14",
+      "temp_mean": 17.5,
+      "energy_gwh": 387.4
+    },
+    {
+      "date": "2024-06-15",
+      "temp_mean": 15.68,
+      "energy_gwh": 340.0
+    },
+    {
+      "date": "2024-06-16",
+      "temp_mean": 17.71,
+      "energy_gwh": 338.7
+    },
+    {
+      "date": "2024-06-17",
+      "temp_mean": 22.24,
+      "energy_gwh": 422.6
+    },
+    {
+      "date": "2024-06-18",
+      "temp_mean": 23.45,
+      "energy_gwh": 473.0
+    },
+    {
+      "date": "2024-06-19",
+      "temp_mean": 24.97,
+      "energy_gwh": 490.2
+    },
+    {
+      "date": "2024-06-20",
+      "temp_mean": 22.37,
+      "energy_gwh": 477.3
+    },
+    {
+      "date": "2024-06-21",
+      "temp_mean": 21.26,
+      "energy_gwh": 445.3
+    },
+    {
+      "date": "2024-06-22",
+      "temp_mean": 20.64,
+      "energy_gwh": 407.6
+    },
+    {
+      "date": "2024-06-23",
+      "temp_mean": 20.97,
+      "energy_gwh": 390.7
+    },
+    {
+      "date": "2024-06-24",
+      "temp_mean": 20.18,
+      "energy_gwh": 410.7
+    },
+    {
+      "date": "2024-06-25",
+      "temp_mean": 21.49,
+      "energy_gwh": 399.8
+    },
+    {
+      "date": "2024-06-26",
+      "temp_mean": 19.26,
+      "energy_gwh": 413.1
+    },
+    {
+      "date": "2024-06-27",
+      "temp_mean": 16.46,
+      "energy_gwh": 370.0
+    },
+    {
+      "date": "2024-06-28",
+      "temp_mean": 16.67,
+      "energy_gwh": 362.7
+    },
+    {
+      "date": "2024-06-29",
+      "temp_mean": 20.11,
+      "energy_gwh": 374.2
+    },
+    {
+      "date": "2024-06-30",
+      "temp_mean": 17.13,
+      "energy_gwh": 333.7
+    },
+    {
+      "date": "2024-07-01",
+      "temp_mean": 17.39,
+      "energy_gwh": 327.8
+    },
+    {
+      "date": "2024-07-02",
+      "temp_mean": 19.07,
+      "energy_gwh": 373.4
+    },
+    {
+      "date": "2024-07-03",
+      "temp_mean": 22.53,
+      "energy_gwh": 426.5
+    },
+    {
+      "date": "2024-07-04",
+      "temp_mean": 22.14,
+      "energy_gwh": 448.3
+    },
+    {
+      "date": "2024-07-05",
+      "temp_mean": 21.24,
+      "energy_gwh": 442.4
+    },
+    {
+      "date": "2024-07-06",
+      "temp_mean": 20.99,
+      "energy_gwh": 412.3
+    },
+    {
+      "date": "2024-07-07",
+      "temp_mean": 20.57,
+      "energy_gwh": 408.6
+    },
+    {
+      "date": "2024-07-08",
+      "temp_mean": 22.06,
+      "energy_gwh": 449.7
+    },
+    {
+      "date": "2024-07-09",
+      "temp_mean": 22.61,
+      "energy_gwh": 458.8
+    },
+    {
+      "date": "2024-07-10",
+      "temp_mean": 20.37,
+      "energy_gwh": 408.7
+    },
+    {
+      "date": "2024-07-11",
+      "temp_mean": 20.79,
+      "energy_gwh": 416.4
+    },
+    {
+      "date": "2024-07-12",
+      "temp_mean": 22.01,
+      "energy_gwh": 432.9
+    },
+    {
+      "date": "2024-07-13",
+      "temp_mean": 23.0,
+      "energy_gwh": 420.7
+    },
+    {
+      "date": "2024-07-14",
+      "temp_mean": 23.27,
+      "energy_gwh": 422.1
+    },
+    {
+      "date": "2024-07-15",
+      "temp_mean": 22.42,
+      "energy_gwh": 449.7
+    },
+    {
+      "date": "2024-07-16",
+      "temp_mean": 22.49,
+      "energy_gwh": 435.5
+    },
+    {
+      "date": "2024-07-17",
+      "temp_mean": 20.61,
+      "energy_gwh": 428.8
+    },
+    {
+      "date": "2024-07-18",
+      "temp_mean": 18.25,
+      "energy_gwh": 382.4
+    },
+    {
+      "date": "2024-07-19",
+      "temp_mean": 19.6,
+      "energy_gwh": 387.2
+    },
+    {
+      "date": "2024-07-20",
+      "temp_mean": 20.37,
+      "energy_gwh": 383.4
+    },
+    {
+      "date": "2024-07-21",
+      "temp_mean": 20.12,
+      "energy_gwh": 393.6
+    },
+    {
+      "date": "2024-07-22",
+      "temp_mean": 20.58,
+      "energy_gwh": 425.8
+    },
+    {
+      "date": "2024-07-23",
+      "temp_mean": 20.75,
+      "energy_gwh": 439.1
+    },
+    {
+      "date": "2024-07-24",
+      "temp_mean": 19.71,
+      "energy_gwh": 426.8
+    },
+    {
+      "date": "2024-07-25",
+      "temp_mean": 18.9,
+      "energy_gwh": 396.5
+    },
+    {
+      "date": "2024-07-26",
+      "temp_mean": 20.01,
+      "energy_gwh": 400.8
+    },
+    {
+      "date": "2024-07-27",
+      "temp_mean": 21.74,
+      "energy_gwh": 394.9
+    },
+    {
+      "date": "2024-07-28",
+      "temp_mean": 23.19,
+      "energy_gwh": 415.7
+    },
+    {
+      "date": "2024-07-29",
+      "temp_mean": 23.32,
+      "energy_gwh": 458.6
+    },
+    {
+      "date": "2024-07-30",
+      "temp_mean": 23.67,
+      "energy_gwh": 473.4
+    },
+    {
+      "date": "2024-07-31",
+      "temp_mean": 24.26,
+      "energy_gwh": 485.6
+    },
+    {
+      "date": "2024-08-01",
+      "temp_mean": 24.76,
+      "energy_gwh": 485.4
+    },
+    {
+      "date": "2024-08-02",
+      "temp_mean": 24.62,
+      "energy_gwh": 475.9
+    },
+    {
+      "date": "2024-08-03",
+      "temp_mean": 23.97,
+      "energy_gwh": 446.0
+    },
+    {
+      "date": "2024-08-04",
+      "temp_mean": 22.83,
+      "energy_gwh": 422.1
+    },
+    {
+      "date": "2024-08-05",
+      "temp_mean": 20.93,
+      "energy_gwh": 412.9
+    },
+    {
+      "date": "2024-08-06",
+      "temp_mean": 18.94,
+      "energy_gwh": 389.0
+    },
+    {
+      "date": "2024-08-07",
+      "temp_mean": 19.52,
+      "energy_gwh": 385.8
+    },
+    {
+      "date": "2024-08-08",
+      "temp_mean": 20.42,
+      "energy_gwh": 413.3
+    },
+    {
+      "date": "2024-08-09",
+      "temp_mean": 20.06,
+      "energy_gwh": 426.7
+    },
+    {
+      "date": "2024-08-10",
+      "temp_mean": 17.71,
+      "energy_gwh": 353.7
+    },
+    {
+      "date": "2024-08-11",
+      "temp_mean": 17.75,
+      "energy_gwh": 343.8
+    },
+    {
+      "date": "2024-08-12",
+      "temp_mean": 18.92,
+      "energy_gwh": 382.2
+    },
+    {
+      "date": "2024-08-13",
+      "temp_mean": 20.72,
+      "energy_gwh": 408.3
+    },
+    {
+      "date": "2024-08-14",
+      "temp_mean": 21.2,
+      "energy_gwh": 425.4
+    },
+    {
+      "date": "2024-08-15",
+      "temp_mean": 21.63,
+      "energy_gwh": 438.1
+    },
+    {
+      "date": "2024-08-16",
+      "temp_mean": 21.36,
+      "energy_gwh": 430.4
+    },
+    {
+      "date": "2024-08-17",
+      "temp_mean": 21.59,
+      "energy_gwh": 409.9
+    },
+    {
+      "date": "2024-08-18",
+      "temp_mean": 20.05,
+      "energy_gwh": 397.6
+    },
+    {
+      "date": "2024-08-19",
+      "temp_mean": 16.5,
+      "energy_gwh": 364.0
+    },
+    {
+      "date": "2024-08-20",
+      "temp_mean": 15.2,
+      "energy_gwh": 349.5
+    },
+    {
+      "date": "2024-08-21",
+      "temp_mean": 15.71,
+      "energy_gwh": 357.3
+    },
+    {
+      "date": "2024-08-22",
+      "temp_mean": 17.75,
+      "energy_gwh": 369.5
+    },
+    {
+      "date": "2024-08-23",
+      "temp_mean": 19.11,
+      "energy_gwh": 381.7
+    },
+    {
+      "date": "2024-08-24",
+      "temp_mean": 20.0,
+      "energy_gwh": 375.6
+    },
+    {
+      "date": "2024-08-25",
+      "temp_mean": 21.08,
+      "energy_gwh": 399.8
+    },
+    {
+      "date": "2024-08-26",
+      "temp_mean": 22.93,
+      "energy_gwh": 449.0
+    },
+    {
+      "date": "2024-08-27",
+      "temp_mean": 23.22,
+      "energy_gwh": 465.9
+    },
+    {
+      "date": "2024-08-28",
+      "temp_mean": 19.12,
+      "energy_gwh": 435.4
+    },
+    {
+      "date": "2024-08-29",
+      "temp_mean": 18.18,
+      "energy_gwh": 394.3
+    },
+    {
+      "date": "2024-08-30",
+      "temp_mean": 20.55,
+      "energy_gwh": 415.6
+    },
+    {
+      "date": "2024-08-31",
+      "temp_mean": 21.13,
+      "energy_gwh": 407.0
+    },
+    {
+      "date": "2024-09-01",
+      "temp_mean": 18.74,
+      "energy_gwh": 364.2
+    },
+    {
+      "date": "2024-09-02",
+      "temp_mean": 15.33,
+      "energy_gwh": 325.2
+    },
+    {
+      "date": "2024-09-03",
+      "temp_mean": 16.58,
+      "energy_gwh": 361.6
+    },
+    {
+      "date": "2024-09-04",
+      "temp_mean": 18.71,
+      "energy_gwh": 377.4
+    },
+    {
+      "date": "2024-09-05",
+      "temp_mean": 19.33,
+      "energy_gwh": 391.8
+    },
+    {
+      "date": "2024-09-06",
+      "temp_mean": 16.51,
+      "energy_gwh": 388.4
+    },
+    {
+      "date": "2024-09-07",
+      "temp_mean": 11.98,
+      "energy_gwh": 335.4
+    },
+    {
+      "date": "2024-09-08",
+      "temp_mean": 12.96,
+      "energy_gwh": 320.1
+    },
+    {
+      "date": "2024-09-09",
+      "temp_mean": 15.96,
+      "energy_gwh": 359.8
+    },
+    {
+      "date": "2024-09-10",
+      "temp_mean": 16.48,
+      "energy_gwh": 364.1
+    },
+    {
+      "date": "2024-09-11",
+      "temp_mean": 18.27,
+      "energy_gwh": 374.7
+    },
+    {
+      "date": "2024-09-12",
+      "temp_mean": 19.66,
+      "energy_gwh": 392.1
+    },
+    {
+      "date": "2024-09-13",
+      "temp_mean": 19.86,
+      "energy_gwh": 399.8
+    },
+    {
+      "date": "2024-09-14",
+      "temp_mean": 19.94,
+      "energy_gwh": 381.0
+    },
+    {
+      "date": "2024-09-15",
+      "temp_mean": 20.65,
+      "energy_gwh": 390.2
+    },
+    {
+      "date": "2024-09-16",
+      "temp_mean": 20.77,
+      "energy_gwh": 419.1
+    },
+    {
+      "date": "2024-09-17",
+      "temp_mean": 19.94,
+      "energy_gwh": 407.3
+    },
+    {
+      "date": "2024-09-18",
+      "temp_mean": 19.96,
+      "energy_gwh": 400.3
+    },
+    {
+      "date": "2024-09-19",
+      "temp_mean": 19.91,
+      "energy_gwh": 407.9
+    },
+    {
+      "date": "2024-09-20",
+      "temp_mean": 19.93,
+      "energy_gwh": 399.1
+    },
+    {
+      "date": "2024-09-21",
+      "temp_mean": 19.84,
+      "energy_gwh": 383.4
+    },
+    {
+      "date": "2024-09-22",
+      "temp_mean": 18.37,
+      "energy_gwh": 369.1
+    },
+    {
+      "date": "2024-09-23",
+      "temp_mean": 16.63,
+      "energy_gwh": 388.4
+    },
+    {
+      "date": "2024-09-24",
+      "temp_mean": 16.95,
+      "energy_gwh": 377.4
+    },
+    {
+      "date": "2024-09-25",
+      "temp_mean": 17.92,
+      "energy_gwh": 379.6
+    },
+    {
+      "date": "2024-09-26",
+      "temp_mean": 17.64,
+      "energy_gwh": 376.0
+    },
+    {
+      "date": "2024-09-27",
+      "temp_mean": 17.4,
+      "energy_gwh": 357.4
+    },
+    {
+      "date": "2024-09-28",
+      "temp_mean": 17.95,
+      "energy_gwh": 345.9
+    },
+    {
+      "date": "2024-09-29",
+      "temp_mean": 17.82,
+      "energy_gwh": 354.3
+    },
+    {
+      "date": "2024-09-30",
+      "temp_mean": 17.23,
+      "energy_gwh": 373.2
+    },
+    {
+      "date": "2024-10-01",
+      "temp_mean": 16.31,
+      "energy_gwh": 379.5
+    },
+    {
+      "date": "2024-10-02",
+      "temp_mean": 13.53,
+      "energy_gwh": 356.3
+    },
+    {
+      "date": "2024-10-03",
+      "temp_mean": 15.16,
+      "energy_gwh": 358.1
+    },
+    {
+      "date": "2024-10-04",
+      "temp_mean": 14.0,
+      "energy_gwh": 357.9
+    },
+    {
+      "date": "2024-10-05",
+      "temp_mean": 12.88,
+      "energy_gwh": 326.1
+    },
+    {
+      "date": "2024-10-06",
+      "temp_mean": 15.05,
+      "energy_gwh": 331.8
+    },
+    {
+      "date": "2024-10-07",
+      "temp_mean": 11.52,
+      "energy_gwh": 350.1
+    },
+    {
+      "date": "2024-10-08",
+      "temp_mean": 10.33,
+      "energy_gwh": 356.1
+    },
+    {
+      "date": "2024-10-09",
+      "temp_mean": 8.7,
+      "energy_gwh": 355.0
+    },
+    {
+      "date": "2024-10-10",
+      "temp_mean": 9.16,
+      "energy_gwh": 360.7
+    },
+    {
+      "date": "2024-10-11",
+      "temp_mean": 13.59,
+      "energy_gwh": 355.9
+    },
+    {
+      "date": "2024-10-12",
+      "temp_mean": 10.88,
+      "energy_gwh": 331.0
+    },
+    {
+      "date": "2024-10-13",
+      "temp_mean": 8.54,
+      "energy_gwh": 336.5
+    },
+    {
+      "date": "2024-10-14",
+      "temp_mean": 6.68,
+      "energy_gwh": 333.9
+    },
+    {
+      "date": "2024-10-15",
+      "temp_mean": 5.65,
+      "energy_gwh": 362.3
+    },
+    {
+      "date": "2024-10-16",
+      "temp_mean": 6.33,
+      "energy_gwh": 366.1
+    },
+    {
+      "date": "2024-10-17",
+      "temp_mean": 7.81,
+      "energy_gwh": 361.8
+    },
+    {
+      "date": "2024-10-18",
+      "temp_mean": 9.93,
+      "energy_gwh": 355.3
+    },
+    {
+      "date": "2024-10-19",
+      "temp_mean": 11.15,
+      "energy_gwh": 332.0
+    },
+    {
+      "date": "2024-10-20",
+      "temp_mean": 13.43,
+      "energy_gwh": 322.9
+    },
+    {
+      "date": "2024-10-21",
+      "temp_mean": 15.49,
+      "energy_gwh": 356.2
+    },
+    {
+      "date": "2024-10-22",
+      "temp_mean": 15.01,
+      "energy_gwh": 358.1
+    },
+    {
+      "date": "2024-10-23",
+      "temp_mean": 12.93,
+      "energy_gwh": 359.3
+    },
+    {
+      "date": "2024-10-24",
+      "temp_mean": 7.89,
+      "energy_gwh": 361.0
+    },
+    {
+      "date": "2024-10-25",
+      "temp_mean": 8.87,
+      "energy_gwh": 368.7
+    },
+    {
+      "date": "2024-10-26",
+      "temp_mean": 6.7,
+      "energy_gwh": 343.1
+    },
+    {
+      "date": "2024-10-27",
+      "temp_mean": 5.17,
+      "energy_gwh": 348.6
+    },
+    {
+      "date": "2024-10-28",
+      "temp_mean": 6.8,
+      "energy_gwh": 370.3
+    },
+    {
+      "date": "2024-10-29",
+      "temp_mean": 11.92,
+      "energy_gwh": 376.6
+    },
+    {
+      "date": "2024-10-30",
+      "temp_mean": 15.83,
+      "energy_gwh": 356.6
+    },
+    {
+      "date": "2024-10-31",
+      "temp_mean": 14.44,
+      "energy_gwh": 361.1
+    },
+    {
+      "date": "2024-11-01",
+      "temp_mean": 7.16,
+      "energy_gwh": 361.8
+    },
+    {
+      "date": "2024-11-02",
+      "temp_mean": 4.15,
+      "energy_gwh": 351.6
+    },
+    {
+      "date": "2024-11-03",
+      "temp_mean": 5.58,
+      "energy_gwh": 344.9
+    },
+    {
+      "date": "2024-11-04",
+      "temp_mean": 10.66,
+      "energy_gwh": 373.9
+    },
+    {
+      "date": "2024-11-05",
+      "temp_mean": 15.16,
+      "energy_gwh": 358.4
+    },
+    {
+      "date": "2024-11-06",
+      "temp_mean": 13.29,
+      "energy_gwh": 362.2
+    },
+    {
+      "date": "2024-11-07",
+      "temp_mean": 8.56,
+      "energy_gwh": 357.4
+    },
+    {
+      "date": "2024-11-08",
+      "temp_mean": 7.52,
+      "energy_gwh": 360.4
+    },
+    {
+      "date": "2024-11-09",
+      "temp_mean": 4.54,
+      "energy_gwh": 349.2
+    },
+    {
+      "date": "2024-11-10",
+      "temp_mean": 8.01,
+      "energy_gwh": 355.8
+    },
+    {
+      "date": "2024-11-11",
+      "temp_mean": 7.83,
+      "energy_gwh": 370.1
+    },
+    {
+      "date": "2024-11-12",
+      "temp_mean": 2.83,
+      "energy_gwh": 378.7
+    },
+    {
+      "date": "2024-11-13",
+      "temp_mean": 3.45,
+      "energy_gwh": 382.0
+    },
+    {
+      "date": "2024-11-14",
+      "temp_mean": 5.11,
+      "energy_gwh": 393.5
+    },
+    {
+      "date": "2024-11-15",
+      "temp_mean": 5.68,
+      "energy_gwh": 385.6
+    },
+    {
+      "date": "2024-11-16",
+      "temp_mean": 5.77,
+      "energy_gwh": 359.9
+    },
+    {
+      "date": "2024-11-17",
+      "temp_mean": 6.38,
+      "energy_gwh": 359.0
+    },
+    {
+      "date": "2024-11-18",
+      "temp_mean": 6.86,
+      "energy_gwh": 372.8
+    },
+    {
+      "date": "2024-11-19",
+      "temp_mean": 7.42,
+      "energy_gwh": 379.7
+    },
+    {
+      "date": "2024-11-20",
+      "temp_mean": 6.46,
+      "energy_gwh": 380.5
+    },
+    {
+      "date": "2024-11-21",
+      "temp_mean": 3.66,
+      "energy_gwh": 391.9
+    },
+    {
+      "date": "2024-11-22",
+      "temp_mean": 4.95,
+      "energy_gwh": 384.6
+    },
+    {
+      "date": "2024-11-23",
+      "temp_mean": 4.21,
+      "energy_gwh": 367.6
+    },
+    {
+      "date": "2024-11-24",
+      "temp_mean": 2.04,
+      "energy_gwh": 372.4
+    },
+    {
+      "date": "2024-11-25",
+      "temp_mean": 2.37,
+      "energy_gwh": 400.4
+    },
+    {
+      "date": "2024-11-26",
+      "temp_mean": 2.22,
+      "energy_gwh": 390.9
+    },
+    {
+      "date": "2024-11-27",
+      "temp_mean": 0.65,
+      "energy_gwh": 395.8
+    },
+    {
+      "date": "2024-11-28",
+      "temp_mean": -0.2,
+      "energy_gwh": 405.2
+    },
+    {
+      "date": "2024-11-29",
+      "temp_mean": -2.12,
+      "energy_gwh": 405.5
+    },
+    {
+      "date": "2024-11-30",
+      "temp_mean": -3.26,
+      "energy_gwh": 397.0
+    },
+    {
+      "date": "2024-12-01",
+      "temp_mean": -3.29,
+      "energy_gwh": 399.6
+    },
+    {
+      "date": "2024-12-02",
+      "temp_mean": -2.8,
+      "energy_gwh": 422.5
+    },
+    {
+      "date": "2024-12-03",
+      "temp_mean": -3.41,
+      "energy_gwh": 417.1
+    },
+    {
+      "date": "2024-12-04",
+      "temp_mean": -2.0,
+      "energy_gwh": 427.7
+    },
+    {
+      "date": "2024-12-05",
+      "temp_mean": -3.94,
+      "energy_gwh": 429.3
+    },
+    {
+      "date": "2024-12-06",
+      "temp_mean": -6.35,
+      "energy_gwh": 440.5
+    },
+    {
+      "date": "2024-12-07",
+      "temp_mean": -3.08,
+      "energy_gwh": 416.5
+    },
+    {
+      "date": "2024-12-08",
+      "temp_mean": -0.01,
+      "energy_gwh": 393.5
+    },
+    {
+      "date": "2024-12-09",
+      "temp_mean": -0.79,
+      "energy_gwh": 428.8
+    },
+    {
+      "date": "2024-12-10",
+      "temp_mean": 0.67,
+      "energy_gwh": 417.1
+    },
+    {
+      "date": "2024-12-11",
+      "temp_mean": -2.34,
+      "energy_gwh": 415.8
+    },
+    {
+      "date": "2024-12-12",
+      "temp_mean": -10.36,
+      "energy_gwh": 436.1
+    },
+    {
+      "date": "2024-12-13",
+      "temp_mean": -10.53,
+      "energy_gwh": 444.1
+    },
+    {
+      "date": "2024-12-14",
+      "temp_mean": -6.87,
+      "energy_gwh": 419.4
+    },
+    {
+      "date": "2024-12-15",
+      "temp_mean": -1.67,
+      "energy_gwh": 414.4
+    },
+    {
+      "date": "2024-12-16",
+      "temp_mean": 3.35,
+      "energy_gwh": 416.7
+    },
+    {
+      "date": "2024-12-17",
+      "temp_mean": 2.45,
+      "energy_gwh": 408.8
+    },
+    {
+      "date": "2024-12-18",
+      "temp_mean": -1.42,
+      "energy_gwh": 419.9
+    },
+    {
+      "date": "2024-12-19",
+      "temp_mean": -6.79,
+      "energy_gwh": 430.1
+    },
+    {
+      "date": "2024-12-20",
+      "temp_mean": -7.58,
+      "energy_gwh": 437.3
+    },
+    {
+      "date": "2024-12-21",
+      "temp_mean": -12.68,
+      "energy_gwh": 432.8
+    },
+    {
+      "date": "2024-12-22",
+      "temp_mean": -11.5,
+      "energy_gwh": 441.4
+    },
+    {
+      "date": "2024-12-23",
+      "temp_mean": -4.18,
+      "energy_gwh": 437.6
+    },
+    {
+      "date": "2024-12-24",
+      "temp_mean": -4.0,
+      "energy_gwh": 406.6
+    },
+    {
+      "date": "2024-12-25",
+      "temp_mean": -4.27,
+      "energy_gwh": 388.0
+    },
+    {
+      "date": "2024-12-26",
+      "temp_mean": -1.49,
+      "energy_gwh": 384.0
+    },
+    {
+      "date": "2024-12-27",
+      "temp_mean": 0.45,
+      "energy_gwh": 388.5
+    },
+    {
+      "date": "2024-12-28",
+      "temp_mean": 3.96,
+      "energy_gwh": 373.7
+    },
+    {
+      "date": "2024-12-29",
+      "temp_mean": 3.68,
+      "energy_gwh": 371.0
+    },
+    {
+      "date": "2024-12-30",
+      "temp_mean": 2.56,
+      "energy_gwh": 374.5
+    },
+    {
+      "date": "2024-12-31",
+      "temp_mean": 0.92,
+      "energy_gwh": 372.9
+    },
+    {
+      "date": "2025-01-01",
+      "temp_mean": -1.09,
+      "energy_gwh": 367.9
+    },
+    {
+      "date": "2025-01-02",
+      "temp_mean": -4.28,
+      "energy_gwh": 403.5
+    },
+    {
+      "date": "2025-01-03",
+      "temp_mean": -7.94,
+      "energy_gwh": 420.8
+    },
+    {
+      "date": "2025-01-04",
+      "temp_mean": -10.11,
+      "energy_gwh": 420.3
+    },
+    {
+      "date": "2025-01-05",
+      "temp_mean": -10.02,
+      "energy_gwh": 424.0
+    },
+    {
+      "date": "2025-01-06",
+      "temp_mean": -10.09,
+      "energy_gwh": 451.8
+    },
+    {
+      "date": "2025-01-07",
+      "temp_mean": -9.69,
+      "energy_gwh": 447.6
+    },
+    {
+      "date": "2025-01-08",
+      "temp_mean": -12.0,
+      "energy_gwh": 457.1
+    },
+    {
+      "date": "2025-01-09",
+      "temp_mean": -10.16,
+      "energy_gwh": 454.0
+    },
+    {
+      "date": "2025-01-10",
+      "temp_mean": -7.62,
+      "energy_gwh": 452.5
+    },
+    {
+      "date": "2025-01-11",
+      "temp_mean": -5.49,
+      "energy_gwh": 424.1
+    },
+    {
+      "date": "2025-01-12",
+      "temp_mean": -4.33,
+      "energy_gwh": 410.4
+    },
+    {
+      "date": "2025-01-13",
+      "temp_mean": -5.15,
+      "energy_gwh": 433.0
+    },
+    {
+      "date": "2025-01-14",
+      "temp_mean": -10.01,
+      "energy_gwh": 446.5
+    },
+    {
+      "date": "2025-01-15",
+      "temp_mean": -9.93,
+      "energy_gwh": 449.7
+    },
+    {
+      "date": "2025-01-16",
+      "temp_mean": -5.72,
+      "energy_gwh": 450.7
+    },
+    {
+      "date": "2025-01-17",
+      "temp_mean": -2.64,
+      "energy_gwh": 427.3
+    },
+    {
+      "date": "2025-01-18",
+      "temp_mean": -5.08,
+      "energy_gwh": 411.5
+    },
+    {
+      "date": "2025-01-19",
+      "temp_mean": -14.45,
+      "energy_gwh": 432.6
+    },
+    {
+      "date": "2025-01-20",
+      "temp_mean": -19.5,
+      "energy_gwh": 464.9
+    },
+    {
+      "date": "2025-01-21",
+      "temp_mean": -19.23,
+      "energy_gwh": 470.3
+    },
+    {
+      "date": "2025-01-22",
+      "temp_mean": -14.64,
+      "energy_gwh": 478.0
+    },
+    {
+      "date": "2025-01-23",
+      "temp_mean": -10.36,
+      "energy_gwh": 466.1
+    },
+    {
+      "date": "2025-01-24",
+      "temp_mean": -13.47,
+      "energy_gwh": 460.5
+    },
+    {
+      "date": "2025-01-25",
+      "temp_mean": -7.27,
+      "energy_gwh": 429.4
+    },
+    {
+      "date": "2025-01-26",
+      "temp_mean": -5.49,
+      "energy_gwh": 407.4
+    },
+    {
+      "date": "2025-01-27",
+      "temp_mean": -4.25,
+      "energy_gwh": 427.4
+    },
+    {
+      "date": "2025-01-28",
+      "temp_mean": -8.52,
+      "energy_gwh": 445.2
+    },
+    {
+      "date": "2025-01-29",
+      "temp_mean": -7.97,
+      "energy_gwh": 441.7
+    },
+    {
+      "date": "2025-01-30",
+      "temp_mean": -7.21,
+      "energy_gwh": 451.7
+    },
+    {
+      "date": "2025-01-31",
+      "temp_mean": -4.39,
+      "energy_gwh": 435.4
+    },
+    {
+      "date": "2025-02-01",
+      "temp_mean": -13.75,
+      "energy_gwh": 434.9
+    },
+    {
+      "date": "2025-02-02",
+      "temp_mean": -8.11,
+      "energy_gwh": 439.2
+    },
+    {
+      "date": "2025-02-03",
+      "temp_mean": -3.89,
+      "energy_gwh": 447.0
+    },
+    {
+      "date": "2025-02-04",
+      "temp_mean": -9.61,
+      "energy_gwh": 443.1
+    },
+    {
+      "date": "2025-02-05",
+      "temp_mean": -11.92,
+      "energy_gwh": 453.4
+    },
+    {
+      "date": "2025-02-06",
+      "temp_mean": -5.86,
+      "energy_gwh": 454.8
+    },
+    {
+      "date": "2025-02-07",
+      "temp_mean": -8.05,
+      "energy_gwh": 440.5
+    },
+    {
+      "date": "2025-02-08",
+      "temp_mean": -7.71,
+      "energy_gwh": 428.3
+    },
+    {
+      "date": "2025-02-09",
+      "temp_mean": -7.53,
+      "energy_gwh": 421.0
+    },
+    {
+      "date": "2025-02-10",
+      "temp_mean": -10.36,
+      "energy_gwh": 444.4
+    },
+    {
+      "date": "2025-02-11",
+      "temp_mean": -11.62,
+      "energy_gwh": 443.6
+    },
+    {
+      "date": "2025-02-12",
+      "temp_mean": -12.1,
+      "energy_gwh": 454.0
+    },
+    {
+      "date": "2025-02-13",
+      "temp_mean": -8.57,
+      "energy_gwh": 447.5
+    },
+    {
+      "date": "2025-02-14",
+      "temp_mean": -11.38,
+      "energy_gwh": 445.7
+    },
+    {
+      "date": "2025-02-15",
+      "temp_mean": -6.9,
+      "energy_gwh": 430.3
+    },
+    {
+      "date": "2025-02-16",
+      "temp_mean": -8.68,
+      "energy_gwh": 426.4
+    },
+    {
+      "date": "2025-02-17",
+      "temp_mean": -13.65,
+      "energy_gwh": 424.1
+    },
+    {
+      "date": "2025-02-18",
+      "temp_mean": -15.17,
+      "energy_gwh": 457.1
+    },
+    {
+      "date": "2025-02-19",
+      "temp_mean": -13.38,
+      "energy_gwh": 461.4
+    },
+    {
+      "date": "2025-02-20",
+      "temp_mean": -11.25,
+      "energy_gwh": 454.5
+    },
+    {
+      "date": "2025-02-21",
+      "temp_mean": -9.53,
+      "energy_gwh": 446.6
+    },
+    {
+      "date": "2025-02-22",
+      "temp_mean": -6.79,
+      "energy_gwh": 417.6
+    },
+    {
+      "date": "2025-02-23",
+      "temp_mean": -3.81,
+      "energy_gwh": 410.9
+    },
+    {
+      "date": "2025-02-24",
+      "temp_mean": 1.33,
+      "energy_gwh": 408.0
+    },
+    {
+      "date": "2025-02-25",
+      "temp_mean": 0.95,
+      "energy_gwh": 406.7
+    },
+    {
+      "date": "2025-02-26",
+      "temp_mean": -1.69,
+      "energy_gwh": 405.9
+    },
+    {
+      "date": "2025-02-27",
+      "temp_mean": -0.69,
+      "energy_gwh": 418.7
+    },
+    {
+      "date": "2025-02-28",
+      "temp_mean": -4.52,
+      "energy_gwh": 415.6
+    },
+    {
+      "date": "2025-03-01",
+      "temp_mean": -10.14,
+      "energy_gwh": 409.3
+    },
+    {
+      "date": "2025-03-02",
+      "temp_mean": -11.35,
+      "energy_gwh": 427.3
+    },
+    {
+      "date": "2025-03-03",
+      "temp_mean": -5.13,
+      "energy_gwh": 424.5
+    },
+    {
+      "date": "2025-03-04",
+      "temp_mean": 0.94,
+      "energy_gwh": 418.8
+    },
+    {
+      "date": "2025-03-05",
+      "temp_mean": 2.57,
+      "energy_gwh": 400.3
+    },
+    {
+      "date": "2025-03-06",
+      "temp_mean": -3.43,
+      "energy_gwh": 413.6
+    },
+    {
+      "date": "2025-03-07",
+      "temp_mean": -4.0,
+      "energy_gwh": 406.2
+    },
+    {
+      "date": "2025-03-08",
+      "temp_mean": -5.17,
+      "energy_gwh": 387.4
+    },
+    {
+      "date": "2025-03-09",
+      "temp_mean": 0.74,
+      "energy_gwh": 370.9
+    },
+    {
+      "date": "2025-03-10",
+      "temp_mean": 3.15,
+      "energy_gwh": 377.1
+    },
+    {
+      "date": "2025-03-11",
+      "temp_mean": 0.76,
+      "energy_gwh": 372.4
+    },
+    {
+      "date": "2025-03-12",
+      "temp_mean": -3.6,
+      "energy_gwh": 402.3
+    },
+    {
+      "date": "2025-03-13",
+      "temp_mean": -0.1,
+      "energy_gwh": 391.0
+    },
+    {
+      "date": "2025-03-14",
+      "temp_mean": 4.23,
+      "energy_gwh": 371.0
+    },
+    {
+      "date": "2025-03-15",
+      "temp_mean": 8.62,
+      "energy_gwh": 352.8
+    },
+    {
+      "date": "2025-03-16",
+      "temp_mean": 5.46,
+      "energy_gwh": 350.3
+    },
+    {
+      "date": "2025-03-17",
+      "temp_mean": -1.49,
+      "energy_gwh": 387.4
+    },
+    {
+      "date": "2025-03-18",
+      "temp_mean": 3.62,
+      "energy_gwh": 371.3
+    },
+    {
+      "date": "2025-03-19",
+      "temp_mean": 7.35,
+      "energy_gwh": 358.3
+    },
+    {
+      "date": "2025-03-20",
+      "temp_mean": 3.81,
+      "energy_gwh": 375.0
+    },
+    {
+      "date": "2025-03-21",
+      "temp_mean": 0.97,
+      "energy_gwh": 372.1
+    },
+    {
+      "date": "2025-03-22",
+      "temp_mean": -2.58,
+      "energy_gwh": 373.4
+    },
+    {
+      "date": "2025-03-23",
+      "temp_mean": -3.1,
+      "energy_gwh": 374.1
+    },
+    {
+      "date": "2025-03-24",
+      "temp_mean": 1.07,
+      "energy_gwh": 400.3
+    },
+    {
+      "date": "2025-03-25",
+      "temp_mean": -0.71,
+      "energy_gwh": 400.1
+    },
+    {
+      "date": "2025-03-26",
+      "temp_mean": -1.58,
+      "energy_gwh": 395.3
+    },
+    {
+      "date": "2025-03-27",
+      "temp_mean": 1.88,
+      "energy_gwh": 381.2
+    },
+    {
+      "date": "2025-03-28",
+      "temp_mean": 1.21,
+      "energy_gwh": 396.4
+    },
+    {
+      "date": "2025-03-29",
+      "temp_mean": 3.25,
+      "energy_gwh": 388.6
+    },
+    {
+      "date": "2025-03-30",
+      "temp_mean": 4.0,
+      "energy_gwh": 366.7
+    },
+    {
+      "date": "2025-03-31",
+      "temp_mean": 2.93,
+      "energy_gwh": 373.4
+    },
+    {
+      "date": "2025-04-01",
+      "temp_mean": -2.16,
+      "energy_gwh": 375.8
+    },
+    {
+      "date": "2025-04-02",
+      "temp_mean": -0.09,
+      "energy_gwh": 406.1
+    },
+    {
+      "date": "2025-04-03",
+      "temp_mean": 8.46,
+      "energy_gwh": 370.7
+    },
+    {
+      "date": "2025-04-04",
+      "temp_mean": 3.99,
+      "energy_gwh": 360.3
+    },
+    {
+      "date": "2025-04-05",
+      "temp_mean": 4.23,
+      "energy_gwh": 361.9
+    },
+    {
+      "date": "2025-04-06",
+      "temp_mean": 1.09,
+      "energy_gwh": 348.6
+    },
+    {
+      "date": "2025-04-07",
+      "temp_mean": -0.97,
+      "energy_gwh": 374.5
+    },
+    {
+      "date": "2025-04-08",
+      "temp_mean": -4.92,
+      "energy_gwh": 393.8
+    },
+    {
+      "date": "2025-04-09",
+      "temp_mean": -2.62,
+      "energy_gwh": 389.1
+    },
+    {
+      "date": "2025-04-10",
+      "temp_mean": -0.53,
+      "energy_gwh": 394.2
+    },
+    {
+      "date": "2025-04-11",
+      "temp_mean": 2.36,
+      "energy_gwh": 389.4
+    },
+    {
+      "date": "2025-04-12",
+      "temp_mean": 4.05,
+      "energy_gwh": 356.4
+    },
+    {
+      "date": "2025-04-13",
+      "temp_mean": 6.21,
+      "energy_gwh": 336.3
+    },
+    {
+      "date": "2025-04-14",
+      "temp_mean": 8.48,
+      "energy_gwh": 355.1
+    },
+    {
+      "date": "2025-04-15",
+      "temp_mean": 3.86,
+      "energy_gwh": 366.2
+    },
+    {
+      "date": "2025-04-16",
+      "temp_mean": 1.91,
+      "energy_gwh": 381.7
+    },
+    {
+      "date": "2025-04-17",
+      "temp_mean": 4.13,
+      "energy_gwh": 361.9
+    },
+    {
+      "date": "2025-04-18",
+      "temp_mean": 10.11,
+      "energy_gwh": 335.4
+    },
+    {
+      "date": "2025-04-19",
+      "temp_mean": 10.63,
+      "energy_gwh": 329.3
+    },
+    {
+      "date": "2025-04-20",
+      "temp_mean": 5.05,
+      "energy_gwh": 318.5
+    },
+    {
+      "date": "2025-04-21",
+      "temp_mean": 8.0,
+      "energy_gwh": 354.8
+    },
+    {
+      "date": "2025-04-22",
+      "temp_mean": 7.32,
+      "energy_gwh": 351.2
+    },
+    {
+      "date": "2025-04-23",
+      "temp_mean": 9.23,
+      "energy_gwh": 349.8
+    },
+    {
+      "date": "2025-04-24",
+      "temp_mean": 12.42,
+      "energy_gwh": 353.9
+    },
+    {
+      "date": "2025-04-25",
+      "temp_mean": 10.91,
+      "energy_gwh": 349.9
+    },
+    {
+      "date": "2025-04-26",
+      "temp_mean": 7.16,
+      "energy_gwh": 338.4
+    },
+    {
+      "date": "2025-04-27",
+      "temp_mean": 9.04,
+      "energy_gwh": 320.9
+    },
+    {
+      "date": "2025-04-28",
+      "temp_mean": 11.41,
+      "energy_gwh": 342.9
+    },
+    {
+      "date": "2025-04-29",
+      "temp_mean": 13.15,
+      "energy_gwh": 346.4
+    },
+    {
+      "date": "2025-04-30",
+      "temp_mean": 4.77,
+      "energy_gwh": 349.7
+    },
+    {
+      "date": "2025-05-02",
+      "temp_mean": 11.21,
+      "energy_gwh": 348.5
+    },
+    {
+      "date": "2025-05-03",
+      "temp_mean": 7.88,
+      "energy_gwh": 332.1
+    },
+    {
+      "date": "2025-05-04",
+      "temp_mean": 9.56,
+      "energy_gwh": 320.3
+    },
+    {
+      "date": "2025-05-05",
+      "temp_mean": 12.35,
+      "energy_gwh": 348.0
+    },
+    {
+      "date": "2025-05-06",
+      "temp_mean": 13.63,
+      "energy_gwh": 352.1
+    },
+    {
+      "date": "2025-05-07",
+      "temp_mean": 11.44,
+      "energy_gwh": 350.3
+    },
+    {
+      "date": "2025-05-08",
+      "temp_mean": 7.02,
+      "energy_gwh": 349.6
+    },
+    {
+      "date": "2025-05-09",
+      "temp_mean": 9.5,
+      "energy_gwh": 346.0
+    },
+    {
+      "date": "2025-05-10",
+      "temp_mean": 11.17,
+      "energy_gwh": 320.8
+    },
+    {
+      "date": "2025-05-11",
+      "temp_mean": 9.62,
+      "energy_gwh": 313.5
+    },
+    {
+      "date": "2025-05-12",
+      "temp_mean": 14.61,
+      "energy_gwh": 351.5
+    },
+    {
+      "date": "2025-05-13",
+      "temp_mean": 16.74,
+      "energy_gwh": 356.1
+    },
+    {
+      "date": "2025-05-14",
+      "temp_mean": 16.7,
+      "energy_gwh": 362.5
+    },
+    {
+      "date": "2025-05-15",
+      "temp_mean": 16.92,
+      "energy_gwh": 371.5
+    },
+    {
+      "date": "2025-05-16",
+      "temp_mean": 18.33,
+      "energy_gwh": 378.7
+    },
+    {
+      "date": "2025-05-17",
+      "temp_mean": 14.13,
+      "energy_gwh": 337.7
+    },
+    {
+      "date": "2025-05-18",
+      "temp_mean": 10.18,
+      "energy_gwh": 321.4
+    },
+    {
+      "date": "2025-05-19",
+      "temp_mean": 7.97,
+      "energy_gwh": 316.1
+    },
+    {
+      "date": "2025-05-20",
+      "temp_mean": 8.81,
+      "energy_gwh": 339.9
+    },
+    {
+      "date": "2025-05-21",
+      "temp_mean": 10.06,
+      "energy_gwh": 357.3
+    },
+    {
+      "date": "2025-05-22",
+      "temp_mean": 8.95,
+      "energy_gwh": 365.7
+    },
+    {
+      "date": "2025-05-23",
+      "temp_mean": 8.92,
+      "energy_gwh": 358.0
+    },
+    {
+      "date": "2025-05-24",
+      "temp_mean": 10.12,
+      "energy_gwh": 334.5
+    },
+    {
+      "date": "2025-05-25",
+      "temp_mean": 11.8,
+      "energy_gwh": 324.8
+    },
+    {
+      "date": "2025-05-26",
+      "temp_mean": 13.82,
+      "energy_gwh": 348.5
+    },
+    {
+      "date": "2025-05-27",
+      "temp_mean": 14.85,
+      "energy_gwh": 350.2
+    },
+    {
+      "date": "2025-05-28",
+      "temp_mean": 14.62,
+      "energy_gwh": 353.0
+    },
+    {
+      "date": "2025-05-29",
+      "temp_mean": 15.67,
+      "energy_gwh": 357.4
+    },
+    {
+      "date": "2025-05-30",
+      "temp_mean": 16.3,
+      "energy_gwh": 351.4
+    },
+    {
+      "date": "2025-05-31",
+      "temp_mean": 11.23,
+      "energy_gwh": 318.3
+    },
+    {
+      "date": "2025-06-01",
+      "temp_mean": 11.53,
+      "energy_gwh": 314.3
+    },
+    {
+      "date": "2025-06-02",
+      "temp_mean": 15.25,
+      "energy_gwh": 341.1
+    },
+    {
+      "date": "2025-06-03",
+      "temp_mean": 18.42,
+      "energy_gwh": 354.6
+    },
+    {
+      "date": "2025-06-04",
+      "temp_mean": 20.72,
+      "energy_gwh": 393.2
+    },
+    {
+      "date": "2025-06-05",
+      "temp_mean": 17.49,
+      "energy_gwh": 380.2
+    },
+    {
+      "date": "2025-06-06",
+      "temp_mean": 17.81,
+      "energy_gwh": 372.7
+    },
+    {
+      "date": "2025-06-07",
+      "temp_mean": 17.7,
+      "energy_gwh": 350.7
+    },
+    {
+      "date": "2025-06-08",
+      "temp_mean": 16.89,
+      "energy_gwh": 336.1
+    },
+    {
+      "date": "2025-06-09",
+      "temp_mean": 16.46,
+      "energy_gwh": 370.4
+    },
+    {
+      "date": "2025-06-10",
+      "temp_mean": 16.77,
+      "energy_gwh": 361.5
+    },
+    {
+      "date": "2025-06-11",
+      "temp_mean": 18.77,
+      "energy_gwh": 376.6
+    },
+    {
+      "date": "2025-06-12",
+      "temp_mean": 15.88,
+      "energy_gwh": 373.2
+    },
+    {
+      "date": "2025-06-13",
+      "temp_mean": 13.97,
+      "energy_gwh": 356.6
+    },
+    {
+      "date": "2025-06-14",
+      "temp_mean": 15.77,
+      "energy_gwh": 337.1
+    },
+    {
+      "date": "2025-06-15",
+      "temp_mean": 17.87,
+      "energy_gwh": 346.3
+    },
+    {
+      "date": "2025-06-16",
+      "temp_mean": 19.43,
+      "energy_gwh": 397.8
+    },
+    {
+      "date": "2025-06-17",
+      "temp_mean": 21.07,
+      "energy_gwh": 418.4
+    },
+    {
+      "date": "2025-06-18",
+      "temp_mean": 21.62,
+      "energy_gwh": 437.8
+    },
+    {
+      "date": "2025-06-19",
+      "temp_mean": 18.47,
+      "energy_gwh": 400.2
+    },
+    {
+      "date": "2025-06-20",
+      "temp_mean": 17.68,
+      "energy_gwh": 388.5
+    },
+    {
+      "date": "2025-06-21",
+      "temp_mean": 20.97,
+      "energy_gwh": 388.1
+    },
+    {
+      "date": "2025-06-22",
+      "temp_mean": 24.6,
+      "energy_gwh": 463.0
+    },
+    {
+      "date": "2025-06-23",
+      "temp_mean": 26.74,
+      "energy_gwh": 519.0
+    },
+    {
+      "date": "2025-06-24",
+      "temp_mean": 25.7,
+      "energy_gwh": 526.2
+    },
+    {
+      "date": "2025-06-25",
+      "temp_mean": 21.96,
+      "energy_gwh": 480.5
+    },
+    {
+      "date": "2025-06-26",
+      "temp_mean": 19.38,
+      "energy_gwh": 402.1
+    },
+    {
+      "date": "2025-06-27",
+      "temp_mean": 20.18,
+      "energy_gwh": 406.8
+    },
+    {
+      "date": "2025-06-28",
+      "temp_mean": 20.88,
+      "energy_gwh": 403.8
+    },
+    {
+      "date": "2025-06-29",
+      "temp_mean": 20.17,
+      "energy_gwh": 388.7
+    },
+    {
+      "date": "2025-06-30",
+      "temp_mean": 22.39,
+      "energy_gwh": 411.1
+    },
+    {
+      "date": "2025-07-01",
+      "temp_mean": 22.97,
+      "energy_gwh": 429.4
+    },
+    {
+      "date": "2025-07-02",
+      "temp_mean": 22.46,
+      "energy_gwh": 441.8
+    },
+    {
+      "date": "2025-07-03",
+      "temp_mean": 20.03,
+      "energy_gwh": 419.8
+    },
+    {
+      "date": "2025-07-04",
+      "temp_mean": 19.86,
+      "energy_gwh": 402.3
+    },
+    {
+      "date": "2025-07-05",
+      "temp_mean": 23.8,
+      "energy_gwh": 431.6
+    },
+    {
+      "date": "2025-07-06",
+      "temp_mean": 23.94,
+      "energy_gwh": 466.2
+    },
+    {
+      "date": "2025-07-07",
+      "temp_mean": 20.38,
+      "energy_gwh": 470.5
+    },
+    {
+      "date": "2025-07-08",
+      "temp_mean": 19.96,
+      "energy_gwh": 435.5
+    },
+    {
+      "date": "2025-07-09",
+      "temp_mean": 20.64,
+      "energy_gwh": 436.7
+    },
+    {
+      "date": "2025-07-10",
+      "temp_mean": 21.01,
+      "energy_gwh": 457.0
+    },
+    {
+      "date": "2025-07-11",
+      "temp_mean": 22.31,
+      "energy_gwh": 466.4
+    },
+    {
+      "date": "2025-07-12",
+      "temp_mean": 23.97,
+      "energy_gwh": 471.5
+    },
+    {
+      "date": "2025-07-13",
+      "temp_mean": 24.14,
+      "energy_gwh": 467.8
+    },
+    {
+      "date": "2025-07-14",
+      "temp_mean": 23.76,
+      "energy_gwh": 468.3
+    },
+    {
+      "date": "2025-07-15",
+      "temp_mean": 23.36,
+      "energy_gwh": 476.9
+    },
+    {
+      "date": "2025-07-16",
+      "temp_mean": 23.43,
+      "energy_gwh": 490.5
+    },
+    {
+      "date": "2025-07-17",
+      "temp_mean": 20.31,
+      "energy_gwh": 455.2
+    },
+    {
+      "date": "2025-07-18",
+      "temp_mean": 18.39,
+      "energy_gwh": 389.6
+    },
+    {
+      "date": "2025-07-19",
+      "temp_mean": 20.28,
+      "energy_gwh": 386.1
+    },
+    {
+      "date": "2025-07-20",
+      "temp_mean": 20.35,
+      "energy_gwh": 406.7
+    },
+    {
+      "date": "2025-07-21",
+      "temp_mean": 17.65,
+      "energy_gwh": 393.7
+    },
+    {
+      "date": "2025-07-22",
+      "temp_mean": 18.71,
+      "energy_gwh": 397.7
+    },
+    {
+      "date": "2025-07-23",
+      "temp_mean": 21.55,
+      "energy_gwh": 425.6
+    },
+    {
+      "date": "2025-07-24",
+      "temp_mean": 24.88,
+      "energy_gwh": 478.6
+    },
+    {
+      "date": "2025-07-25",
+      "temp_mean": 23.24,
+      "energy_gwh": 482.0
+    },
+    {
+      "date": "2025-07-26",
+      "temp_mean": 23.09,
+      "energy_gwh": 447.2
+    },
+    {
+      "date": "2025-07-27",
+      "temp_mean": 24.61,
+      "energy_gwh": 469.3
+    },
+    {
+      "date": "2025-07-28",
+      "temp_mean": 25.3,
+      "energy_gwh": 499.4
+    },
+    {
+      "date": "2025-07-29",
+      "temp_mean": 24.16,
+      "energy_gwh": 497.4
+    },
+    {
+      "date": "2025-07-30",
+      "temp_mean": 22.25,
+      "energy_gwh": 473.7
+    },
+    {
+      "date": "2025-07-31",
+      "temp_mean": 18.44,
+      "energy_gwh": 403.9
+    },
+    {
+      "date": "2025-08-01",
+      "temp_mean": 18.86,
+      "energy_gwh": 388.0
+    },
+    {
+      "date": "2025-08-02",
+      "temp_mean": 20.15,
+      "energy_gwh": 373.2
+    },
+    {
+      "date": "2025-08-03",
+      "temp_mean": 21.38,
+      "energy_gwh": 387.4
+    },
+    {
+      "date": "2025-08-04",
+      "temp_mean": 20.94,
+      "energy_gwh": 405.7
+    },
+    {
+      "date": "2025-08-05",
+      "temp_mean": 21.14,
+      "energy_gwh": 442.2
+    },
+    {
+      "date": "2025-08-06",
+      "temp_mean": 21.89,
+      "energy_gwh": 449.3
+    },
+    {
+      "date": "2025-08-07",
+      "temp_mean": 22.86,
+      "energy_gwh": 456.9
+    },
+    {
+      "date": "2025-08-08",
+      "temp_mean": 23.83,
+      "energy_gwh": 462.6
+    },
+    {
+      "date": "2025-08-09",
+      "temp_mean": 24.89,
+      "energy_gwh": 467.4
+    },
+    {
+      "date": "2025-08-10",
+      "temp_mean": 25.77,
+      "energy_gwh": 480.7
+    },
+    {
+      "date": "2025-08-11",
+      "temp_mean": 25.79,
+      "energy_gwh": 510.6
+    },
+    {
+      "date": "2025-08-12",
+      "temp_mean": 25.04,
+      "energy_gwh": 510.6
+    },
+    {
+      "date": "2025-08-13",
+      "temp_mean": 22.65,
+      "energy_gwh": 488.0
+    },
+    {
+      "date": "2025-08-14",
+      "temp_mean": 21.06,
+      "energy_gwh": 460.3
+    },
+    {
+      "date": "2025-08-15",
+      "temp_mean": 22.98,
+      "energy_gwh": 460.0
+    },
+    {
+      "date": "2025-08-16",
+      "temp_mean": 23.49,
+      "energy_gwh": 455.5
+    },
+    {
+      "date": "2025-08-17",
+      "temp_mean": 19.52,
+      "energy_gwh": 413.4
+    },
+    {
+      "date": "2025-08-18",
+      "temp_mean": 17.37,
+      "energy_gwh": 384.2
+    },
+    {
+      "date": "2025-08-19",
+      "temp_mean": 18.41,
+      "energy_gwh": 392.4
+    },
+    {
+      "date": "2025-08-20",
+      "temp_mean": 19.44,
+      "energy_gwh": 395.5
+    },
+    {
+      "date": "2025-08-21",
+      "temp_mean": 19.49,
+      "energy_gwh": 398.9
+    },
+    {
+      "date": "2025-08-22",
+      "temp_mean": 20.93,
+      "energy_gwh": 417.3
+    },
+    {
+      "date": "2025-08-23",
+      "temp_mean": 20.65,
+      "energy_gwh": 392.3
+    },
+    {
+      "date": "2025-08-24",
+      "temp_mean": 18.4,
+      "energy_gwh": 377.6
+    },
+    {
+      "date": "2025-08-25",
+      "temp_mean": 15.96,
+      "energy_gwh": 374.6
+    },
+    {
+      "date": "2025-08-26",
+      "temp_mean": 15.09,
+      "energy_gwh": 363.1
+    },
+    {
+      "date": "2025-08-27",
+      "temp_mean": 16.1,
+      "energy_gwh": 362.5
+    },
+    {
+      "date": "2025-08-28",
+      "temp_mean": 14.72,
+      "energy_gwh": 369.2
+    },
+    {
+      "date": "2025-08-29",
+      "temp_mean": 13.41,
+      "energy_gwh": 354.2
+    },
+    {
+      "date": "2025-08-30",
+      "temp_mean": 15.14,
+      "energy_gwh": 334.3
+    },
+    {
+      "date": "2025-08-31",
+      "temp_mean": 16.66,
+      "energy_gwh": 336.5
+    },
+    {
+      "date": "2025-09-01",
+      "temp_mean": 18.67,
+      "energy_gwh": 352.2
+    },
+    {
+      "date": "2025-09-02",
+      "temp_mean": 18.83,
+      "energy_gwh": 391.9
+    },
+    {
+      "date": "2025-09-03",
+      "temp_mean": 17.7,
+      "energy_gwh": 396.3
+    },
+    {
+      "date": "2025-09-04",
+      "temp_mean": 13.71,
+      "energy_gwh": 379.1
+    },
+    {
+      "date": "2025-09-05",
+      "temp_mean": 14.2,
+      "energy_gwh": 362.1
+    },
+    {
+      "date": "2025-09-06",
+      "temp_mean": 13.25,
+      "energy_gwh": 340.7
+    },
+    {
+      "date": "2025-09-07",
+      "temp_mean": 12.68,
+      "energy_gwh": 334.8
+    },
+    {
+      "date": "2025-09-08",
+      "temp_mean": 12.92,
+      "energy_gwh": 358.1
+    },
+    {
+      "date": "2025-09-09",
+      "temp_mean": 15.43,
+      "energy_gwh": 360.1
+    },
+    {
+      "date": "2025-09-10",
+      "temp_mean": 16.79,
+      "energy_gwh": 374.8
+    },
+    {
+      "date": "2025-09-11",
+      "temp_mean": 16.69,
+      "energy_gwh": 380.6
+    },
+    {
+      "date": "2025-09-12",
+      "temp_mean": 16.28,
+      "energy_gwh": 377.7
+    },
+    {
+      "date": "2025-09-13",
+      "temp_mean": 17.66,
+      "energy_gwh": 362.2
+    },
+    {
+      "date": "2025-09-14",
+      "temp_mean": 17.7,
+      "energy_gwh": 366.4
+    },
+    {
+      "date": "2025-09-15",
+      "temp_mean": 17.78,
+      "energy_gwh": 387.1
+    },
+    {
+      "date": "2025-09-16",
+      "temp_mean": 18.49,
+      "energy_gwh": 387.5
+    },
+    {
+      "date": "2025-09-17",
+      "temp_mean": 19.0,
+      "energy_gwh": 391.6
+    },
+    {
+      "date": "2025-09-18",
+      "temp_mean": 18.56,
+      "energy_gwh": 399.9
+    },
+    {
+      "date": "2025-09-19",
+      "temp_mean": 15.27,
+      "energy_gwh": 375.8
+    },
+    {
+      "date": "2025-09-20",
+      "temp_mean": 14.31,
+      "energy_gwh": 337.6
+    },
+    {
+      "date": "2025-09-21",
+      "temp_mean": 16.74,
+      "energy_gwh": 354.6
+    },
+    {
+      "date": "2025-09-22",
+      "temp_mean": 18.49,
+      "energy_gwh": 400.9
+    },
+    {
+      "date": "2025-09-23",
+      "temp_mean": 18.39,
+      "energy_gwh": 405.4
+    },
+    {
+      "date": "2025-09-24",
+      "temp_mean": 17.49,
+      "energy_gwh": 395.1
+    },
+    {
+      "date": "2025-09-25",
+      "temp_mean": 17.57,
+      "energy_gwh": 391.3
+    },
+    {
+      "date": "2025-09-26",
+      "temp_mean": 16.36,
+      "energy_gwh": 384.6
+    },
+    {
+      "date": "2025-09-27",
+      "temp_mean": 17.2,
+      "energy_gwh": 366.9
+    },
+    {
+      "date": "2025-09-28",
+      "temp_mean": 17.56,
+      "energy_gwh": 356.2
+    },
+    {
+      "date": "2025-09-29",
+      "temp_mean": 16.96,
+      "energy_gwh": 376.8
+    },
+    {
+      "date": "2025-09-30",
+      "temp_mean": 15.62,
+      "energy_gwh": 369.0
+    },
+    {
+      "date": "2025-10-01",
+      "temp_mean": 13.29,
+      "energy_gwh": 352.0
+    },
+    {
+      "date": "2025-10-02",
+      "temp_mean": 14.18,
+      "energy_gwh": 355.6
+    },
+    {
+      "date": "2025-10-03",
+      "temp_mean": 16.24,
+      "energy_gwh": 365.7
+    },
+    {
+      "date": "2025-10-04",
+      "temp_mean": 19.11,
+      "energy_gwh": 365.1
+    },
+    {
+      "date": "2025-10-05",
+      "temp_mean": 20.62,
+      "energy_gwh": 374.0
+    },
+    {
+      "date": "2025-10-06",
+      "temp_mean": 18.83,
+      "energy_gwh": 401.8
+    },
+    {
+      "date": "2025-10-07",
+      "temp_mean": 15.11,
+      "energy_gwh": 392.9
+    },
+    {
+      "date": "2025-10-08",
+      "temp_mean": 9.88,
+      "energy_gwh": 353.0
+    },
+    {
+      "date": "2025-10-09",
+      "temp_mean": 8.24,
+      "energy_gwh": 356.0
+    },
+    {
+      "date": "2025-10-10",
+      "temp_mean": 10.75,
+      "energy_gwh": 355.9
+    },
+    {
+      "date": "2025-10-11",
+      "temp_mean": 12.02,
+      "energy_gwh": 342.3
+    },
+    {
+      "date": "2025-10-12",
+      "temp_mean": 13.21,
+      "energy_gwh": 327.7
+    },
+    {
+      "date": "2025-10-13",
+      "temp_mean": 13.12,
+      "energy_gwh": 329.0
+    },
+    {
+      "date": "2025-10-14",
+      "temp_mean": 12.23,
+      "energy_gwh": 357.4
+    },
+    {
+      "date": "2025-10-15",
+      "temp_mean": 9.77,
+      "energy_gwh": 357.2
+    },
+    {
+      "date": "2025-10-16",
+      "temp_mean": 8.5,
+      "energy_gwh": 356.4
+    },
+    {
+      "date": "2025-10-17",
+      "temp_mean": 10.46,
+      "energy_gwh": 371.2
+    },
+    {
+      "date": "2025-10-18",
+      "temp_mean": 14.98,
+      "energy_gwh": 342.3
+    },
+    {
+      "date": "2025-10-19",
+      "temp_mean": 14.37,
+      "energy_gwh": 340.6
+    },
+    {
+      "date": "2025-10-20",
+      "temp_mean": 10.41,
+      "energy_gwh": 359.5
+    },
+    {
+      "date": "2025-10-21",
+      "temp_mean": 9.76,
+      "energy_gwh": 364.6
+    },
+    {
+      "date": "2025-10-22",
+      "temp_mean": 7.42,
+      "energy_gwh": 368.5
+    },
+    {
+      "date": "2025-10-23",
+      "temp_mean": 6.64,
+      "energy_gwh": 372.3
+    },
+    {
+      "date": "2025-10-24",
+      "temp_mean": 5.78,
+      "energy_gwh": 374.2
+    },
+    {
+      "date": "2025-10-25",
+      "temp_mean": 5.76,
+      "energy_gwh": 356.3
+    },
+    {
+      "date": "2025-10-26",
+      "temp_mean": 5.15,
+      "energy_gwh": 349.5
+    },
+    {
+      "date": "2025-10-27",
+      "temp_mean": 5.77,
+      "energy_gwh": 372.0
+    },
+    {
+      "date": "2025-10-28",
+      "temp_mean": 7.05,
+      "energy_gwh": 370.7
+    },
+    {
+      "date": "2025-10-29",
+      "temp_mean": 6.72,
+      "energy_gwh": 373.6
+    },
+    {
+      "date": "2025-10-30",
+      "temp_mean": 5.79,
+      "energy_gwh": 389.7
+    },
+    {
+      "date": "2025-10-31",
+      "temp_mean": 5.99,
+      "energy_gwh": 380.8
+    },
+    {
+      "date": "2025-11-01",
+      "temp_mean": 4.91,
+      "energy_gwh": 369.8
+    },
+    {
+      "date": "2025-11-02",
+      "temp_mean": 5.42,
+      "energy_gwh": 357.3
+    },
+    {
+      "date": "2025-11-03",
+      "temp_mean": 7.53,
+      "energy_gwh": 381.2
+    },
+    {
+      "date": "2025-11-04",
+      "temp_mean": 7.16,
+      "energy_gwh": 372.7
+    },
+    {
+      "date": "2025-11-05",
+      "temp_mean": 6.3,
+      "energy_gwh": 389.0
+    },
+    {
+      "date": "2025-11-06",
+      "temp_mean": 3.14,
+      "energy_gwh": 391.5
+    },
+    {
+      "date": "2025-11-07",
+      "temp_mean": 5.18,
+      "energy_gwh": 397.7
+    },
+    {
+      "date": "2025-11-08",
+      "temp_mean": 1.03,
+      "energy_gwh": 375.3
+    },
+    {
+      "date": "2025-11-09",
+      "temp_mean": -1.94,
+      "energy_gwh": 399.7
+    },
+    {
+      "date": "2025-11-10",
+      "temp_mean": -3.14,
+      "energy_gwh": 424.1
+    },
+    {
+      "date": "2025-11-11",
+      "temp_mean": -0.54,
+      "energy_gwh": 419.1
+    },
+    {
+      "date": "2025-11-12",
+      "temp_mean": 2.49,
+      "energy_gwh": 409.0
+    },
+    {
+      "date": "2025-11-13",
+      "temp_mean": 3.0,
+      "energy_gwh": 400.4
+    },
+    {
+      "date": "2025-11-14",
+      "temp_mean": 2.95,
+      "energy_gwh": 401.3
+    },
+    {
+      "date": "2025-11-15",
+      "temp_mean": 5.06,
+      "energy_gwh": 384.7
+    },
+    {
+      "date": "2025-11-16",
+      "temp_mean": 1.83,
+      "energy_gwh": 382.4
+    },
+    {
+      "date": "2025-11-17",
+      "temp_mean": -0.24,
+      "energy_gwh": 412.3
+    },
+    {
+      "date": "2025-11-18",
+      "temp_mean": -0.67,
+      "energy_gwh": 415.5
+    },
+    {
+      "date": "2025-11-19",
+      "temp_mean": -0.37,
+      "energy_gwh": 411.0
+    },
+    {
+      "date": "2025-11-20",
+      "temp_mean": 1.67,
+      "energy_gwh": 412.8
+    },
+    {
+      "date": "2025-11-21",
+      "temp_mean": 3.72,
+      "energy_gwh": 402.9
+    },
+    {
+      "date": "2025-11-22",
+      "temp_mean": 1.39,
+      "energy_gwh": 384.9
+    },
+    {
+      "date": "2025-11-23",
+      "temp_mean": 3.11,
+      "energy_gwh": 380.5
+    },
+    {
+      "date": "2025-11-24",
+      "temp_mean": 3.1,
+      "energy_gwh": 399.8
+    },
+    {
+      "date": "2025-11-25",
+      "temp_mean": 4.89,
+      "energy_gwh": 406.4
+    },
+    {
+      "date": "2025-11-26",
+      "temp_mean": 3.11,
+      "energy_gwh": 403.0
+    },
+    {
+      "date": "2025-11-27",
+      "temp_mean": -0.83,
+      "energy_gwh": 418.9
+    },
+    {
+      "date": "2025-11-28",
+      "temp_mean": -3.2,
+      "energy_gwh": 420.1
+    },
+    {
+      "date": "2025-11-29",
+      "temp_mean": -3.72,
+      "energy_gwh": 410.6
+    },
+    {
+      "date": "2025-11-30",
+      "temp_mean": -2.33,
+      "energy_gwh": 411.1
+    },
+    {
+      "date": "2025-12-01",
+      "temp_mean": -6.22,
+      "energy_gwh": 438.4
+    },
+    {
+      "date": "2025-12-02",
+      "temp_mean": -5.03,
+      "energy_gwh": 440.2
+    },
+    {
+      "date": "2025-12-03",
+      "temp_mean": -5.46,
+      "energy_gwh": 440.5
+    },
+    {
+      "date": "2025-12-04",
+      "temp_mean": -10.52,
+      "energy_gwh": 454.2
+    },
+    {
+      "date": "2025-12-05",
+      "temp_mean": -7.52,
+      "energy_gwh": 451.5
+    },
+    {
+      "date": "2025-12-06",
+      "temp_mean": -4.85,
+      "energy_gwh": 423.4
+    },
+    {
+      "date": "2025-12-07",
+      "temp_mean": -9.09,
+      "energy_gwh": 426.0
+    },
+    {
+      "date": "2025-12-08",
+      "temp_mean": -12.47,
+      "energy_gwh": 458.1
+    },
+    {
+      "date": "2025-12-09",
+      "temp_mean": -6.56,
+      "energy_gwh": 462.8
+    },
+    {
+      "date": "2025-12-10",
+      "temp_mean": -4.7,
+      "energy_gwh": 449.8
+    },
+    {
+      "date": "2025-12-11",
+      "temp_mean": -8.7,
+      "energy_gwh": 458.1
+    },
+    {
+      "date": "2025-12-12",
+      "temp_mean": -8.06,
+      "energy_gwh": 452.5
+    },
+    {
+      "date": "2025-12-13",
+      "temp_mean": -9.22,
+      "energy_gwh": 436.7
+    },
+    {
+      "date": "2025-12-14",
+      "temp_mean": -13.63,
+      "energy_gwh": 447.3
+    },
+    {
+      "date": "2025-12-15",
+      "temp_mean": -9.45,
+      "energy_gwh": 470.0
+    },
+    {
+      "date": "2025-12-16",
+      "temp_mean": -4.02,
+      "energy_gwh": 454.6
+    },
+    {
+      "date": "2025-12-17",
+      "temp_mean": -0.7,
+      "energy_gwh": 439.3
+    },
+    {
+      "date": "2025-12-18",
+      "temp_mean": 1.78,
+      "energy_gwh": 424.9
+    },
+    {
+      "date": "2025-12-19",
+      "temp_mean": -3.92,
+      "energy_gwh": 436.2
+    },
+    {
+      "date": "2025-12-20",
+      "temp_mean": -4.29,
+      "energy_gwh": 429.0
+    },
+    {
+      "date": "2025-12-21",
+      "temp_mean": -7.82,
+      "energy_gwh": 422.9
+    },
+    {
+      "date": "2025-12-22",
+      "temp_mean": -5.12,
+      "energy_gwh": 439.1
+    },
+    {
+      "date": "2025-12-23",
+      "temp_mean": -0.74,
+      "energy_gwh": 427.3
+    },
+    {
+      "date": "2025-12-24",
+      "temp_mean": -4.16,
+      "energy_gwh": 401.1
+    },
+    {
+      "date": "2025-12-25",
+      "temp_mean": -5.32,
+      "energy_gwh": 385.1
+    },
+    {
+      "date": "2025-12-26",
+      "temp_mean": -6.76,
+      "energy_gwh": 423.8
+    },
+    {
+      "date": "2025-12-27",
+      "temp_mean": -6.08,
+      "energy_gwh": 429.3
+    },
+    {
+      "date": "2025-12-28",
+      "temp_mean": -2.39,
+      "energy_gwh": 424.6
+    },
+    {
+      "date": "2025-12-29",
+      "temp_mean": -5.12,
+      "energy_gwh": 418.3
+    },
+    {
+      "date": "2025-12-30",
+      "temp_mean": -11.14,
+      "energy_gwh": 432.5
+    },
+    {
+      "date": "2025-12-31",
+      "temp_mean": -10.29,
+      "energy_gwh": 427.8
+    },
+    {
+      "date": "2026-01-01",
+      "temp_mean": -14.16,
+      "energy_gwh": 424.4
+    },
+    {
+      "date": "2026-01-02",
+      "temp_mean": -12.19,
+      "energy_gwh": 437.7
+    },
+    {
+      "date": "2026-01-03",
+      "temp_mean": -11.0,
+      "energy_gwh": 439.4
+    },
+    {
+      "date": "2026-01-04",
+      "temp_mean": -10.43,
+      "energy_gwh": 439.5
+    },
+    {
+      "date": "2026-01-05",
+      "temp_mean": -6.04,
+      "energy_gwh": 452.3
+    },
+    {
+      "date": "2026-01-06",
+      "temp_mean": -2.72,
+      "energy_gwh": 450.9
+    },
+    {
+      "date": "2026-01-07",
+      "temp_mean": -0.02,
+      "energy_gwh": 439.1
+    },
+    {
+      "date": "2026-01-08",
+      "temp_mean": 1.72,
+      "energy_gwh": 415.8
+    },
+    {
+      "date": "2026-01-09",
+      "temp_mean": 4.28,
+      "energy_gwh": 405.1
+    },
+    {
+      "date": "2026-01-10",
+      "temp_mean": -0.59,
+      "energy_gwh": 405.9
+    },
+    {
+      "date": "2026-01-11",
+      "temp_mean": -4.56,
+      "energy_gwh": 409.2
+    },
+    {
+      "date": "2026-01-12",
+      "temp_mean": -2.26,
+      "energy_gwh": 435.9
+    },
+    {
+      "date": "2026-01-13",
+      "temp_mean": 0.54,
+      "energy_gwh": 425.7
+    },
+    {
+      "date": "2026-01-14",
+      "temp_mean": -4.49,
+      "energy_gwh": 429.2
+    },
+    {
+      "date": "2026-01-15",
+      "temp_mean": -13.41,
+      "energy_gwh": 469.5
+    },
+    {
+      "date": "2026-01-16",
+      "temp_mean": -10.3,
+      "energy_gwh": 465.9
+    },
+    {
+      "date": "2026-01-17",
+      "temp_mean": -5.48,
+      "energy_gwh": 425.6
+    },
+    {
+      "date": "2026-01-18",
+      "temp_mean": -11.35,
+      "energy_gwh": 433.2
+    },
+    {
+      "date": "2026-01-19",
+      "temp_mean": -12.09,
+      "energy_gwh": 459.9
+    },
+    {
+      "date": "2026-01-20",
+      "temp_mean": -16.32,
+      "energy_gwh": 469.7
+    },
+    {
+      "date": "2026-01-21",
+      "temp_mean": -8.64,
+      "energy_gwh": 465.9
+    },
+    {
+      "date": "2026-01-22",
+      "temp_mean": -9.77,
+      "energy_gwh": 449.3
+    },
+    {
+      "date": "2026-01-23",
+      "temp_mean": -19.12,
+      "energy_gwh": 473.3
+    },
+    {
+      "date": "2026-01-24",
+      "temp_mean": -22.47,
+      "energy_gwh": 471.3
+    },
+    {
+      "date": "2026-01-25",
+      "temp_mean": -16.15,
+      "energy_gwh": 468.6
+    },
+    {
+      "date": "2026-01-26",
+      "temp_mean": -15.19,
+      "energy_gwh": 471.9
+    },
+    {
+      "date": "2026-01-27",
+      "temp_mean": -14.48,
+      "energy_gwh": 470.3
+    },
+    {
+      "date": "2026-01-28",
+      "temp_mean": -14.73,
+      "energy_gwh": 468.9
+    },
+    {
+      "date": "2026-01-29",
+      "temp_mean": -17.4,
+      "energy_gwh": 472.8
+    },
+    {
+      "date": "2026-01-30",
+      "temp_mean": -17.83,
+      "energy_gwh": 478.6
+    },
+    {
+      "date": "2026-01-31",
+      "temp_mean": -14.56,
+      "energy_gwh": 453.7
+    },
+    {
+      "date": "2026-02-01",
+      "temp_mean": -13.01,
+      "energy_gwh": 442.8
+    },
+    {
+      "date": "2026-02-02",
+      "temp_mean": -11.19,
+      "energy_gwh": 460.3
+    },
+    {
+      "date": "2026-02-03",
+      "temp_mean": -9.32,
+      "energy_gwh": 463.8
+    },
+    {
+      "date": "2026-02-04",
+      "temp_mean": -11.43,
+      "energy_gwh": 457.9
+    },
+    {
+      "date": "2026-02-05",
+      "temp_mean": -9.87,
+      "energy_gwh": 458.6
+    },
+    {
+      "date": "2026-02-06",
+      "temp_mean": -8.93,
+      "energy_gwh": 459.3
+    },
+    {
+      "date": "2026-02-07",
+      "temp_mean": -17.22,
+      "energy_gwh": 460.1
+    },
+    {
+      "date": "2026-02-08",
+      "temp_mean": -17.03,
+      "energy_gwh": 461.6
+    },
+    {
+      "date": "2026-02-09",
+      "temp_mean": -11.46,
+      "energy_gwh": 475.5
+    },
+    {
+      "date": "2026-02-10",
+      "temp_mean": -3.88,
+      "energy_gwh": 454.4
+    },
+    {
+      "date": "2026-02-11",
+      "temp_mean": -4.13,
+      "energy_gwh": 446.3
+    },
+    {
+      "date": "2026-02-12",
+      "temp_mean": -8.29,
+      "energy_gwh": 445.8
+    },
+    {
+      "date": "2026-02-13",
+      "temp_mean": -7.61,
+      "energy_gwh": 438.5
+    },
+    {
+      "date": "2026-02-14",
+      "temp_mean": -3.12,
+      "energy_gwh": 410.7
+    },
+    {
+      "date": "2026-02-15",
+      "temp_mean": -3.81,
+      "energy_gwh": 396.5
+    },
+    {
+      "date": "2026-02-16",
+      "temp_mean": -1.47,
+      "energy_gwh": 401.8
+    },
+    {
+      "date": "2026-02-17",
+      "temp_mean": -0.43,
+      "energy_gwh": 408.6
+    },
+    {
+      "date": "2026-02-18",
+      "temp_mean": -2.03,
+      "energy_gwh": 438.3
+    },
+    {
+      "date": "2026-02-19",
+      "temp_mean": -2.11,
+      "energy_gwh": 429.3
+    },
+    {
+      "date": "2026-02-20",
+      "temp_mean": -1.1,
+      "energy_gwh": 429.9
+    },
+    {
+      "date": "2026-02-21",
+      "temp_mean": -3.19,
+      "energy_gwh": 413.1
+    },
+    {
+      "date": "2026-02-22",
+      "temp_mean": -3.86,
+      "energy_gwh": 414.3
+    },
+    {
+      "date": "2026-02-23",
+      "temp_mean": -8.74,
+      "energy_gwh": 434.4
+    },
+    {
+      "date": "2026-02-24",
+      "temp_mean": -10.58,
+      "energy_gwh": 451.2
+    },
+    {
+      "date": "2026-02-25",
+      "temp_mean": -5.62,
+      "energy_gwh": 443.8
+    },
+    {
+      "date": "2026-02-26",
+      "temp_mean": -8.33,
+      "energy_gwh": 440.7
+    },
+    {
+      "date": "2026-02-27",
+      "temp_mean": -1.51,
+      "energy_gwh": 420.0
+    },
+    {
+      "date": "2026-02-28",
+      "temp_mean": -3.86,
+      "energy_gwh": 391.1
+    },
+    {
+      "date": "2026-03-01",
+      "temp_mean": -12.77,
+      "energy_gwh": 418.3
+    },
+    {
+      "date": "2026-03-02",
+      "temp_mean": -9.78,
+      "energy_gwh": 442.4
+    },
+    {
+      "date": "2026-03-03",
+      "temp_mean": -3.06,
+      "energy_gwh": 438.8
+    },
+    {
+      "date": "2026-03-04",
+      "temp_mean": -0.24,
+      "energy_gwh": 415.3
+    },
+    {
+      "date": "2026-03-05",
+      "temp_mean": -2.28,
+      "energy_gwh": 417.0
+    },
+    {
+      "date": "2026-03-06",
+      "temp_mean": -0.03,
+      "energy_gwh": 424.1
+    },
+    {
+      "date": "2026-03-07",
+      "temp_mean": 7.6,
+      "energy_gwh": 378.1
+    },
+    {
+      "date": "2026-03-08",
+      "temp_mean": 4.93,
+      "energy_gwh": 357.8
+    },
+    {
+      "date": "2026-03-09",
+      "temp_mean": 7.8,
+      "energy_gwh": 370.1
+    },
+    {
+      "date": "2026-03-10",
+      "temp_mean": 4.89,
+      "energy_gwh": 379.2
+    },
+    {
+      "date": "2026-03-11",
+      "temp_mean": 1.57,
+      "energy_gwh": 411.6
+    },
+    {
+      "date": "2026-03-12",
+      "temp_mean": -3.01,
+      "energy_gwh": 416.9
+    },
+    {
+      "date": "2026-03-13",
+      "temp_mean": -2.23,
+      "energy_gwh": 426.9
+    },
+    {
+      "date": "2026-03-14",
+      "temp_mean": -3.72,
+      "energy_gwh": 397.3
+    },
+    {
+      "date": "2026-03-15",
+      "temp_mean": -0.57,
+      "energy_gwh": 394.8
+    },
+    {
+      "date": "2026-03-16",
+      "temp_mean": -0.24,
+      "energy_gwh": 403.0
+    },
+    {
+      "date": "2026-03-17",
+      "temp_mean": -9.67,
+      "energy_gwh": 434.1
+    },
+    {
+      "date": "2026-03-18",
+      "temp_mean": -6.02,
+      "energy_gwh": 438.9
+    },
+    {
+      "date": "2026-03-19",
+      "temp_mean": -0.5,
+      "energy_gwh": 417.2
+    },
+    {
+      "date": "2026-03-20",
+      "temp_mean": 1.2,
+      "energy_gwh": 418.2
+    },
+    {
+      "date": "2026-03-21",
+      "temp_mean": 0.5,
+      "energy_gwh": 388.0
+    },
+    {
+      "date": "2026-03-22",
+      "temp_mean": 0.93,
+      "energy_gwh": 386.6
+    },
+    {
+      "date": "2026-03-23",
+      "temp_mean": -2.42,
+      "energy_gwh": 413.0
+    },
+    {
+      "date": "2026-03-24",
+      "temp_mean": -1.92,
+      "energy_gwh": 410.9
+    },
+    {
+      "date": "2026-03-25",
+      "temp_mean": 0.43,
+      "energy_gwh": 401.3
+    },
+    {
+      "date": "2026-03-26",
+      "temp_mean": 2.27,
+      "energy_gwh": 402.9
+    },
+    {
+      "date": "2026-03-27",
+      "temp_mean": -5.91,
+      "energy_gwh": 400.0
+    },
+    {
+      "date": "2026-03-28",
+      "temp_mean": -3.86,
+      "energy_gwh": 390.0
+    },
+    {
+      "date": "2026-03-29",
+      "temp_mean": 1.92,
+      "energy_gwh": 367.4
+    },
+    {
+      "date": "2026-03-30",
+      "temp_mean": 7.88,
+      "energy_gwh": 370.5
+    },
+    {
+      "date": "2026-03-31",
+      "temp_mean": 7.06,
+      "energy_gwh": 385.4
+    },
+    {
+      "date": "2026-04-01",
+      "temp_mean": -0.7,
+      "energy_gwh": 398.1
+    },
+    {
+      "date": "2026-04-02",
+      "temp_mean": 1.98,
+      "energy_gwh": 401.3
+    },
+    {
+      "date": "2026-04-03",
+      "temp_mean": 9.15,
+      "energy_gwh": 339.7
+    },
+    {
+      "date": "2026-04-04",
+      "temp_mean": 4.04,
+      "energy_gwh": 359.9
+    },
+    {
+      "date": "2026-04-05",
+      "temp_mean": 3.4,
+      "energy_gwh": 361.5
+    },
+    {
+      "date": "2026-04-06",
+      "temp_mean": -0.06,
+      "energy_gwh": 389.9
+    },
+    {
+      "date": "2026-04-07",
+      "temp_mean": -4.73,
+      "energy_gwh": 403.0
+    },
+    {
+      "date": "2026-04-08",
+      "temp_mean": 0.17,
+      "energy_gwh": 384.2
+    },
+    {
+      "date": "2026-04-09",
+      "temp_mean": 8.01,
+      "energy_gwh": 369.8
+    },
+    {
+      "date": "2026-04-10",
+      "temp_mean": 4.2,
+      "energy_gwh": 391.0
+    },
+    {
+      "date": "2026-04-11",
+      "temp_mean": 3.21,
+      "energy_gwh": 352.1
+    },
+    {
+      "date": "2026-04-12",
+      "temp_mean": 5.84,
+      "energy_gwh": 367.2
+    },
+    {
+      "date": "2026-04-13",
+      "temp_mean": 12.84,
+      "energy_gwh": 370.5
+    },
+    {
+      "date": "2026-04-14",
+      "temp_mean": 10.35,
+      "energy_gwh": 368.2
+    },
+    {
+      "date": "2026-04-15",
+      "temp_mean": 9.99,
+      "energy_gwh": 375.3
+    },
+    {
+      "date": "2026-04-16",
+      "temp_mean": 11.12,
+      "energy_gwh": 374.9
+    },
+    {
+      "date": "2026-04-17",
+      "temp_mean": 10.65,
+      "energy_gwh": 352.3
+    },
+    {
+      "date": "2026-04-18",
+      "temp_mean": 9.25,
+      "energy_gwh": 345.0
+    },
+    {
+      "date": "2026-04-19",
+      "temp_mean": 2.12,
+      "energy_gwh": 351.3
+    },
+    {
+      "date": "2026-04-20",
+      "temp_mean": 0.24,
+      "energy_gwh": 379.6
+    },
+    {
+      "date": "2026-04-21",
+      "temp_mean": 6.36,
+      "energy_gwh": 372.8
+    },
+    {
+      "date": "2026-04-22",
+      "temp_mean": 9.93,
+      "energy_gwh": 357.6
+    },
+    {
+      "date": "2026-04-23",
+      "temp_mean": 9.71,
+      "energy_gwh": 358.1
+    },
+    {
+      "date": "2026-04-24",
+      "temp_mean": 8.7,
+      "energy_gwh": 355.0
+    },
+    {
+      "date": "2026-04-25",
+      "temp_mean": 7.46,
+      "energy_gwh": 355.0
+    },
+    {
+      "date": "2026-04-26",
+      "temp_mean": 8.54,
+      "energy_gwh": 331.8
+    },
+    {
+      "date": "2026-04-27",
+      "temp_mean": 11.01,
+      "energy_gwh": 346.5
+    },
+    {
+      "date": "2026-04-28",
+      "temp_mean": 11.85,
+      "energy_gwh": 362.4
+    },
+    {
+      "date": "2026-04-29",
+      "temp_mean": 7.45,
+      "energy_gwh": 374.5
+    },
+    {
+      "date": "2026-04-30",
+      "temp_mean": 5.36,
+      "energy_gwh": 371.3
+    },
+    {
+      "date": "2026-05-01",
+      "temp_mean": 4.33,
+      "energy_gwh": 370.3
+    },
+    {
+      "date": "2026-05-02",
+      "temp_mean": 4.18,
+      "energy_gwh": 358.7
+    },
+    {
+      "date": "2026-05-03",
+      "temp_mean": 7.67,
+      "energy_gwh": 336.3
+    },
+    {
+      "date": "2026-05-04",
+      "temp_mean": 12.15,
+      "energy_gwh": 346.8
+    },
+    {
+      "date": "2026-05-05",
+      "temp_mean": 10.26,
+      "energy_gwh": 364.0
+    },
+    {
+      "date": "2026-05-06",
+      "temp_mean": 6.58,
+      "energy_gwh": 366.4
+    },
+    {
+      "date": "2026-05-07",
+      "temp_mean": 5.94,
+      "energy_gwh": 366.1
+    },
+    {
+      "date": "2026-05-08",
+      "temp_mean": 7.58,
+      "energy_gwh": 356.9
+    },
+    {
+      "date": "2026-05-09",
+      "temp_mean": 9.92,
+      "energy_gwh": 335.3
+    },
+    {
+      "date": "2026-05-10",
+      "temp_mean": 7.81,
+      "energy_gwh": 325.8
+    },
+    {
+      "date": "2026-05-11",
+      "temp_mean": 6.48,
+      "energy_gwh": 355.6
+    },
+    {
+      "date": "2026-05-12",
+      "temp_mean": 7.34,
+      "energy_gwh": 355.5
+    },
+    {
+      "date": "2026-05-13",
+      "temp_mean": 8.77,
+      "energy_gwh": 366.9
+    },
+    {
+      "date": "2026-05-14",
+      "temp_mean": 9.86,
+      "energy_gwh": 370.8
+    },
+    {
+      "date": "2026-05-15",
+      "temp_mean": 12.88,
+      "energy_gwh": 355.4
+    },
+    {
+      "date": "2026-05-16",
+      "temp_mean": 15.24,
+      "energy_gwh": 332.4
+    },
+    {
+      "date": "2026-05-17",
+      "temp_mean": 16.19,
+      "energy_gwh": 333.6
+    },
+    {
+      "date": "2026-05-18",
+      "temp_mean": 18.38,
+      "energy_gwh": 368.1
+    },
+    {
+      "date": "2026-05-19",
+      "temp_mean": 19.01,
+      "energy_gwh": 420.4
+    },
+    {
+      "date": "2026-05-20",
+      "temp_mean": 11.48,
+      "energy_gwh": 365.5
+    },
+    {
+      "date": "2026-05-21",
+      "temp_mean": 9.49,
+      "energy_gwh": 350.0
+    },
+    {
+      "date": "2026-05-22",
+      "temp_mean": 11.92,
+      "energy_gwh": 340.4
+    },
+    {
+      "date": "2026-05-23",
+      "temp_mean": 11.71,
+      "energy_gwh": 343.4
+    },
+    {
+      "date": "2026-05-24",
+      "temp_mean": 12.63,
+      "energy_gwh": 346.2
+    },
+    {
+      "date": "2026-05-25",
+      "temp_mean": 14.96,
+      "energy_gwh": 366.2
+    },
+    {
+      "date": "2026-05-26",
+      "temp_mean": 19.27,
+      "energy_gwh": 386.6
+    },
+    {
+      "date": "2026-05-27",
+      "temp_mean": 17.72,
+      "energy_gwh": 384.5
+    },
+    {
+      "date": "2026-05-28",
+      "temp_mean": 15.33,
+      "energy_gwh": 362.6
+    },
+    {
+      "date": "2026-05-29",
+      "temp_mean": 16.58,
+      "energy_gwh": 360.8
+    },
+    {
+      "date": "2026-05-30",
+      "temp_mean": 14.33,
+      "energy_gwh": 328.7
+    },
+    {
+      "date": "2026-05-31",
+      "temp_mean": 16.27,
+      "energy_gwh": 334.8
+    },
+    {
+      "date": "2026-06-01",
+      "temp_mean": 16.55,
+      "energy_gwh": 358.9
+    },
+    {
+      "date": "2026-06-02",
+      "temp_mean": 18.25,
+      "energy_gwh": 370.1
+    },
+    {
+      "date": "2026-06-03",
+      "temp_mean": 20.18,
+      "energy_gwh": 388.1
+    },
+    {
+      "date": "2026-06-04",
+      "temp_mean": 20.29,
+      "energy_gwh": 403.2
+    },
+    {
+      "date": "2026-06-05",
+      "temp_mean": 20.69,
+      "energy_gwh": 418.0
+    },
+    {
+      "date": "2026-06-06",
+      "temp_mean": 20.07,
+      "energy_gwh": 390.5
+    },
+    {
+      "date": "2026-06-07",
+      "temp_mean": 17.94,
+      "energy_gwh": 372.6
+    },
+    {
+      "date": "2026-06-08",
+      "temp_mean": 19.35,
+      "energy_gwh": 401.2
+    },
+    {
+      "date": "2026-06-09",
+      "temp_mean": 20.52,
+      "energy_gwh": 424.6
+    },
+    {
+      "date": "2026-06-10",
+      "temp_mean": 21.86,
+      "energy_gwh": 451.5
+    },
+    {
+      "date": "2026-06-11",
+      "temp_mean": 22.79,
+      "energy_gwh": 464.8
+    },
+    {
+      "date": "2026-06-12",
+      "temp_mean": 21.8,
+      "energy_gwh": 441.3
+    },
+    {
+      "date": "2026-06-13",
+      "temp_mean": 20.66,
+      "energy_gwh": 405.6
+    },
+    {
+      "date": "2026-06-14",
+      "temp_mean": 16.9,
+      "energy_gwh": 365.6
+    },
+    {
+      "date": "2026-06-15",
+      "temp_mean": 15.18,
+      "energy_gwh": 359.7
+    },
+    {
+      "date": "2026-06-16",
+      "temp_mean": 16.6,
+      "energy_gwh": 368.6
+    },
+    {
+      "date": "2026-06-17",
+      "temp_mean": 15.96,
+      "energy_gwh": 374.5
+    },
+    {
+      "date": "2026-06-18",
+      "temp_mean": 16.91,
+      "energy_gwh": 375.2
+    },
+    {
+      "date": "2026-06-19",
+      "temp_mean": 16.72,
+      "energy_gwh": 369.2
+    },
+    {
+      "date": "2026-06-20",
+      "temp_mean": 16.93,
+      "energy_gwh": 352.3
+    },
+    {
+      "date": "2026-06-21",
+      "temp_mean": 16.97,
+      "energy_gwh": 357.2
+    },
+    {
+      "date": "2026-06-22",
+      "temp_mean": 16.97,
+      "energy_gwh": 381.9
+    },
+    {
+      "date": "2026-06-23",
+      "temp_mean": 17.58,
+      "energy_gwh": 385.6
+    },
+    {
+      "date": "2026-06-24",
+      "temp_mean": 17.87,
+      "energy_gwh": 390.3
+    },
+    {
+      "date": "2026-06-25",
+      "temp_mean": 18.34,
+      "energy_gwh": 389.7
+    },
+    {
+      "date": "2026-06-26",
+      "temp_mean": 18.59,
+      "energy_gwh": 389.0
+    },
+    {
+      "date": "2026-06-27",
+      "temp_mean": 19.98,
+      "energy_gwh": 387.8
+    },
+    {
+      "date": "2026-06-28",
+      "temp_mean": 21.5,
+      "energy_gwh": 400.9
+    },
+    {
+      "date": "2026-06-29",
+      "temp_mean": 22.54,
+      "energy_gwh": 444.9
+    },
+    {
+      "date": "2026-06-30",
+      "temp_mean": 24.26,
+      "energy_gwh": 482.3
+    },
+    {
+      "date": "2026-07-01",
+      "temp_mean": 26.68,
+      "energy_gwh": 496.4
+    },
+    {
+      "date": "2026-07-02",
+      "temp_mean": 27.16,
+      "energy_gwh": 513.8
+    },
+    {
+      "date": "2026-07-03",
+      "temp_mean": 24.75,
+      "energy_gwh": 501.2
+    },
+    {
+      "date": "2026-07-04",
+      "temp_mean": 22.58,
+      "energy_gwh": 449.6
+    },
+    {
+      "date": "2026-07-05",
+      "temp_mean": 21.05,
+      "energy_gwh": 418.1
+    },
+    {
+      "date": "2026-07-06",
+      "temp_mean": 21.85,
+      "energy_gwh": 439.9
+    },
+    {
+      "date": "2026-07-07",
+      "temp_mean": 23.1,
+      "energy_gwh": 462.2
+    },
+    {
+      "date": "2026-07-08",
+      "temp_mean": 23.28,
+      "energy_gwh": 479.4
+    },
+    {
+      "date": "2026-07-09",
+      "temp_mean": 22.25,
+      "energy_gwh": 469.8
+    },
+    {
+      "date": "2026-07-10",
+      "temp_mean": 21.52,
+      "energy_gwh": 456.4
+    },
+    {
+      "date": "2026-07-11",
+      "temp_mean": 21.57,
+      "energy_gwh": 431.9
+    },
+    {
+      "date": "2026-07-12",
+      "temp_mean": 22.85,
+      "energy_gwh": 423.2
+    },
+    {
+      "date": "2026-07-13",
+      "temp_mean": 25.81,
+      "energy_gwh": 472.3
+    },
+    {
+      "date": "2026-07-14",
+      "temp_mean": 28.61,
+      "energy_gwh": 525.2
+    },
+    {
+      "date": "2026-07-15",
+      "temp_mean": 25.45,
+      "energy_gwh": 486.6
+    },
+    {
+      "date": "2026-07-16",
+      "temp_mean": 22.48,
+      "energy_gwh": 458.5
+    },
+    {
+      "date": "2026-07-17",
+      "temp_mean": 20.51,
+      "energy_gwh": 446.0
+    },
+    {
+      "date": "2026-07-18",
+      "temp_mean": 22.0,
+      "energy_gwh": 423.2
+    },
+    {
+      "date": "2026-07-19",
+      "temp_mean": 18.71,
+      "energy_gwh": 379.8
+    },
+    {
+      "date": "2026-07-20",
+      "temp_mean": 20.46,
+      "energy_gwh": 414.7
+    },
+    {
+      "date": "2026-07-21",
+      "temp_mean": 20.56,
+      "energy_gwh": 427.3
+    },
+    {
+      "date": "2026-07-22",
+      "temp_mean": 17.12,
+      "energy_gwh": 382.4
+    },
+    {
+      "date": "2026-07-23",
+      "temp_mean": 18.84,
+      "energy_gwh": 389.5
+    },
+    {
+      "date": "2026-07-24",
+      "temp_mean": 20.21,
+      "energy_gwh": 406.0
+    },
+    {
+      "date": "2026-07-25",
+      "temp_mean": 21.34,
+      "energy_gwh": 403.8
+    },
+    {
+      "date": "2026-07-26",
+      "temp_mean": 21.83,
+      "energy_gwh": 418.8
+    },
+    {
+      "date": "2026-07-27",
+      "temp_mean": 22.25,
+      "energy_gwh": 461.9
+    },
+    {
+      "date": "2026-07-28",
+      "temp_mean": 20.8,
+      "energy_gwh": 451.7
+    },
+    {
+      "date": "2026-07-29",
+      "temp_mean": 20.82,
+      "energy_gwh": 432.0
+    },
+    {
+      "date": "2026-07-30",
+      "temp_mean": 22.0,
+      "energy_gwh": 444.1
+    },
+    {
+      "date": "2026-07-31",
+      "temp_mean": 23.12,
+      "energy_gwh": 458.2
+    },
+    {
+      "date": "2026-08-01",
+      "temp_mean": 22.65,
+      "energy_gwh": 449.1
+    },
+    {
+      "date": "2026-08-02",
+      "temp_mean": 20.03,
+      "energy_gwh": 396.7
+    },
+    {
+      "date": "2026-08-03",
+      "temp_mean": 19.93,
+      "energy_gwh": 387.8
+    },
+    {
+      "date": "2026-08-04",
+      "temp_mean": 20.59,
+      "energy_gwh": 430.6
+    },
+    {
+      "date": "2026-08-05",
+      "temp_mean": 21.05,
+      "energy_gwh": 458.3
+    },
+    {
+      "date": "2026-08-06",
+      "temp_mean": 22.49,
+      "energy_gwh": 475.7
+    },
+    {
+      "date": "2026-08-07",
+      "temp_mean": 22.28,
+      "energy_gwh": 467.2
+    },
+    {
+      "date": "2026-08-08",
+      "temp_mean": 22.9,
+      "energy_gwh": 446.2
+    },
+    {
+      "date": "2026-08-09",
+      "temp_mean": 21.34,
+      "energy_gwh": 419.7
+    },
+    {
+      "date": "2026-08-10",
+      "temp_mean": 21.82,
+      "energy_gwh": 465.0
+    },
+    {
+      "date": "2026-08-11",
+      "temp_mean": 21.44,
+      "energy_gwh": 464.3
+    },
+    {
+      "date": "2026-08-12",
+      "temp_mean": 20.22,
+      "energy_gwh": 438.2
+    },
+    {
+      "date": "2026-08-13",
+      "temp_mean": 20.9,
+      "energy_gwh": 447.1
+    },
+    {
+      "date": "2026-08-14",
+      "temp_mean": 20.85,
+      "energy_gwh": 446.4
+    },
+    {
+      "date": "2026-08-15",
+      "temp_mean": 20.07,
+      "energy_gwh": 412.9
+    },
+    {
+      "date": "2026-08-16",
+      "temp_mean": 20.71,
+      "energy_gwh": 413.5
+    },
+    {
+      "date": "2026-08-17",
+      "temp_mean": 20.86,
+      "energy_gwh": 454.5
+    },
+    {
+      "date": "2026-08-18",
+      "temp_mean": 20.36,
+      "energy_gwh": 434.1
+    },
+    {
+      "date": "2026-08-19",
+      "temp_mean": 19.66,
+      "energy_gwh": 435.6
+    },
+    {
+      "date": "2026-08-20",
+      "temp_mean": 18.42,
+      "energy_gwh": 409.2
+    },
+    {
+      "date": "2026-08-21",
+      "temp_mean": 19.25,
+      "energy_gwh": 416.7
+    },
+    {
+      "date": "2026-08-22",
+      "temp_mean": 19.18,
+      "energy_gwh": 395.1
+    },
+    {
+      "date": "2026-08-23",
+      "temp_mean": 16.85,
+      "energy_gwh": 363.8
+    },
+    {
+      "date": "2026-08-24",
+      "temp_mean": 16.72,
+      "energy_gwh": 378.9
+    },
+    {
+      "date": "2026-08-25",
+      "temp_mean": 18.38,
+      "energy_gwh": 402.9
+    },
+    {
+      "date": "2026-08-26",
+      "temp_mean": 19.79,
+      "energy_gwh": 417.3
+    },
+    {
+      "date": "2026-08-27",
+      "temp_mean": 19.46,
+      "energy_gwh": 432.2
+    },
+    {
+      "date": "2026-08-28",
+      "temp_mean": 17.04,
+      "energy_gwh": 395.8
+    },
+    {
+      "date": "2026-08-29",
+      "temp_mean": 18.72,
+      "energy_gwh": 371.7
+    },
+    {
+      "date": "2026-08-30",
+      "temp_mean": 19.46,
+      "energy_gwh": 381.4
+    },
+    {
+      "date": "2026-08-31",
+      "temp_mean": 20.3,
+      "energy_gwh": 418.6
+    },
+    {
+      "date": "2026-09-01",
+      "temp_mean": 22.5,
+      "energy_gwh": 452.5
+    },
+    {
+      "date": "2026-09-02",
+      "temp_mean": 22.13,
+      "energy_gwh": 449.3
+    },
+    {
+      "date": "2026-09-03",
+      "temp_mean": 20.85,
+      "energy_gwh": 449.9
+    },
+    {
+      "date": "2026-09-04",
+      "temp_mean": 19.65,
+      "energy_gwh": 424.0
+    },
+    {
+      "date": "2026-09-05",
+      "temp_mean": 19.24,
+      "energy_gwh": 391.8
+    },
+    {
+      "date": "2026-09-06",
+      "temp_mean": 18.47,
+      "energy_gwh": 373.6
+    },
+    {
+      "date": "2026-09-07",
+      "temp_mean": 18.94,
+      "energy_gwh": 379.4
+    },
+    {
+      "date": "2026-09-08",
+      "temp_mean": 19.69,
+      "energy_gwh": 419.9
+    },
+    {
+      "date": "2026-09-09",
+      "temp_mean": 20.59,
+      "energy_gwh": 432.5
+    },
+    {
+      "date": "2026-09-10",
+      "temp_mean": 18.32,
+      "energy_gwh": 415.6
+    },
+    {
+      "date": "2026-09-11",
+      "temp_mean": 16.99,
+      "energy_gwh": 392.0
+    },
+    {
+      "date": "2026-09-12",
+      "temp_mean": 19.36,
+      "energy_gwh": 388.5
+    },
+    {
+      "date": "2026-09-13",
+      "temp_mean": 18.6,
+      "energy_gwh": 403.6
+    },
+    {
+      "date": "2026-09-14",
+      "temp_mean": 14.32,
+      "energy_gwh": 380.9
+    },
+    {
+      "date": "2026-09-15",
+      "temp_mean": 17.06,
+      "energy_gwh": 388.9
+    },
+    {
+      "date": "2026-09-16",
+      "temp_mean": 18.02,
+      "energy_gwh": 416.6
+    },
+    {
+      "date": "2026-09-17",
+      "temp_mean": 17.49,
+      "energy_gwh": 407.1
+    },
+    {
+      "date": "2026-09-18",
+      "temp_mean": 14.93,
+      "energy_gwh": 379.9
+    },
+    {
+      "date": "2026-09-19",
+      "temp_mean": 13.65,
+      "energy_gwh": 344.9
+    },
+    {
+      "date": "2026-09-20",
+      "temp_mean": 14.46,
+      "energy_gwh": 349.4
+    },
+    {
+      "date": "2026-09-21",
+      "temp_mean": 11.7,
+      "energy_gwh": 360.6
+    },
+    {
+      "date": "2026-09-22",
+      "temp_mean": 11.72,
+      "energy_gwh": 357.9
+    },
+    {
+      "date": "2026-09-23",
+      "temp_mean": 13.24,
+      "energy_gwh": 361.2
+    },
+    {
+      "date": "2026-09-24",
+      "temp_mean": 13.5,
+      "energy_gwh": 363.9
+    },
+    {
+      "date": "2026-09-25",
+      "temp_mean": 13.85,
+      "energy_gwh": 363.9
+    },
+    {
+      "date": "2026-09-26",
+      "temp_mean": 15.14,
+      "energy_gwh": 344.7
+    },
+    {
+      "date": "2026-09-27",
+      "temp_mean": 16.06,
+      "energy_gwh": 342.9
+    },
+    {
+      "date": "2026-09-28",
+      "temp_mean": 15.7,
+      "energy_gwh": 379.4
+    },
+    {
+      "date": "2026-09-29",
+      "temp_mean": 15.87,
+      "energy_gwh": 386.7
+    },
+    {
+      "date": "2026-09-30",
+      "temp_mean": 17.04,
+      "energy_gwh": 384.9
+    },
+    {
+      "date": "2026-10-01",
+      "temp_mean": 17.92,
+      "energy_gwh": 395.4
+    },
+    {
+      "date": "2026-10-02",
+      "temp_mean": 13.57,
+      "energy_gwh": 375.2
+    },
+    {
+      "date": "2026-10-03",
+      "temp_mean": 11.06,
+      "energy_gwh": 342.1
+    },
+    {
+      "date": "2026-10-04",
+      "temp_mean": 12.94,
+      "energy_gwh": 341.5
+    },
+    {
+      "date": "2026-10-05",
+      "temp_mean": 9.84,
+      "energy_gwh": 359.7
+    },
+    {
+      "date": "2026-10-06",
+      "temp_mean": 10.36,
+      "energy_gwh": 366.2
+    },
+    {
+      "date": "2026-10-07",
+      "temp_mean": 14.47,
+      "energy_gwh": 369.5
+    },
+    {
+      "date": "2026-10-08",
+      "temp_mean": 12.26,
+      "energy_gwh": 367.4
+    },
+    {
+      "date": "2026-10-09",
+      "temp_mean": 10.77,
+      "energy_gwh": 367.7
+    },
+    {
+      "date": "2026-10-10",
+      "temp_mean": 12.73,
+      "energy_gwh": 347.2
+    },
+    {
+      "date": "2026-10-11",
+      "temp_mean": 14.87,
+      "energy_gwh": 347.6
+    },
+    {
+      "date": "2026-10-12",
+      "temp_mean": 13.9,
+      "energy_gwh": 348.4
+    },
+    {
+      "date": "2026-10-13",
+      "temp_mean": 14.76,
+      "energy_gwh": 393.3
+    },
+    {
+      "date": "2026-10-14",
+      "temp_mean": 11.59,
+      "energy_gwh": 380.8
+    },
+    {
+      "date": "2026-10-15",
+      "temp_mean": 9.74,
+      "energy_gwh": 374.9
+    },
+    {
+      "date": "2026-10-16",
+      "temp_mean": 9.47,
+      "energy_gwh": 379.6
+    },
+    {
+      "date": "2026-10-17",
+      "temp_mean": 5.75,
+      "energy_gwh": 350.2
+    },
+    {
+      "date": "2026-10-18",
+      "temp_mean": 9.95,
+      "energy_gwh": 335.5
+    },
+    {
+      "date": "2026-10-19",
+      "temp_mean": 11.02,
+      "energy_gwh": 358.9
+    },
+    {
+      "date": "2026-10-20",
+      "temp_mean": 9.71,
+      "energy_gwh": 363.5
+    },
+    {
+      "date": "2026-10-21",
+      "temp_mean": 9.74,
+      "energy_gwh": 369.3
+    },
+    {
+      "date": "2026-10-22",
+      "temp_mean": 9.64,
+      "energy_gwh": 376.0
+    },
+    {
+      "date": "2026-10-23",
+      "temp_mean": 8.55,
+      "energy_gwh": 367.4
+    },
+    {
+      "date": "2026-10-24",
+      "temp_mean": 9.64,
+      "energy_gwh": 351.5
+    },
+    {
+      "date": "2026-10-25",
+      "temp_mean": 10.6,
+      "energy_gwh": 345.3
+    },
+    {
+      "date": "2026-10-26",
+      "temp_mean": 8.82,
+      "energy_gwh": 375.1
+    },
+    {
+      "date": "2026-10-27",
+      "temp_mean": 6.35,
+      "energy_gwh": 378.8
+    },
+    {
+      "date": "2026-10-28",
+      "temp_mean": 10.12,
+      "energy_gwh": 377.3
+    },
+    {
+      "date": "2026-10-29",
+      "temp_mean": 12.61,
+      "energy_gwh": 376.2
+    },
+    {
+      "date": "2026-10-30",
+      "temp_mean": 8.35,
+      "energy_gwh": 371.0
+    },
+    {
+      "date": "2026-10-31",
+      "temp_mean": 7.02,
+      "energy_gwh": 358.5
+    },
+    {
+      "date": "2026-11-01",
+      "temp_mean": 10.0,
+      "energy_gwh": 351.6
+    },
+    {
+      "date": "2026-11-02",
+      "temp_mean": 12.55,
+      "energy_gwh": 378.1
+    },
+    {
+      "date": "2026-11-03",
+      "temp_mean": 14.71,
+      "energy_gwh": 379.8
+    },
+    {
+      "date": "2026-11-04",
+      "temp_mean": 15.36,
+      "energy_gwh": 374.5
+    },
+    {
+      "date": "2026-11-05",
+      "temp_mean": 11.98,
+      "energy_gwh": 371.7
+    },
+    {
+      "date": "2026-11-06",
+      "temp_mean": 7.02,
+      "energy_gwh": 381.2
+    },
+    {
+      "date": "2026-11-07",
+      "temp_mean": 5.74,
+      "energy_gwh": 370.9
+    },
+    {
+      "date": "2026-11-08",
+      "temp_mean": 7.01,
+      "energy_gwh": 358.0
+    },
+    {
+      "date": "2026-11-09",
+      "temp_mean": 6.85,
+      "energy_gwh": 390.2
+    },
+    {
+      "date": "2026-11-10",
+      "temp_mean": 8.29,
+      "energy_gwh": 383.9
+    },
+    {
+      "date": "2026-11-11",
+      "temp_mean": 5.56,
+      "energy_gwh": 394.7
+    },
+    {
+      "date": "2026-11-12",
+      "temp_mean": 3.72,
+      "energy_gwh": 394.4
+    },
+    {
+      "date": "2026-11-13",
+      "temp_mean": 2.0,
+      "energy_gwh": 410.5
+    },
+    {
+      "date": "2026-11-14",
+      "temp_mean": 2.62,
+      "energy_gwh": 392.3
+    },
+    {
+      "date": "2026-11-15",
+      "temp_mean": 3.48,
+      "energy_gwh": 374.6
+    },
+    {
+      "date": "2026-11-16",
+      "temp_mean": 4.29,
+      "energy_gwh": 401.2
+    },
+    {
+      "date": "2026-11-17",
+      "temp_mean": 5.89,
+      "energy_gwh": 386.4
+    },
+    {
+      "date": "2026-11-18",
+      "temp_mean": 7.3,
+      "energy_gwh": 385.4
+    },
+    {
+      "date": "2026-11-19",
+      "temp_mean": 9.07,
+      "energy_gwh": 384.5
+    },
+    {
+      "date": "2026-11-20",
+      "temp_mean": 8.51,
+      "energy_gwh": 380.3
+    },
+    {
+      "date": "2026-11-21",
+      "temp_mean": 9.14,
+      "energy_gwh": 362.2
+    },
+    {
+      "date": "2026-11-22",
+      "temp_mean": 8.82,
+      "energy_gwh": 353.6
+    },
+    {
+      "date": "2026-11-23",
+      "temp_mean": 3.07,
+      "energy_gwh": 386.2
+    },
+    {
+      "date": "2026-11-24",
+      "temp_mean": -1.92,
+      "energy_gwh": 415.8
+    },
+    {
+      "date": "2026-11-25",
+      "temp_mean": -0.42,
+      "energy_gwh": 413.7
+    },
+    {
+      "date": "2026-11-26",
+      "temp_mean": 1.06,
+      "energy_gwh": 424.9
+    },
+    {
+      "date": "2026-11-27",
+      "temp_mean": 2.1,
+      "energy_gwh": 426.2
+    },
+    {
+      "date": "2026-11-28",
+      "temp_mean": 3.33,
+      "energy_gwh": 390.9
+    },
+    {
+      "date": "2026-11-29",
+      "temp_mean": 4.17,
+      "energy_gwh": 385.1
+    },
+    {
+      "date": "2026-11-30",
+      "temp_mean": 2.32,
+      "energy_gwh": 409.2
+    },
+    {
+      "date": "2026-12-01",
+      "temp_mean": 1.45,
+      "energy_gwh": 423.6
+    },
+    {
+      "date": "2026-12-02",
+      "temp_mean": 3.5,
+      "energy_gwh": 407.7
+    },
+    {
+      "date": "2026-12-03",
+      "temp_mean": 6.03,
+      "energy_gwh": 403.2
+    },
+    {
+      "date": "2026-12-04",
+      "temp_mean": 5.22,
+      "energy_gwh": 403.6
+    },
+    {
+      "date": "2026-12-05",
+      "temp_mean": 5.11,
+      "energy_gwh": 383.7
+    },
+    {
+      "date": "2026-12-06",
+      "temp_mean": 4.83,
+      "energy_gwh": 388.1
+    },
+    {
+      "date": "2026-12-07",
+      "temp_mean": 2.45,
+      "energy_gwh": 404.7
+    },
+    {
+      "date": "2026-12-08",
+      "temp_mean": 0.66,
+      "energy_gwh": 415.5
+    },
+    {
+      "date": "2026-12-09",
+      "temp_mean": 2.04,
+      "energy_gwh": 409.5
+    },
+    {
+      "date": "2026-12-10",
+      "temp_mean": 2.01,
+      "energy_gwh": 417.6
+    },
+    {
+      "date": "2026-12-11",
+      "temp_mean": 0.9,
+      "energy_gwh": 420.8
+    },
+    {
+      "date": "2026-12-12",
+      "temp_mean": 2.6,
+      "energy_gwh": 389.8
+    },
+    {
+      "date": "2026-12-13",
+      "temp_mean": 4.35,
+      "energy_gwh": 385.7
+    }
+  ],
+  "profiles": {
+    "Winter (Jan to Feb)": [
+      15553,
+      15180,
+      15021,
+      14993,
+      15141,
+      15596,
+      16562,
+      17627,
+      18006,
+      18057,
+      18023,
+      17967,
+      17863,
+      17772,
+      17766,
+      17995,
+      18577,
+      19267,
+      19280,
+      18963,
+      18570,
+      17942,
+      17040,
+      16179
+    ],
+    "Summer (Jul to Aug)": [
+      14710,
+      14171,
+      13815,
+      13690,
+      13852,
+      14365,
+      15263,
+      16230,
+      16952,
+      17605,
+      18111,
+      18536,
+      18843,
+      19004,
+      19212,
+      19577,
+      20011,
+      20020,
+      19787,
+      19427,
+      18974,
+      17930,
+      16644,
+      15510
+    ]
+  },
+  "importance": [
+    {
+      "feature": "hour_profile_7d",
+      "label": "Hourly shape over the last 7 days",
+      "share": 14.99
+    },
+    {
+      "feature": "hour_profile_28d",
+      "label": "Hourly shape over the last 28 days",
+      "share": 6.96
+    },
+    {
+      "feature": "lag_same_weekday_2_rel",
+      "label": "Same hour, same weekday two weeks back",
+      "share": 4.43
+    },
+    {
+      "feature": "last_known_rel",
+      "label": "Last known hour",
+      "share": 4.05
+    },
+    {
+      "feature": "prev_day_temp_mean",
+      "label": "Temperature on the last known day",
+      "share": 3.41
+    },
+    {
+      "feature": "temp_vs_prev_day",
+      "label": "Temperature change from the last known day",
+      "share": 3.23
+    },
+    {
+      "feature": "doy_sin",
+      "label": "Time of year (cyclic)",
+      "share": 2.95
+    },
+    {
+      "feature": "is_day_off",
+      "label": "Weekend or holiday",
+      "share": 2.69
+    },
+    {
+      "feature": "temp_mean_24h",
+      "label": "Temperature, 24-hour mean",
+      "share": 2.26
+    },
+    {
+      "feature": "mean_28d_rel",
+      "label": "28-day mean demand",
+      "share": 2.14
+    },
+    {
+      "feature": "prev_day_max_rel",
+      "label": "Peak of the last known day",
+      "share": 2.04
+    },
+    {
+      "feature": "lag_prev_day_same_hour_rel",
+      "label": "Same hour on the last known day",
+      "share": 1.92
+    },
+    {
+      "feature": "dow",
+      "label": "Day of week",
+      "share": 1.86
+    },
+    {
+      "feature": "doy_cos",
+      "label": "Time of year (cyclic)",
+      "share": 1.81
+    },
+    {
+      "feature": "hour",
+      "label": "Hour of day",
+      "share": 1.63
+    }
+  ],
+  "weather_gain_share": 37.6,
+  "model": {
+    "trained_at": "2026-12-14 22:42:41",
+    "trained_until": "2026-12-14 00:00:00",
+    "training_rows_day_ahead": 147841
+  },
+  "backtest": {
+    "period": "01 May 2023 to 13 Dec 2026",
+    "main_model": "lgbm_obs_weather",
+    "models": [
+      {
+        "model": "lgbm_obs_weather",
+        "label": "LightGBM, observed weather (upper bound)",
+        "mape": 2.212,
+        "mae": 363.114,
+        "rmse": 492.524,
+        "bias": 51.943
+      },
+      {
+        "model": "ridge_obs_weather",
+        "label": "Ridge regression, observed weather",
+        "mape": 3.846,
+        "mae": 627.825,
+        "rmse": 805.476,
+        "bias": -342.309
+      },
+      {
+        "model": "naive_previous_day",
+        "label": "Same hour on the last known day",
+        "mape": 6.886,
+        "mae": 1120.755,
+        "rmse": 1481.087,
+        "bias": -3.412
+      },
+      {
+        "model": "naive_same_weekday",
+        "label": "Same hour last week",
+        "mape": 7.015,
+        "mae": 1164.777,
+        "rmse": 1622.707,
+        "bias": -13.428
+      }
+    ],
+    "peaks": {
+      "days": 1322,
+      "peak_mape": 2.072312926507819,
+      "peak_mae": 387.1533523520115,
+      "peak_hour_exact": 61.72465960665659,
+      "peak_hour_within_1h": 87.14069591527988
+    },
+    "intervals": {
+      "coverage": 79.2065802389737,
+      "mean_width": 1129.9385944659991
+    },
+    "by_month": {
+      "1": 1.724,
+      "2": 1.942,
+      "3": 2.516,
+      "4": 2.076,
+      "5": 1.976,
+      "6": 2.485,
+      "7": 2.97,
+      "8": 2.822,
+      "9": 2.364,
+      "10": 1.849,
+      "11": 1.731,
+      "12": 1.865
+    },
+    "note": "Each fold trains only on data published before the fold begins. Weather inputs are observed values, so these errors understate what a live forecast would see."
+  },
+  "peak_alerts": [
+    {
+      "base_period": "01 May 2023 to 30 Apr 2024",
+      "complete": true,
+      "days_scored": 305,
+      "top5_days_in_sample": 1,
+      "top5_days_alerted": 0,
+      "alert_days": 6
+    },
+    {
+      "base_period": "01 May 2024 to 30 Apr 2025",
+      "complete": true,
+      "days_scored": 365,
+      "top5_days_in_sample": 1,
+      "top5_days_alerted": 1,
+      "alert_days": 28
+    },
+    {
+      "base_period": "01 May 2025 to 30 Apr 2026",
+      "complete": true,
+      "days_scored": 364,
+      "top5_days_in_sample": 3,
+      "top5_days_alerted": 3,
+      "alert_days": 26
+    },
+    {
+      "base_period": "01 May 2026 to 30 Apr 2027",
+      "complete": false,
+      "days_scored": 227,
+      "top5_days_in_sample": 1,
+      "top5_days_alerted": 1,
+      "alert_days": 26
+    }
+  ],
+  "peak_alert_note": "An alert fires when the estimated chance of beating the fifth-highest hour so far reaches 15%. Base periods only count from the start of the backtest, so the first one is partial.",
+  "findings": {
+    "annual_text": "Ontario used 142.2 TWh in 2010. Annual demand fell to 132.1 TWh in 2017 and then climbed back to 145.6 TWh in 2025. The highest hour since 2010 came on 14 July 2026 at 25,646 MW.",
+    "temperature_text": "Demand follows temperature in a V shape. Daily energy bottoms out at around 11 \u00b0C and rises in both directions as homes and businesses heat or cool. The coldest day of the last four years, 24 January 2026, averaged -22.5 \u00b0C across the six cities and used 471 GWh.",
+    "temperature_note": "Each point is one day from the last four years.",
+    "profile_years": "2023 to 2025",
+    "profile_text": "Winter days carry two peaks, one in the morning and a higher one at the hour starting 18:00 EST. Summer demand builds through the afternoon to a single peak at the hour starting 17:00 EST as air conditioning load accumulates.",
+    "importance_text": "Weather inputs account for 38% of the model's total gain. The rest comes from recent demand patterns and the calendar. The top input is hourly shape over the last 7 days."
+  }
+}

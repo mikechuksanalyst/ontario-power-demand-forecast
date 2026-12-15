@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ontario-power-demand-forecast
+    runtime: python
+    plan: free
+    region: ohio
+    branch: main
+    buildCommand: pip install -r requirements-app.txt && pip install --no-deps .
+    startCommand: uvicorn ontario_demand.app.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PUBLISHED_SOURCE
+        value: remote
+      - key: CACHE_SECONDS
+        value: "600"

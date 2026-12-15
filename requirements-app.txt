@@ -1,0 +1,10 @@
+# Runtime dependencies for the web service only. The forecasting pipeline needs the full
+# package (pip install .), but the dashboard and API just read published files.
+pandas>=2.2,<4
+numpy>=1.26
+requests>=2.31
+plotly>=5.20
+dash>=2.17
+fastapi>=0.110
+uvicorn[standard]>=0.29
+a2wsgi>=1.10

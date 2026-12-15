@@ -1,0 +1,53 @@
+name: Weekly retrain
+
+# Sundays at 16:00 UTC (11:00 EST), clear of the daily run.
+on:
+  schedule:
+    - cron: "0 16 * * 0"
+  workflow_dispatch:
+    inputs:
+      full_backtest:
+        description: "Also rerun the seven-day outlook backtest"
+        type: boolean
+        default: false
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install .
+      - name: Restore state from the data branch
+        run: bash scripts/state.sh restore
+      - name: Retrain, backtest and recalibrate
+        run: |
+          if [ "${{ inputs.full_backtest }}" = "true" ]; then
+            ontario-demand update
+            ontario-demand previous-runs || echo "archived weather forecasts unavailable"
+            ontario-demand train
+            ontario-demand backtest
+            ontario-demand publish
+          else
+            ontario-demand weekly
+          fi
+      - name: Refresh today's forecast with the new model
+        run: |
+          ontario-demand forecast
+          ontario-demand score
+      - name: Save state to the data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/state.sh save "Weekly retrain $(date -u +%Y-%m-%d)"

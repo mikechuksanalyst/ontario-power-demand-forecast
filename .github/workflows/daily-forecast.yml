@@ -1,0 +1,35 @@
+name: Daily forecast
+
+# 14:00 UTC is 09:00 EST, after IESO posts its daily demand file at about 07:30 EST.
+on:
+  schedule:
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install .
+      - name: Restore state from the data branch
+        run: bash scripts/state.sh restore
+      - name: Run the daily job
+        run: ontario-demand daily
+      - name: Save state to the data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/state.sh save "Daily forecast $(date -u +%Y-%m-%d)"

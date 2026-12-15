@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://reports-public.ieso.ca/docrefs/stylesheet/Adequacy3_HTML_t1-2.xsl" ?>
+<Document docID="Adequacy3" xmlns="http://www.ieso.ca/schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ieso.ca/schema https://reports-public.ieso.ca/docrefs/schema/Adequacy3_r1.xsd">
+<DocHeader>
+<DocTitle>Adequacy Report</DocTitle>
+<DocRevision>1</DocRevision>
+<DocConfidentiality>
+<DocConfClass>PUB</DocConfClass>
+</DocConfidentiality>
+<CreatedAt>2026-12-14T22:25:16</CreatedAt>
+</DocHeader>
+<DocBody>
+<DeliveryDate>2026-12-15</DeliveryDate>
+<ForecastDemand>
+<OntarioDemand>
+<ForecastOntDemand>
+<Demand>
+<DeliveryHour>1</DeliveryHour>
+<EnergyMW>15581</EnergyMW>
+</Demand>
+<Demand>
+<DeliveryHour>2</DeliveryHour>
+<EnergyMW>15226</EnergyMW>
+</Demand>
+<Demand>
+<DeliveryHour>3</DeliveryHour>
+<EnergyMW>14958</EnergyMW>
+</Demand>
+</ForecastOntDemand>
+</OntarioDemand>
+</ForecastDemand>
+</DocBody>
+</Document>
