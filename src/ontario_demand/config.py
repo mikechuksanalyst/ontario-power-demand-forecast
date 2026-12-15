@@ -6,7 +6,19 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(os.environ.get("ONTARIO_DEMAND_ROOT", Path(__file__).resolve().parents[2]))
+
+def _find_root() -> Path:
+    """The project folder: ONTARIO_DEMAND_ROOT if set, else the nearest folder at or above the
+    working directory that holds pyproject.toml, else the source checkout of this file."""
+    if os.environ.get("ONTARIO_DEMAND_ROOT"):
+        return Path(os.environ["ONTARIO_DEMAND_ROOT"])
+    for folder in (Path.cwd(), *Path.cwd().parents):
+        if (folder / "pyproject.toml").exists() and (folder / "src" / "ontario_demand").exists():
+            return folder
+    return Path(__file__).resolve().parents[2]
+
+
+ROOT = _find_root()
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
