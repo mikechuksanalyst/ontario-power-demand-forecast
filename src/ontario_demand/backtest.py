@@ -54,9 +54,13 @@ def run_backtest(
     y_all = demand.reindex(X_all.index)
 
     fc_frames = {}
+    fc_start = {}
     if weather_fc:
         for h in horizons:
             if h in weather_fc:
+                # rolling weather inputs look back up to 72 hours, so a target only counts as
+                # forecast-weather once three full days of forecasts sit before it
+                fc_start[h] = weather_fc[h].index.min() + pd.Timedelta(days=3)
                 obs = weather_obs[weather_obs.index < weather_fc[h].index.min()]
                 merged = pd.concat([obs, weather_fc[h]]).sort_index()
                 merged = merged[~merged.index.duplicated(keep="last")]
@@ -98,7 +102,8 @@ def run_backtest(
         for h, wf in fc_frames.items():
             h_mask = (X_te["horizon"] == h).to_numpy()
             targets = X_te.index[h_mask]
-            covered = targets[targets.isin(wf.dropna(subset=["temp_mean"]).index)]
+            covered = targets[targets.isin(wf.dropna(subset=["temp_mean"]).index)
+                              & (targets >= fc_start[h])]
             if len(covered) == 0:
                 continue
             X_fc = build_features(demand, None, covered, h, wf)
@@ -133,11 +138,11 @@ def add_intervals(
     bt["upper"] = np.nan
     first = bt.index.min()
     for month_start in pd.date_range(first.normalize(), bt.index.max(), freq="MS"):
-        if (month_start - first).days < min_days:
-            continue
         month_end = month_start + pd.offsets.MonthBegin(1)
         hist = bt[(bt.index < month_start - pd.Timedelta(days=1))
                   & (bt.index >= month_start - pd.Timedelta(days=window_days))]
+        if hist["ratio"].notna().sum() < min_days * 24:
+            continue
         q = hist.groupby([hist["horizon"], hist.index.hour])["ratio"].quantile([alpha, 1 - alpha])
         q = q.unstack()
         target = (bt.index >= month_start) & (bt.index < month_end)

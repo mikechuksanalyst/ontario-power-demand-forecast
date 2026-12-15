@@ -162,9 +162,9 @@ bands.T
     md("""
 Figure 3 plots each day's energy against its mean temperature across the six weather cities, and Table 5 averages it in 2 °C bands.
 The relationship forms a V. Daily energy bottoms out when the six-city mean sits between about
-10 °C and 12 °C and rises on both sides. The hot side is much steeper. From 16 °C to 26 °C daily
-energy climbs by roughly 15 gigawatt-hours (GWh) per degree, while from 10 °C down to -10 °C it
-climbs by roughly 4 GWh per degree. Temperature therefore enters
+10 °C and 12 °C and rises on both sides. The hot side is much steeper. Between the bands centred
+on 17 °C and 25 °C, mean daily energy climbs by roughly 15 gigawatt-hours (GWh) per degree, while
+between the bands centred on 11 °C and -9 °C it climbs by roughly 4 GWh per degree of cooling. Temperature therefore enters
 the model in several forms: the hourly value, heating and cooling degree hours, the daily high
 and low, and 24-hour and 72-hour means that reflect how buildings hold heat.
 """),

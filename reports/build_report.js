@@ -103,7 +103,8 @@ function table(key, title, headers, rows, widths, note) {
       bottom: isHead || r === rows.length - 1 ? rule : none },
     children: [new Paragraph({
       children: [new TextRun({ text: String(text), font: FONT, size: 20, color: BLACK, bold: false })],
-      alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { line: 276 } })],
+      alignment: i === 0 ? AlignmentType.LEFT : AlignmentType.CENTER, spacing: { line: 276 },
+      keepNext: r < rows.length - 1 })],
   });
   return [
     new Paragraph({ children: [new TextRun({ text: `Table ${n}`, bold: true, font: FONT, size: SIZE, color: BLACK })],
@@ -139,6 +140,12 @@ const modelBetter = mine.mape < ieso.mape;
 const months = Object.entries(bt.by_month).map(([m, v]) => [Number(m), v]);
 const worstMonth = months.reduce((a, b) => (b[1] > a[1] ? b : a));
 const bestMonth = months.reduce((a, b) => (b[1] < a[1] ? b : a));
+// "01 May 2024 to 30 Apr 2025" becomes "May 2024 to April 2025"
+const periodLabel = (label) => {
+  const m = label.match(/\d+ (\w+) (\d{4}) to \d+ (\w+) (\d{4})/);
+  const full = { May: "May", Apr: "April" };
+  return m ? `${full[m[1]] || m[1]} ${m[2]} to ${full[m[3]] || m[3]} ${m[4]}` : label;
+};
 const monthName = (m) => ["January", "February", "March", "April", "May", "June", "July", "August",
   "September", "October", "November", "December"][m - 1];
 const horizons = bt.by_horizon || [];
@@ -179,7 +186,7 @@ children.push(plain(
   `In a rolling backtest from ${date(N.honest_period.first)} to ${date(N.honest_period.last)}, with weather forecasts made about one day ahead, the model reached a mean absolute percentage error (MAPE) of ${f2(lgbm.mape)}%, against ${f2(bestNaive.mape)}% for the better of two naive baselines and ${f2(ridge.mape)}% for a ridge regression. ` +
   `Over the ${count(h2h.days_compared)} days for which IESO's archived day-ahead forecasts exist, the model recorded a MAPE of ${f2(mine.mape)}% against ${f2(ieso.mape)}% for IESO. ` +
   `The 80% prediction bands covered ${f1(bt.intervals.coverage)}% of actual hours. ` +
-  `A peak-risk screen for the Industrial Conservation Initiative (ICI) flagged ${count(caught)} of the ${count(totalTop)} days that held top-five hours in the complete base periods of the backtest. ` +
+  `A peak-risk screen for the Industrial Conservation Initiative (ICI) gave a day's warning of ${caught === totalTop ? "all " : ""}${count(caught)} of the ${count(totalTop)} peak days in the complete base periods of the backtest. ` +
   `GitHub Actions runs the pipeline every morning, and a FastAPI and Plotly Dash application on Render publishes the forecasts, an accuracy scorecard and a JSON application programming interface (API).`,
   { para: { indent: { firstLine: 0 } } }));
 children.push(new Paragraph({ children: [...runs("*Keywords:* "), ...runs("load forecasting, Ontario, LightGBM, backtesting, prediction intervals, Industrial Conservation Initiative")],
@@ -229,7 +236,7 @@ children.push(...figure("profiles", "Average Hourly Demand in Winter and Summer,
 
 children.push(h2("Temperature Response"));
 children.push(body(
-  `Figure ${nextFigure("temperature")} plots daily energy against the daily mean temperature of the six cities for ${int(t.days)} days from December 2022. The relationship forms a V. Daily energy reaches its lowest level when the six-city mean sits between ${t.lowest_band_start} °C and ${t.lowest_band_start + 2} °C. The hot side is much steeper. Between 16 °C and 26 °C, daily energy rises by about ${f1(t.slope_hot_gwh_per_c)} gigawatt-hours (GWh) per degree, while between 10 °C and -10 °C it rises by about ${f1(t.slope_cold_gwh_per_c)} GWh per degree. This asymmetry explains why the largest demand peaks fall on hot summer afternoons.`));
+  `Figure ${nextFigure("temperature")} plots daily energy against the daily mean temperature of the six cities for ${int(t.days)} days from December 2022. The relationship forms a V. Daily energy reaches its lowest level when the six-city mean sits between ${t.lowest_band_start} °C and ${t.lowest_band_start + 2} °C. The hot side is much steeper. Between the 2 °C bands centred on 17 °C and 25 °C, mean daily energy rises by about ${f1(t.slope_hot_gwh_per_c)} gigawatt-hours (GWh) per degree. Between the bands centred on 11 °C and -9 °C it rises by only about ${f1(t.slope_cold_gwh_per_c)} GWh per degree of cooling. This asymmetry explains why the largest demand peaks fall on hot summer afternoons.`));
 children.push(...figure("temperature", "Daily Ontario Demand Against Daily Mean Temperature", FIG("eda_temperature_response"), 6.0,
   "Each point is one day from December 2022 to December 2026. The black line joins the mean of each 2 °C band. Temperature is the mean of Toronto, Ottawa, London, Windsor, Sudbury and Thunder Bay."));
 
@@ -286,7 +293,7 @@ children.push(...table("models", "Day-Ahead Backtest Accuracy by Model",
   [3960, 1300, 1300, 1400, 1400],
   `Hours from ${date(N.honest_period.first)} to ${date(N.honest_period.last)} with an archived weather forecast. MAPE = mean absolute percentage error. MAE = mean absolute error. RMSE = root mean square error. Mean error is forecast minus actual.`));
 children.push(...figure("models", "Day-Ahead Mean Absolute Percentage Error by Model", FIG("eval_model_comparison"), 6.0,
-  "Same hours as the table above. Lower values indicate better forecasts."));
+  `Same hours as Table ${tables.models}. Lower values indicate better forecasts.`));
 
 children.push(h2("Where the Model Struggles"));
 children.push(body(
@@ -330,10 +337,10 @@ children.push(...figure("importance", "Fifteen Most Influential Inputs to the Da
 
 children.push(h2("Peak-Risk Screen"));
 children.push(body(
-  `Table ${nextTable("alerts")} replays the day-ahead peak alerts through each ICI base period in the backtest. In the complete periods with a full year of scores, the screen flagged ${count(caught)} of the ${count(totalTop)} days that held top-five hours and raised ${int(alertDays)} alerts across ${int(scoredDays)} scored days. That works out to an average of ${f1(alertDays / Math.max(alertsDone.length, 1))} alert days per base period.`));
+  `Table ${nextTable("alerts")} replays the day-ahead peak alerts through each ICI base period in the backtest. In the ${count(alertsDone.length)} complete periods with a full year of scores, the screen flagged ${caught === totalTop ? "all " : ""}${count(caught)} of the ${count(totalTop)} peak days and raised ${int(alertDays)} alerts across ${int(scoredDays)} scored days. That works out to an average of ${f1(alertDays / Math.max(alertsDone.length, 1))} alert days per base period.`));
 children.push(...table("alerts", "Replay of Day-Ahead Peak Alerts in the Backtest",
   ["Base period", "Days scored", "Top-five days", "Top-five days flagged", "Alert days"],
-  (N.peak_alerts || []).map((a) => [a.base_period + (a.complete ? "" : " (open)"), a.days_scored, count(a.top5_days_in_sample), count(a.top5_days_alerted), a.alert_days]),
+  (N.peak_alerts || []).map((a) => [periodLabel(a.base_period) + (a.complete ? "" : " (open)"), a.days_scored, a.top5_days_in_sample, a.top5_days_alerted, a.alert_days]),
   [3360, 1500, 1500, 1500, 1500],
   "An alert fires when the estimated chance of beating the fifth-highest daily peak so far reaches 15%. Days without 60 days of earlier peak errors receive no score, so the first base period is partial."));
 

@@ -103,8 +103,9 @@ def profile_shift(profiles: dict[str, pd.Series]):
 def model_comparison(models: pd.DataFrame):
     m = models.sort_values("mape", ascending=True)
     fig, ax = _fig(height=0.42 * len(m) + 0.9)
-    ax.barh(m["label"], m["mape"], color=[BLUE if i == 0 else "#9dc8f7" for i in range(len(m))],
-            height=0.6)
+    # the project's own forecast stands out, every benchmark shares a lighter tint
+    colours = [BLUE if label == "LightGBM, forecast weather" else "#9dc8f7" for label in m["label"]]
+    ax.barh(m["label"], m["mape"], color=colours, height=0.6)
     for y, v in enumerate(m["mape"]):
         ax.annotate(f"{v:.2f}%", (v, y), xytext=(4, 0), textcoords="offset points", va="center",
                     fontsize=9, color=INK)
@@ -126,7 +127,7 @@ def forecast_week(frame: pd.DataFrame, forecast_col: str, label: str = "Model fo
         ax.plot(frame.index, frame["ieso_forecast"], color=ORANGE, lw=1.6, label="IESO forecast")
     ax.yaxis.set_major_formatter(THOUSANDS)
     ax.set_ylabel("Ontario demand (MW)")
-    ax.legend(loc="upper left", ncol=4, fontsize=9)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=4, fontsize=9)
     fig.autofmt_xdate()
     return fig
 

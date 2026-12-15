@@ -1,0 +1,437 @@
+{
+  "data": {
+    "first": "2010-01-01 00:00:00",
+    "last": "2026-12-14 00:00:00",
+    "rows": 148584,
+    "missing": [
+      "2025-05-01 00:00:00"
+    ],
+    "min_mw": 9831,
+    "max_mw": 25646,
+    "weather_columns": 42
+  },
+  "annual": {
+    "2010": {
+      "twh": 142.2,
+      "peak": 25075
+    },
+    "2011": {
+      "twh": 141.5,
+      "peak": 25450
+    },
+    "2012": {
+      "twh": 141.3,
+      "peak": 24636
+    },
+    "2013": {
+      "twh": 140.7,
+      "peak": 24927
+    },
+    "2014": {
+      "twh": 139.8,
+      "peak": 22774
+    },
+    "2015": {
+      "twh": 137.0,
+      "peak": 22516
+    },
+    "2016": {
+      "twh": 137.0,
+      "peak": 23213
+    },
+    "2017": {
+      "twh": 132.1,
+      "peak": 21786
+    },
+    "2018": {
+      "twh": 137.4,
+      "peak": 23240
+    },
+    "2019": {
+      "twh": 135.1,
+      "peak": 21791
+    },
+    "2020": {
+      "twh": 132.2,
+      "peak": 24446
+    },
+    "2021": {
+      "twh": 133.8,
+      "peak": 22986
+    },
+    "2022": {
+      "twh": 137.6,
+      "peak": 22607
+    },
+    "2023": {
+      "twh": 137.1,
+      "peak": 23713
+    },
+    "2024": {
+      "twh": 140.4,
+      "peak": 23852
+    },
+    "2025": {
+      "twh": 145.6,
+      "peak": 24862
+    }
+  },
+  "record": {
+    "mw": 25646,
+    "time": "2026-07-14 16:00:00"
+  },
+  "day_type_pct": {
+    "weekend": -6.1,
+    "holiday": -7.6
+  },
+  "profiles": {
+    "winter_peak_hour": 18,
+    "summer_peak_hour": 17
+  },
+  "temperature": {
+    "lowest_band_start": 10.0,
+    "slope_hot_gwh_per_c": 15.4,
+    "slope_cold_gwh_per_c": 4.4,
+    "days": 1473
+  },
+  "shape_shift": {
+    "2012": {
+      "h03": 0.815,
+      "h12": 1.076,
+      "h17": 1.122
+    },
+    "2025": {
+      "h03": 0.852,
+      "h12": 1.044,
+      "h17": 1.122
+    }
+  },
+  "ici": [
+    {
+      "period": "May 2022 to April 2023",
+      "days": "Jun 22, Jul 19, Jul 20, Aug 7, Aug 29",
+      "hours_ending": "17, 18, 16, 17, 17",
+      "highest": 22607,
+      "fifth": 21778,
+      "open": false
+    },
+    {
+      "period": "May 2023 to April 2024",
+      "days": "Jul 5, Jul 6, Sep 4, Sep 5, Sep 6",
+      "hours_ending": "18, 12, 18, 17, 17",
+      "highest": 23713,
+      "fifth": 21725,
+      "open": false
+    },
+    {
+      "period": "May 2024 to April 2025",
+      "days": "Jun 18, Jun 19, Jul 31, Aug 1, Aug 27",
+      "hours_ending": "16, 17, 17, 17, 17",
+      "highest": 23852,
+      "fifth": 22750,
+      "open": false
+    },
+    {
+      "period": "May 2025 to April 2026",
+      "days": "Jun 23, Jun 24, Jul 24, Jul 28, Aug 11",
+      "hours_ending": "19, 19, 19, 16, 18",
+      "highest": 24862,
+      "fifth": 24211,
+      "open": false
+    },
+    {
+      "period": "May 2026 to April 2027",
+      "days": "Jul 1, Jul 2, Jul 3, Jul 13, Jul 14",
+      "hours_ending": "14, 18, 17, 18, 17",
+      "highest": 25646,
+      "fifth": 23833,
+      "open": true
+    }
+  ],
+  "model_info": {
+    "trained_until": "2026-12-14 00:00:00",
+    "training_rows_day_ahead": 147841,
+    "training_rows_outlook": 1034887
+  },
+  "n_features": 88,
+  "backtest": {
+    "period": "22 Jan 2024 to 13 Dec 2026",
+    "main_model": "lgbm",
+    "models": [
+      {
+        "model": "lgbm_obs_weather",
+        "label": "LightGBM, observed weather (upper bound)",
+        "mape": 2.198891,
+        "mae": 363.484368,
+        "rmse": 489.596997,
+        "bias": 70.259646
+      },
+      {
+        "model": "lgbm",
+        "label": "LightGBM, forecast weather",
+        "mape": 2.445494,
+        "mae": 404.996342,
+        "rmse": 547.530143,
+        "bias": 114.916495
+      },
+      {
+        "model": "ridge_obs_weather",
+        "label": "Ridge regression, observed weather",
+        "mape": 3.899337,
+        "mae": 642.350769,
+        "rmse": 823.165491,
+        "bias": -390.159959
+      },
+      {
+        "model": "ridge",
+        "label": "Ridge regression, forecast weather",
+        "mape": 3.906989,
+        "mae": 640.441359,
+        "rmse": 826.059558,
+        "bias": -307.684842
+      },
+      {
+        "model": "naive_previous_day",
+        "label": "Same hour on the last known day",
+        "mape": 6.791959,
+        "mae": 1115.349369,
+        "rmse": 1464.980628,
+        "bias": 3.00071
+      },
+      {
+        "model": "naive_same_weekday",
+        "label": "Same hour last week",
+        "mape": 7.070433,
+        "mae": 1181.722082,
+        "rmse": 1635.144377,
+        "bias": 9.648265
+      }
+    ],
+    "peaks": {
+      "days": 1055,
+      "peak_mape": 2.1697419686414166,
+      "peak_mae": 409.207830430095,
+      "peak_hour_exact": 58.95734597156398,
+      "peak_hour_within_1h": 85.97156398104265
+    },
+    "intervals": {
+      "coverage": 78.62585448687247,
+      "mean_width": 1219.952555225591
+    },
+    "by_month": {
+      "1": 1.833474,
+      "2": 2.248462,
+      "3": 2.733126,
+      "4": 2.311722,
+      "5": 2.154733,
+      "6": 2.71681,
+      "7": 3.430718,
+      "8": 3.12237,
+      "9": 2.538955,
+      "10": 2.085163,
+      "11": 1.876497,
+      "12": 2.049415
+    },
+    "note": "Each fold trains only on data published before the fold begins. Forecast-weather rows use Open-Meteo forecasts made about one day ahead.",
+    "by_horizon": [
+      {
+        "horizon": 1,
+        "mape": 2.491846
+      },
+      {
+        "horizon": 2,
+        "mape": 2.62721
+      },
+      {
+        "horizon": 3,
+        "mape": 2.806842
+      },
+      {
+        "horizon": 4,
+        "mape": 3.034196
+      },
+      {
+        "horizon": 5,
+        "mape": 3.410231
+      },
+      {
+        "horizon": 6,
+        "mape": 3.796991
+      },
+      {
+        "horizon": 7,
+        "mape": 4.157805
+      }
+    ]
+  },
+  "importance": [
+    {
+      "feature": "hour_profile_7d",
+      "label": "Hourly shape over the last 7 days",
+      "share": 14.99
+    },
+    {
+      "feature": "hour_profile_28d",
+      "label": "Hourly shape over the last 28 days",
+      "share": 6.96
+    },
+    {
+      "feature": "lag_same_weekday_2_rel",
+      "label": "Same hour, same weekday two weeks back",
+      "share": 4.43
+    },
+    {
+      "feature": "last_known_rel",
+      "label": "Last known hour",
+      "share": 4.05
+    },
+    {
+      "feature": "prev_day_temp_mean",
+      "label": "Temperature on the last known day",
+      "share": 3.41
+    },
+    {
+      "feature": "temp_vs_prev_day",
+      "label": "Temperature change from the last known day",
+      "share": 3.23
+    },
+    {
+      "feature": "doy_sin",
+      "label": "Time of year (sine term)",
+      "share": 2.95
+    },
+    {
+      "feature": "is_day_off",
+      "label": "Weekend or holiday",
+      "share": 2.69
+    },
+    {
+      "feature": "temp_mean_24h",
+      "label": "Temperature, 24-hour mean",
+      "share": 2.26
+    },
+    {
+      "feature": "mean_28d_rel",
+      "label": "28-day mean demand",
+      "share": 2.14
+    },
+    {
+      "feature": "prev_day_max_rel",
+      "label": "Peak of the last known day",
+      "share": 2.04
+    },
+    {
+      "feature": "lag_prev_day_same_hour_rel",
+      "label": "Same hour on the last known day",
+      "share": 1.92
+    },
+    {
+      "feature": "dow",
+      "label": "Day of week",
+      "share": 1.86
+    },
+    {
+      "feature": "doy_cos",
+      "label": "Time of year (cosine term)",
+      "share": 1.81
+    },
+    {
+      "feature": "hour",
+      "label": "Hour of day",
+      "share": 1.63
+    }
+  ],
+  "weather_gain_share": 40.7,
+  "peak_alerts": [
+    {
+      "base_period": "01 May 2023 to 30 Apr 2024",
+      "complete": true,
+      "days_scored": 38,
+      "top5_days_in_sample": 0,
+      "top5_days_alerted": 0,
+      "alert_days": 0
+    },
+    {
+      "base_period": "01 May 2024 to 30 Apr 2025",
+      "complete": true,
+      "days_scored": 365,
+      "top5_days_in_sample": 5,
+      "top5_days_alerted": 5,
+      "alert_days": 48
+    },
+    {
+      "base_period": "01 May 2025 to 30 Apr 2026",
+      "complete": true,
+      "days_scored": 364,
+      "top5_days_in_sample": 5,
+      "top5_days_alerted": 5,
+      "alert_days": 66
+    },
+    {
+      "base_period": "01 May 2026 to 30 Apr 2027",
+      "complete": false,
+      "days_scored": 227,
+      "top5_days_in_sample": 5,
+      "top5_days_alerted": 5,
+      "alert_days": 45
+    }
+  ],
+  "head_to_head": {
+    "hours": 1056,
+    "first_day": "2026-10-31",
+    "last_day": "2026-12-13",
+    "model": {
+      "mape": 1.938404243778253,
+      "mae": 311.3268769371654,
+      "rmse": 405.5838414181249,
+      "bias": 22.669608101196356
+    },
+    "ieso": {
+      "mape": 1.6613429409793805,
+      "mae": 270.124053030303,
+      "rmse": 344.7610489472558,
+      "bias": -23.966856060606062
+    },
+    "model_peaks": {
+      "days": 44,
+      "peak_mape": 1.3463397510366015,
+      "peak_mae": 244.9608435357022,
+      "peak_hour_exact": 100.0,
+      "peak_hour_within_1h": 100.0
+    },
+    "ieso_peaks": {
+      "days": 44,
+      "peak_mape": 1.2889578928206606,
+      "peak_mae": 238.25,
+      "peak_hour_exact": 100.0,
+      "peak_hour_within_1h": 100.0
+    },
+    "days_model_closer": 19,
+    "days_compared": 44
+  },
+  "honest_period": {
+    "first": "2024-01-22",
+    "last": "2026-12-13",
+    "hours": 25361
+  },
+  "weather_cost": {
+    "obs": 2.1988913334257396,
+    "fc": 2.4454943137222176
+  },
+  "peak_week": {
+    "peak_day": "2026-07-14",
+    "mape": 4.044267437734889,
+    "actual_peak": 25646,
+    "forecast_at_peak_day": 24541
+  },
+  "bands_by_hour": {
+    "min": 75.5,
+    "min_hour": 3,
+    "max": 80.9,
+    "max_hour": 11
+  },
+  "season_mape": {
+    "winter": 2.0555648975285434,
+    "summer": 3.0940220238144063
+  }
+}

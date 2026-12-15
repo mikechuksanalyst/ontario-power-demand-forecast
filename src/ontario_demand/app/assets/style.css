@@ -103,7 +103,7 @@ a:hover { text-decoration: underline; }
 }
 
 .footer { margin-top: 40px; color: var(--ink-2); font-size: 13px; }
-.footer a { margin-right: 12px; }
+.footer div:last-child a { margin-right: 12px; }
 
 @media (max-width: 640px) {
   .page { padding: 18px 14px 36px; }

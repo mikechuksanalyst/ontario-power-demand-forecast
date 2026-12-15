@@ -60,7 +60,7 @@ def main() -> dict:
     n["temperature"] = {
         "lowest_band_start": float(bands.idxmin()),
         "slope_hot_gwh_per_c": round((bands.loc[24] - bands.loc[16]) / 8, 1),
-        "slope_cold_gwh_per_c": round((bands.loc[10] - bands.loc[-10]) / 20, 1),
+        "slope_cold_gwh_per_c": round((bands.loc[-10] - bands.loc[10]) / 20, 1),
         "days": int(len(daily)),
     }
 

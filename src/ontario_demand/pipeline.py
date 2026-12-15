@@ -587,7 +587,7 @@ def publish_insights() -> dict:
         for col, label in labels.items():
             if scored[col].notna().any():
                 s = metrics.summary(scored["actual"], scored[col])
-                models.append({"model": col, "label": label, **{k: round(v, 3) for k, v in s.items()}})
+                models.append({"model": col, "label": label, **{k: round(v, 6) for k, v in s.items()}})
         models.sort(key=lambda m: m["mape"])
         frame = scored.rename(columns={main: "forecast"})
         bt_out = {
@@ -596,7 +596,7 @@ def publish_insights() -> dict:
             "models": models,
             "peaks": metrics.peak_metrics(frame),
             "intervals": metrics.interval_metrics(scored["actual"], scored["lower"], scored["upper"]),
-            "by_month": {str(k): round(v, 3) for k, v in scored.groupby(scored.index.month).apply(
+            "by_month": {str(k): round(v, 6) for k, v in scored.groupby(scored.index.month).apply(
                 lambda g: metrics.mape(g["actual"], g[main])).items()},
             "note": ("Each fold trains only on data published before the fold begins. "
                      + ("Forecast-weather rows use Open-Meteo forecasts made about one day ahead."
@@ -609,7 +609,7 @@ def publish_insights() -> dict:
             col = "lgbm" if ob["lgbm"].notna().any() else "lgbm_obs_weather"
             ob = ob.dropna(subset=["actual", col])
             bt_out["by_horizon"] = [
-                {"horizon": int(h), "mape": round(metrics.mape(g["actual"], g[col]), 3)}
+                {"horizon": int(h), "mape": round(metrics.mape(g["actual"], g[col]), 6)}
                 for h, g in ob.groupby("horizon")]
         alerts = evaluate_alerts(demand, bt, main, horizon=1)
         if len(alerts):

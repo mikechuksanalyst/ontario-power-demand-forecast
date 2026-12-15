@@ -153,7 +153,9 @@ def scorecard_tab() -> html.Div:
     if h2h.get("hours"):
         m, i = h2h["model"], h2h["ieso"]
         children.append(html.Div([
-            kpi("Model MAPE", f"{m['mape']:.2f}%", f"Day-ahead, {h2h['first_day']} to {h2h['last_day']}"),
+            kpi("Model MAPE", f"{m['mape']:.2f}%",
+                f"Day-ahead, {pd.Timestamp(h2h['first_day']):%d %b %Y} to "
+                f"{pd.Timestamp(h2h['last_day']):%d %b %Y}"),
             kpi("IESO MAPE", f"{i['mape']:.2f}%", "Same hours, IESO forecast issued before 09:00 EST"),
             kpi("Days the model was closer", f"{h2h['days_model_closer']} of {h2h['days_compared']}",
                 "Judged on each day's mean absolute percentage error"),

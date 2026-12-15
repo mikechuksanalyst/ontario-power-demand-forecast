@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 22:43:01",
+  "updated_at": "2026-12-14 23:56:45",
   "data_through": "2026-12-14 00:00:00",
   "annual": [
     {
@@ -7528,7 +7528,7 @@
     },
     {
       "feature": "doy_sin",
-      "label": "Time of year (cyclic)",
+      "label": "Time of year (sine term)",
       "share": 2.95
     },
     {
@@ -7563,7 +7563,7 @@
     },
     {
       "feature": "doy_cos",
-      "label": "Time of year (cyclic)",
+      "label": "Time of year (cosine term)",
       "share": 1.81
     },
     {
@@ -7572,117 +7572,163 @@
       "share": 1.63
     }
   ],
-  "weather_gain_share": 37.6,
+  "weather_gain_share": 40.7,
   "model": {
     "trained_at": "2026-12-14 22:42:41",
     "trained_until": "2026-12-14 00:00:00",
     "training_rows_day_ahead": 147841
   },
   "backtest": {
-    "period": "01 May 2023 to 13 Dec 2026",
-    "main_model": "lgbm_obs_weather",
+    "period": "22 Jan 2024 to 13 Dec 2026",
+    "main_model": "lgbm",
     "models": [
       {
         "model": "lgbm_obs_weather",
         "label": "LightGBM, observed weather (upper bound)",
-        "mape": 2.212,
-        "mae": 363.114,
-        "rmse": 492.524,
-        "bias": 51.943
+        "mape": 2.198891,
+        "mae": 363.484368,
+        "rmse": 489.596997,
+        "bias": 70.259646
+      },
+      {
+        "model": "lgbm",
+        "label": "LightGBM, forecast weather",
+        "mape": 2.445494,
+        "mae": 404.996342,
+        "rmse": 547.530143,
+        "bias": 114.916495
       },
       {
         "model": "ridge_obs_weather",
         "label": "Ridge regression, observed weather",
-        "mape": 3.846,
-        "mae": 627.825,
-        "rmse": 805.476,
-        "bias": -342.309
+        "mape": 3.899337,
+        "mae": 642.350769,
+        "rmse": 823.165491,
+        "bias": -390.159959
+      },
+      {
+        "model": "ridge",
+        "label": "Ridge regression, forecast weather",
+        "mape": 3.906989,
+        "mae": 640.441359,
+        "rmse": 826.059558,
+        "bias": -307.684842
       },
       {
         "model": "naive_previous_day",
         "label": "Same hour on the last known day",
-        "mape": 6.886,
-        "mae": 1120.755,
-        "rmse": 1481.087,
-        "bias": -3.412
+        "mape": 6.791959,
+        "mae": 1115.349369,
+        "rmse": 1464.980628,
+        "bias": 3.00071
       },
       {
         "model": "naive_same_weekday",
         "label": "Same hour last week",
-        "mape": 7.015,
-        "mae": 1164.777,
-        "rmse": 1622.707,
-        "bias": -13.428
+        "mape": 7.070433,
+        "mae": 1181.722082,
+        "rmse": 1635.144377,
+        "bias": 9.648265
       }
     ],
     "peaks": {
-      "days": 1322,
-      "peak_mape": 2.072312926507819,
-      "peak_mae": 387.1533523520115,
-      "peak_hour_exact": 61.72465960665659,
-      "peak_hour_within_1h": 87.14069591527988
+      "days": 1055,
+      "peak_mape": 2.1697419686414166,
+      "peak_mae": 409.207830430095,
+      "peak_hour_exact": 58.95734597156398,
+      "peak_hour_within_1h": 85.97156398104265
     },
     "intervals": {
-      "coverage": 79.2065802389737,
-      "mean_width": 1129.9385944659991
+      "coverage": 78.62585448687247,
+      "mean_width": 1219.952555225591
     },
     "by_month": {
-      "1": 1.724,
-      "2": 1.942,
-      "3": 2.516,
-      "4": 2.076,
-      "5": 1.976,
-      "6": 2.485,
-      "7": 2.97,
-      "8": 2.822,
-      "9": 2.364,
-      "10": 1.849,
-      "11": 1.731,
-      "12": 1.865
+      "1": 1.833474,
+      "2": 2.248462,
+      "3": 2.733126,
+      "4": 2.311722,
+      "5": 2.154733,
+      "6": 2.71681,
+      "7": 3.430718,
+      "8": 3.12237,
+      "9": 2.538955,
+      "10": 2.085163,
+      "11": 1.876497,
+      "12": 2.049415
     },
-    "note": "Each fold trains only on data published before the fold begins. Weather inputs are observed values, so these errors understate what a live forecast would see."
+    "note": "Each fold trains only on data published before the fold begins. Forecast-weather rows use Open-Meteo forecasts made about one day ahead.",
+    "by_horizon": [
+      {
+        "horizon": 1,
+        "mape": 2.491846
+      },
+      {
+        "horizon": 2,
+        "mape": 2.62721
+      },
+      {
+        "horizon": 3,
+        "mape": 2.806842
+      },
+      {
+        "horizon": 4,
+        "mape": 3.034196
+      },
+      {
+        "horizon": 5,
+        "mape": 3.410231
+      },
+      {
+        "horizon": 6,
+        "mape": 3.796991
+      },
+      {
+        "horizon": 7,
+        "mape": 4.157805
+      }
+    ]
   },
   "peak_alerts": [
     {
       "base_period": "01 May 2023 to 30 Apr 2024",
       "complete": true,
-      "days_scored": 305,
-      "top5_days_in_sample": 1,
+      "days_scored": 38,
+      "top5_days_in_sample": 0,
       "top5_days_alerted": 0,
-      "alert_days": 6
+      "alert_days": 0
     },
     {
       "base_period": "01 May 2024 to 30 Apr 2025",
       "complete": true,
       "days_scored": 365,
-      "top5_days_in_sample": 1,
-      "top5_days_alerted": 1,
-      "alert_days": 28
+      "top5_days_in_sample": 5,
+      "top5_days_alerted": 5,
+      "alert_days": 48
     },
     {
       "base_period": "01 May 2025 to 30 Apr 2026",
       "complete": true,
       "days_scored": 364,
-      "top5_days_in_sample": 3,
-      "top5_days_alerted": 3,
-      "alert_days": 26
+      "top5_days_in_sample": 5,
+      "top5_days_alerted": 5,
+      "alert_days": 66
     },
     {
       "base_period": "01 May 2026 to 30 Apr 2027",
       "complete": false,
       "days_scored": 227,
-      "top5_days_in_sample": 1,
-      "top5_days_alerted": 1,
-      "alert_days": 26
+      "top5_days_in_sample": 5,
+      "top5_days_alerted": 5,
+      "alert_days": 45
     }
   ],
-  "peak_alert_note": "An alert fires when the estimated chance of beating the fifth-highest hour so far reaches 15%. Base periods only count from the start of the backtest, so the first one is partial.",
+  "peak_alert_note": "An alert fires when the estimated chance of beating the fifth-highest daily peak so far reaches 15%. Days without 60 days of earlier peak errors get no score, so the first base period is partial.",
   "findings": {
     "annual_text": "Ontario used 142.2 TWh in 2010. Annual demand fell to 132.1 TWh in 2017 and then climbed back to 145.6 TWh in 2025. The highest hour since 2010 came on 14 July 2026 at 25,646 MW.",
     "temperature_text": "Demand follows temperature in a V shape. Daily energy bottoms out at around 11 \u00b0C and rises in both directions as homes and businesses heat or cool. The coldest day of the last four years, 24 January 2026, averaged -22.5 \u00b0C across the six cities and used 471 GWh.",
     "temperature_note": "Each point is one day from the last four years.",
     "profile_years": "2023 to 2025",
-    "profile_text": "Winter days carry two peaks, one in the morning and a higher one at the hour starting 18:00 EST. Summer demand builds through the afternoon to a single peak at the hour starting 17:00 EST as air conditioning load accumulates.",
-    "importance_text": "Weather inputs account for 38% of the model's total gain. The rest comes from recent demand patterns and the calendar. The top input is hourly shape over the last 7 days."
+    "profile_text": "Winter days carry two peaks, one in the morning and a higher one at the hour starting 18:00 EST. Summer demand builds through the afternoon to a single peak at the hour starting 17:00 EST as cooling load builds.",
+    "importance_text": "Weather inputs account for 41% of the model's total gain. The rest comes from recent demand patterns and the calendar. The top input is hourly shape over the last 7 days."
   }
 }
