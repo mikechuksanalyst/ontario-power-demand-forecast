@@ -320,7 +320,7 @@ def serve_layout() -> html.Div:
                     selected_className="tab-selected"),
             dcc.Tab(label="Method", children=_safe(method_tab), className="tab",
                     selected_className="tab-selected"),
-        ], className="tabs"),
+        ], className="tabs", mobile_breakpoint=0),
         html.Footer([
             html.Div([
                 "Demand data from the ",

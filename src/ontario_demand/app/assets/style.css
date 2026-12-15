@@ -111,3 +111,7 @@ a:hover { text-decoration: underline; }
   .stamp { text-align: left; }
   .kpi-value { font-size: 22px; }
 }
+
+@media (max-width: 640px) {
+  .tab { padding: 10px 6px !important; font-size: 13px; }
+}
