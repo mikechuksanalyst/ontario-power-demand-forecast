@@ -3,11 +3,13 @@
 Large Class A customers in Ontario pay the Global Adjustment according to their share of the
 five highest hours of Ontario demand in a base period that runs from 1 May to 30 April. From
 the base period that began on 1 May 2022, IESO sets those hours from Ontario Demand values,
-the same series this project forecasts. A customer that knows a day may set one of those hours
-can cut load on that day and lower its costs for the following year.
+the same series this project forecasts. Only one hour per day can count, so the five peaks are
+the daily peak hours of the five highest days. IESO's live ICI tracker ranks hours the same way.
+A customer that knows a day may become one of those days can cut load and lower its costs for
+the following year.
 
-This module tracks the top hours in the current base period and turns each day's forecast peak
-into a probability that the day beats the current fifth-highest hour. The probability comes
+This module tracks the top days in the current base period and turns each day's forecast peak
+into a probability that the day beats the current fifth-highest daily peak. The probability comes
 from past peak errors: how often the actual daily peak landed above or below the forecast.
 """
 
@@ -29,9 +31,17 @@ def base_period_label(start: pd.Timestamp) -> str:
     return f"{start:%d %b %Y} to {start + pd.DateOffset(years=1) - pd.Timedelta(days=1):%d %b %Y}"
 
 
+def daily_peaks(demand: pd.Series) -> pd.Series:
+    """The highest hour of each day, indexed by the timestamp of that hour."""
+    demand = demand.dropna()
+    idx = demand.groupby(demand.index.normalize()).idxmax()
+    return demand.loc[idx.to_numpy()]
+
+
 def top_hours(demand: pd.Series, start: pd.Timestamp, end: pd.Timestamp, n: int = 10) -> pd.DataFrame:
-    window = demand[(demand.index >= start) & (demand.index < end)].dropna()
-    top = window.sort_values(ascending=False).head(n)
+    """The `n` highest daily peak hours in a window, at most one hour per day."""
+    window = demand[(demand.index >= start) & (demand.index < end)]
+    top = daily_peaks(window).sort_values(ascending=False).head(n)
     out = top.rename("ontario_demand").to_frame()
     out["rank"] = range(1, len(out) + 1)
     out.index.name = "timestamp"
@@ -73,7 +83,7 @@ def evaluate_alerts(
 ) -> pd.DataFrame:
     """Replay peak alerts day by day through each complete base period in the backtest.
 
-    For each day the threshold is the fifth-highest hour of the base period up to the issue
+    For each day the threshold is the fifth-highest daily peak of the base period up to the issue
     cutoff, and the error sample uses only backtest days before that day. The result has one
     row per day with the probability, whether an alert fired, and whether the day turned out
     to hold one of the base period's final top five hours.
@@ -89,7 +99,7 @@ def evaluate_alerts(
         if start.year < FIRST_ONTARIO_DEMAND_BASE_PERIOD:
             continue
         cutoff = day - pd.Timedelta(days=horizon)  # last known hour starts at 00:00 on issue day
-        known = demand[(demand.index >= start) & (demand.index <= cutoff)]
+        known = daily_peaks(demand[(demand.index >= start) & (demand.index <= cutoff)])
         threshold = known.nlargest(5).min() if len(known) >= 5 else np.nan
         past = peaks_by_day.index[(peaks_by_day.index < day - pd.Timedelta(days=horizon))
                                   & (peaks_by_day.index >= day - pd.Timedelta(days=ratio_window_days))]

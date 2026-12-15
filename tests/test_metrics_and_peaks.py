@@ -46,9 +46,11 @@ def test_exceed_probability_and_labels():
     assert risk_label(float("nan")) == "unknown"
 
 
-def test_top_hours_ranks_within_window():
-    idx = pd.date_range("2026-05-01", periods=48, freq="h")
-    demand = pd.Series(np.arange(48, dtype=float), index=idx)
-    top = top_hours(demand, idx[0], idx[0] + pd.Timedelta(hours=24), n=3)
-    assert top["ontario_demand"].tolist() == [23.0, 22.0, 21.0]
+def test_top_hours_take_one_hour_per_day():
+    idx = pd.date_range("2026-05-01", periods=24 * 4, freq="h")
+    demand = pd.Series(np.arange(24 * 4, dtype=float), index=idx)
+    top = top_hours(demand, idx[0], idx[0] + pd.Timedelta(days=3), n=3)
+    # the last hour of each of the three days, never two hours from the same day
+    assert top["ontario_demand"].tolist() == [71.0, 47.0, 23.0]
+    assert top["timestamp"].dt.normalize().nunique() == 3
     assert top["rank"].tolist() == [1, 2, 3]

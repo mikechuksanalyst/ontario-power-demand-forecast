@@ -33,6 +33,7 @@ from ontario_demand.models import LightGBMForecaster
 from ontario_demand.peaks import (
     base_period_label,
     base_period_start,
+    daily_peaks,
     exceed_probability,
     risk_label,
     top_hours,
@@ -225,7 +226,7 @@ def make_forecast() -> dict:
     hourly["issued_at"] = now_est().round("s")
 
     period_start = base_period_start(issue_day + pd.Timedelta(days=1))
-    known = demand[(demand.index >= period_start) & (demand.index <= last_known)]
+    known = daily_peaks(demand[(demand.index >= period_start) & (demand.index <= last_known)])
     threshold = float(known.nlargest(5).min()) if len(known) >= 5 else float("nan")
 
     days = []
@@ -613,9 +614,9 @@ def publish_insights() -> dict:
         alerts = evaluate_alerts(demand, bt, main, horizon=1)
         if len(alerts):
             alerts_out = alert_summary(alerts, demand).to_dict("records")
-            alert_note = ("An alert fires when the estimated chance of beating the fifth-highest hour "
-                          "so far reaches 15%. Base periods only count from the start of the backtest, "
-                          "so the first one is partial.")
+            alert_note = ("An alert fires when the estimated chance of beating the fifth-highest daily "
+                          "peak so far reaches 15%. Days without 60 days of earlier peak errors get no "
+                          "score, so the first base period is partial.")
 
     findings = {
         "annual_text": (

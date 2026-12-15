@@ -91,8 +91,8 @@ def forecast_tab() -> html.Div:
     prob_text = "Under 1%" if prob is not None and prob < 0.01 else (
         f"{prob:.0%}" if prob is not None else "")
     risk_note = (
-        f"{prob_text} chance of beating {fc['top5_threshold_mw']:,} MW, the fifth-highest hour "
-        f"of the current base period"
+        f"{prob_text} chance of beating {fc['top5_threshold_mw']:,} MW, the fifth-highest daily "
+        f"peak of the current base period"
         if prob is not None and fc.get("top5_threshold_mw") else "Risk estimate not available"
     )
 
@@ -134,8 +134,8 @@ def forecast_tab() -> html.Div:
         figure_block(2, "Seven-day outlook of daily peak demand with 80% bands",
                      charts.outlook_chart(fc["days"])),
         table_block(1, "Seven-day outlook", outlook_table,
-                    "Peak risk compares each day's forecast peak with the fifth-highest hour so "
-                    "far in the Industrial Conservation Initiative base period."),
+                    "Peak risk compares each day's forecast peak with the fifth-highest daily peak "
+                    "so far in the Industrial Conservation Initiative base period."),
         html.P([
             "The same numbers are available as JSON at ",
             html.A("/api/forecast", href="/api/forecast"), " and as CSV at ",
@@ -182,28 +182,34 @@ def scorecard_tab() -> html.Div:
 def peak_tab() -> html.Div:
     pw = ds.peak_watch()
     ins = ds.insights()
-    top = pd.DataFrame(pw["top10"])
-    top["Time"] = pd.to_datetime(top["timestamp"]).dt.strftime("%a %d %b %Y, %H:00 EST")
-    top = top.rename(columns={"rank": "Rank", "mw": "Ontario demand (MW)"})
-    top["Ontario demand (MW)"] = top["Ontario demand (MW)"].map("{:,}".format)
-    prev = pd.DataFrame(pw["previous_top5"])
-    prev["Time"] = pd.to_datetime(prev["timestamp"]).dt.strftime("%a %d %b %Y, %H:00 EST")
-    prev = prev.rename(columns={"rank": "Rank", "mw": "Ontario demand (MW)"})
-    prev["Ontario demand (MW)"] = prev["Ontario demand (MW)"].map("{:,}".format)
+    def peaks_table(rows: list[dict]) -> pd.DataFrame:
+        frame = pd.DataFrame(rows)
+        ts = pd.to_datetime(frame["timestamp"])
+        # IESO's own tracker labels hours by hour ending, so the table does too
+        return pd.DataFrame({
+            "Rank": frame["rank"],
+            "Date": ts.dt.strftime("%a %d %b %Y"),
+            "Hour ending (EST)": ts.dt.hour + 1,
+            "Ontario demand (MW)": frame["mw"].map("{:,}".format),
+        })
+
+    top = peaks_table(pw["top10"])
+    prev = peaks_table(pw["previous_top5"])
 
     children = [
         html.P(
             "Class A customers in the Industrial Conservation Initiative (ICI) pay the Global "
             "Adjustment according to their share of the five highest hours of Ontario demand in a "
-            "base period that runs from 1 May to 30 April. A business that cuts load on those days "
-            "lowers its electricity costs for the following year. The tables track those hours "
-            "from IESO's published hourly demand.", className="lead"),
-        table_block(3, f"Ten highest hours so far, base period {pw['base_period']}",
-                    top[["Rank", "Time", "Ontario demand (MW)"]],
+            "base period that runs from 1 May to 30 April. Only one hour per day can count, so the "
+            "five peaks fall on five separate days. A business that cuts load on those days lowers "
+            "its electricity costs for the following year. The tables track the daily peaks from "
+            "IESO's published hourly demand.", className="lead"),
+        table_block(3, f"Ten highest daily peaks so far, base period {pw['base_period']}",
+                    top,
                     f"Data through {pd.Timestamp(pw['data_through']):%d %B %Y}. IESO confirms the "
                     "official ICI hours after each base period closes."),
-        table_block(4, f"Five highest hours, base period {pw['previous_period']}",
-                    prev[["Rank", "Time", "Ontario demand (MW)"]]),
+        table_block(4, f"Five highest daily peaks, base period {pw['previous_period']}",
+                    prev),
     ]
     alerts = ins.get("peak_alerts")
     if alerts:
