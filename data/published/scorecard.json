@@ -1,0 +1,44 @@
+{
+  "updated_at": "2026-12-18 13:40:32",
+  "hours_scored": 25434,
+  "last_90_days": {
+    "mape": 2.0580212983423087,
+    "mae": 321.1649385492252,
+    "rmse": 417.15542348294304,
+    "bias": 72.28729912874644
+  },
+  "head_to_head": {
+    "hours": 1129,
+    "first_day": "2026-10-31",
+    "last_day": "2026-12-18",
+    "model": {
+      "mape": 1.9200759641695098,
+      "mae": 310.4768108544713,
+      "rmse": 403.4237011181677,
+      "bias": 3.966047913338786
+    },
+    "ieso": {
+      "mape": 1.6910346282106006,
+      "mae": 277.1417183348096,
+      "rmse": 356.26718782834575,
+      "bias": -28.156775907883084
+    },
+    "model_peaks": {
+      "days": 47,
+      "peak_mape": 1.3213314189854524,
+      "peak_mae": 241.43993153694367,
+      "peak_hour_exact": 100.0,
+      "peak_hour_within_1h": 100.0
+    },
+    "ieso_peaks": {
+      "days": 47,
+      "peak_mape": 1.304492301326216,
+      "peak_mae": 242.36170212765958,
+      "peak_hour_exact": 100.0,
+      "peak_hour_within_1h": 100.0
+    },
+    "days_model_closer": 22,
+    "days_compared": 48
+  },
+  "live_days": 4
+}
