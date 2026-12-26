@@ -1,0 +1,1545 @@
+{
+  "issued_at": "2026-12-26 13:39:55",
+  "issue_day": "2026-12-26",
+  "data_through": "2026-12-26 00:00:00",
+  "interval_level": 0.8,
+  "base_period": "01 May 2026 to 30 Apr 2027",
+  "top5_threshold_mw": 23833,
+  "days": [
+    {
+      "date": "2026-12-27",
+      "horizon": 1,
+      "peak_mw": 17220,
+      "peak_lower_mw": 16416,
+      "peak_upper_mw": 17671,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 369.1,
+      "temp_mean_c": -0.2,
+      "temp_max_c": 2.3,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    },
+    {
+      "date": "2026-12-28",
+      "horizon": 2,
+      "peak_mw": 17275,
+      "peak_lower_mw": 16536,
+      "peak_upper_mw": 17815,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 366.9,
+      "temp_mean_c": 0.5,
+      "temp_max_c": 2.9,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    },
+    {
+      "date": "2026-12-29",
+      "horizon": 3,
+      "peak_mw": 18158,
+      "peak_lower_mw": 17259,
+      "peak_upper_mw": 18776,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 386.5,
+      "temp_mean_c": -0.2,
+      "temp_max_c": 1.8,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    },
+    {
+      "date": "2026-12-30",
+      "horizon": 4,
+      "peak_mw": 18013,
+      "peak_lower_mw": 17046,
+      "peak_upper_mw": 18644,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 385.6,
+      "temp_mean_c": -1.0,
+      "temp_max_c": 1.8,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    },
+    {
+      "date": "2026-12-31",
+      "horizon": 5,
+      "peak_mw": 17510,
+      "peak_lower_mw": 16496,
+      "peak_upper_mw": 18226,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 379.1,
+      "temp_mean_c": -0.7,
+      "temp_max_c": 2.0,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    },
+    {
+      "date": "2027-01-01",
+      "horizon": 6,
+      "peak_mw": 17358,
+      "peak_lower_mw": 16374,
+      "peak_upper_mw": 18262,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 369.3,
+      "temp_mean_c": -1.8,
+      "temp_max_c": -0.1,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    },
+    {
+      "date": "2027-01-02",
+      "horizon": 7,
+      "peak_mw": 18025,
+      "peak_lower_mw": 16883,
+      "peak_upper_mw": 19092,
+      "peak_hour_start_est": 17,
+      "energy_gwh": 382.4,
+      "temp_mean_c": -2.9,
+      "temp_max_c": -1.0,
+      "peak_probability": 0.0,
+      "peak_risk": "low"
+    }
+  ],
+  "today": [
+    {
+      "timestamp": "2026-12-26 00:00:00",
+      "forecast": 14457
+    },
+    {
+      "timestamp": "2026-12-26 01:00:00",
+      "forecast": 14032
+    },
+    {
+      "timestamp": "2026-12-26 02:00:00",
+      "forecast": 13673
+    },
+    {
+      "timestamp": "2026-12-26 03:00:00",
+      "forecast": 13515
+    },
+    {
+      "timestamp": "2026-12-26 04:00:00",
+      "forecast": 13418
+    },
+    {
+      "timestamp": "2026-12-26 05:00:00",
+      "forecast": 13464
+    },
+    {
+      "timestamp": "2026-12-26 06:00:00",
+      "forecast": 13800
+    },
+    {
+      "timestamp": "2026-12-26 07:00:00",
+      "forecast": 14339
+    },
+    {
+      "timestamp": "2026-12-26 08:00:00",
+      "forecast": 14776
+    },
+    {
+      "timestamp": "2026-12-26 09:00:00",
+      "forecast": 15358
+    },
+    {
+      "timestamp": "2026-12-26 10:00:00",
+      "forecast": 15588
+    },
+    {
+      "timestamp": "2026-12-26 11:00:00",
+      "forecast": 15518
+    },
+    {
+      "timestamp": "2026-12-26 12:00:00",
+      "forecast": 15380
+    },
+    {
+      "timestamp": "2026-12-26 13:00:00",
+      "forecast": 15824
+    },
+    {
+      "timestamp": "2026-12-26 14:00:00",
+      "forecast": 15814
+    },
+    {
+      "timestamp": "2026-12-26 15:00:00",
+      "forecast": 15916
+    },
+    {
+      "timestamp": "2026-12-26 16:00:00",
+      "forecast": 16478
+    },
+    {
+      "timestamp": "2026-12-26 17:00:00",
+      "forecast": 16799
+    },
+    {
+      "timestamp": "2026-12-26 18:00:00",
+      "forecast": 16541
+    },
+    {
+      "timestamp": "2026-12-26 19:00:00",
+      "forecast": 16211
+    },
+    {
+      "timestamp": "2026-12-26 20:00:00",
+      "forecast": 15976
+    },
+    {
+      "timestamp": "2026-12-26 21:00:00",
+      "forecast": 15568
+    },
+    {
+      "timestamp": "2026-12-26 22:00:00",
+      "forecast": 15237
+    },
+    {
+      "timestamp": "2026-12-26 23:00:00",
+      "forecast": 14528
+    }
+  ],
+  "hourly": [
+    {
+      "timestamp": "2026-12-27 00:00:00",
+      "horizon": 1,
+      "forecast": 14398,
+      "lower": 13903,
+      "upper": 14838,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2026-12-27 01:00:00",
+      "horizon": 1,
+      "forecast": 14009,
+      "lower": 13466,
+      "upper": 14428,
+      "temp_mean": -1.1
+    },
+    {
+      "timestamp": "2026-12-27 02:00:00",
+      "horizon": 1,
+      "forecast": 13710,
+      "lower": 13154,
+      "upper": 14149,
+      "temp_mean": -1.3
+    },
+    {
+      "timestamp": "2026-12-27 03:00:00",
+      "horizon": 1,
+      "forecast": 13633,
+      "lower": 13084,
+      "upper": 14027,
+      "temp_mean": -1.4
+    },
+    {
+      "timestamp": "2026-12-27 04:00:00",
+      "horizon": 1,
+      "forecast": 13618,
+      "lower": 13092,
+      "upper": 14049,
+      "temp_mean": -1.6
+    },
+    {
+      "timestamp": "2026-12-27 05:00:00",
+      "horizon": 1,
+      "forecast": 13649,
+      "lower": 13055,
+      "upper": 14004,
+      "temp_mean": -1.8
+    },
+    {
+      "timestamp": "2026-12-27 06:00:00",
+      "horizon": 1,
+      "forecast": 13935,
+      "lower": 13449,
+      "upper": 14304,
+      "temp_mean": -1.9
+    },
+    {
+      "timestamp": "2026-12-27 07:00:00",
+      "horizon": 1,
+      "forecast": 14508,
+      "lower": 13936,
+      "upper": 14817,
+      "temp_mean": -2.0
+    },
+    {
+      "timestamp": "2026-12-27 08:00:00",
+      "horizon": 1,
+      "forecast": 14878,
+      "lower": 14287,
+      "upper": 15212,
+      "temp_mean": -1.8
+    },
+    {
+      "timestamp": "2026-12-27 09:00:00",
+      "horizon": 1,
+      "forecast": 15508,
+      "lower": 14783,
+      "upper": 15946,
+      "temp_mean": -0.9
+    },
+    {
+      "timestamp": "2026-12-27 10:00:00",
+      "horizon": 1,
+      "forecast": 15971,
+      "lower": 15045,
+      "upper": 16478,
+      "temp_mean": 0.5
+    },
+    {
+      "timestamp": "2026-12-27 11:00:00",
+      "horizon": 1,
+      "forecast": 16207,
+      "lower": 15187,
+      "upper": 16735,
+      "temp_mean": 1.4
+    },
+    {
+      "timestamp": "2026-12-27 12:00:00",
+      "horizon": 1,
+      "forecast": 16357,
+      "lower": 15315,
+      "upper": 16840,
+      "temp_mean": 1.9
+    },
+    {
+      "timestamp": "2026-12-27 13:00:00",
+      "horizon": 1,
+      "forecast": 16262,
+      "lower": 15245,
+      "upper": 16797,
+      "temp_mean": 2.2
+    },
+    {
+      "timestamp": "2026-12-27 14:00:00",
+      "horizon": 1,
+      "forecast": 16370,
+      "lower": 15359,
+      "upper": 17026,
+      "temp_mean": 2.3
+    },
+    {
+      "timestamp": "2026-12-27 15:00:00",
+      "horizon": 1,
+      "forecast": 16527,
+      "lower": 15600,
+      "upper": 17069,
+      "temp_mean": 2.1
+    },
+    {
+      "timestamp": "2026-12-27 16:00:00",
+      "horizon": 1,
+      "forecast": 16938,
+      "lower": 16053,
+      "upper": 17444,
+      "temp_mean": 1.4
+    },
+    {
+      "timestamp": "2026-12-27 17:00:00",
+      "horizon": 1,
+      "forecast": 17220,
+      "lower": 16416,
+      "upper": 17671,
+      "temp_mean": 0.4
+    },
+    {
+      "timestamp": "2026-12-27 18:00:00",
+      "horizon": 1,
+      "forecast": 16730,
+      "lower": 16011,
+      "upper": 17172,
+      "temp_mean": -0.2
+    },
+    {
+      "timestamp": "2026-12-27 19:00:00",
+      "horizon": 1,
+      "forecast": 16457,
+      "lower": 15728,
+      "upper": 16869,
+      "temp_mean": -0.4
+    },
+    {
+      "timestamp": "2026-12-27 20:00:00",
+      "horizon": 1,
+      "forecast": 16146,
+      "lower": 15480,
+      "upper": 16508,
+      "temp_mean": -0.4
+    },
+    {
+      "timestamp": "2026-12-27 21:00:00",
+      "horizon": 1,
+      "forecast": 15778,
+      "lower": 15152,
+      "upper": 16194,
+      "temp_mean": -0.5
+    },
+    {
+      "timestamp": "2026-12-27 22:00:00",
+      "horizon": 1,
+      "forecast": 15508,
+      "lower": 14834,
+      "upper": 15941,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2026-12-27 23:00:00",
+      "horizon": 1,
+      "forecast": 14791,
+      "lower": 14119,
+      "upper": 15228,
+      "temp_mean": -0.8
+    },
+    {
+      "timestamp": "2026-12-28 00:00:00",
+      "horizon": 2,
+      "forecast": 14035,
+      "lower": 13618,
+      "upper": 14622,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2026-12-28 01:00:00",
+      "horizon": 2,
+      "forecast": 13665,
+      "lower": 13201,
+      "upper": 14257,
+      "temp_mean": -0.8
+    },
+    {
+      "timestamp": "2026-12-28 02:00:00",
+      "horizon": 2,
+      "forecast": 13400,
+      "lower": 12987,
+      "upper": 13992,
+      "temp_mean": -0.9
+    },
+    {
+      "timestamp": "2026-12-28 03:00:00",
+      "horizon": 2,
+      "forecast": 13288,
+      "lower": 12866,
+      "upper": 13899,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2026-12-28 04:00:00",
+      "horizon": 2,
+      "forecast": 13386,
+      "lower": 12973,
+      "upper": 13945,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2026-12-28 05:00:00",
+      "horizon": 2,
+      "forecast": 13380,
+      "lower": 12864,
+      "upper": 13893,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2026-12-28 06:00:00",
+      "horizon": 2,
+      "forecast": 14102,
+      "lower": 13571,
+      "upper": 14604,
+      "temp_mean": -0.8
+    },
+    {
+      "timestamp": "2026-12-28 07:00:00",
+      "horizon": 2,
+      "forecast": 14379,
+      "lower": 13797,
+      "upper": 14832,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2026-12-28 08:00:00",
+      "horizon": 2,
+      "forecast": 15034,
+      "lower": 14427,
+      "upper": 15513,
+      "temp_mean": -0.5
+    },
+    {
+      "timestamp": "2026-12-28 09:00:00",
+      "horizon": 2,
+      "forecast": 15471,
+      "lower": 14719,
+      "upper": 16038,
+      "temp_mean": 0.1
+    },
+    {
+      "timestamp": "2026-12-28 10:00:00",
+      "horizon": 2,
+      "forecast": 15807,
+      "lower": 14947,
+      "upper": 16410,
+      "temp_mean": 1.0
+    },
+    {
+      "timestamp": "2026-12-28 11:00:00",
+      "horizon": 2,
+      "forecast": 16089,
+      "lower": 15143,
+      "upper": 16681,
+      "temp_mean": 1.9
+    },
+    {
+      "timestamp": "2026-12-28 12:00:00",
+      "horizon": 2,
+      "forecast": 16072,
+      "lower": 15111,
+      "upper": 16685,
+      "temp_mean": 2.5
+    },
+    {
+      "timestamp": "2026-12-28 13:00:00",
+      "horizon": 2,
+      "forecast": 16203,
+      "lower": 15249,
+      "upper": 16820,
+      "temp_mean": 2.8
+    },
+    {
+      "timestamp": "2026-12-28 14:00:00",
+      "horizon": 2,
+      "forecast": 16044,
+      "lower": 15113,
+      "upper": 16672,
+      "temp_mean": 2.9
+    },
+    {
+      "timestamp": "2026-12-28 15:00:00",
+      "horizon": 2,
+      "forecast": 16318,
+      "lower": 15426,
+      "upper": 16954,
+      "temp_mean": 2.7
+    },
+    {
+      "timestamp": "2026-12-28 16:00:00",
+      "horizon": 2,
+      "forecast": 16959,
+      "lower": 16082,
+      "upper": 17558,
+      "temp_mean": 2.1
+    },
+    {
+      "timestamp": "2026-12-28 17:00:00",
+      "horizon": 2,
+      "forecast": 17275,
+      "lower": 16536,
+      "upper": 17815,
+      "temp_mean": 1.3
+    },
+    {
+      "timestamp": "2026-12-28 18:00:00",
+      "horizon": 2,
+      "forecast": 16881,
+      "lower": 16126,
+      "upper": 17410,
+      "temp_mean": 0.8
+    },
+    {
+      "timestamp": "2026-12-28 19:00:00",
+      "horizon": 2,
+      "forecast": 16628,
+      "lower": 15966,
+      "upper": 17099,
+      "temp_mean": 0.6
+    },
+    {
+      "timestamp": "2026-12-28 20:00:00",
+      "horizon": 2,
+      "forecast": 16399,
+      "lower": 15696,
+      "upper": 16789,
+      "temp_mean": 0.3
+    },
+    {
+      "timestamp": "2026-12-28 21:00:00",
+      "horizon": 2,
+      "forecast": 15828,
+      "lower": 15174,
+      "upper": 16312,
+      "temp_mean": 0.0
+    },
+    {
+      "timestamp": "2026-12-28 22:00:00",
+      "horizon": 2,
+      "forecast": 15406,
+      "lower": 14839,
+      "upper": 15917,
+      "temp_mean": -0.2
+    },
+    {
+      "timestamp": "2026-12-28 23:00:00",
+      "horizon": 2,
+      "forecast": 14802,
+      "lower": 14326,
+      "upper": 15342,
+      "temp_mean": -0.4
+    },
+    {
+      "timestamp": "2026-12-29 00:00:00",
+      "horizon": 3,
+      "forecast": 14728,
+      "lower": 14220,
+      "upper": 15371,
+      "temp_mean": -0.5
+    },
+    {
+      "timestamp": "2026-12-29 01:00:00",
+      "horizon": 3,
+      "forecast": 14202,
+      "lower": 13721,
+      "upper": 14830,
+      "temp_mean": -0.5
+    },
+    {
+      "timestamp": "2026-12-29 02:00:00",
+      "horizon": 3,
+      "forecast": 13925,
+      "lower": 13497,
+      "upper": 14498,
+      "temp_mean": -0.6
+    },
+    {
+      "timestamp": "2026-12-29 03:00:00",
+      "horizon": 3,
+      "forecast": 13783,
+      "lower": 13294,
+      "upper": 14398,
+      "temp_mean": -0.6
+    },
+    {
+      "timestamp": "2026-12-29 04:00:00",
+      "horizon": 3,
+      "forecast": 13847,
+      "lower": 13386,
+      "upper": 14445,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2026-12-29 05:00:00",
+      "horizon": 3,
+      "forecast": 14129,
+      "lower": 13576,
+      "upper": 14667,
+      "temp_mean": -0.8
+    },
+    {
+      "timestamp": "2026-12-29 06:00:00",
+      "horizon": 3,
+      "forecast": 15251,
+      "lower": 14678,
+      "upper": 15766,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2026-12-29 07:00:00",
+      "horizon": 3,
+      "forecast": 16112,
+      "lower": 15486,
+      "upper": 16641,
+      "temp_mean": -1.2
+    },
+    {
+      "timestamp": "2026-12-29 08:00:00",
+      "horizon": 3,
+      "forecast": 16588,
+      "lower": 15916,
+      "upper": 17161,
+      "temp_mean": -1.2
+    },
+    {
+      "timestamp": "2026-12-29 09:00:00",
+      "horizon": 3,
+      "forecast": 16682,
+      "lower": 15825,
+      "upper": 17319,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2026-12-29 10:00:00",
+      "horizon": 3,
+      "forecast": 16771,
+      "lower": 15819,
+      "upper": 17415,
+      "temp_mean": 0.1
+    },
+    {
+      "timestamp": "2026-12-29 11:00:00",
+      "horizon": 3,
+      "forecast": 16806,
+      "lower": 15788,
+      "upper": 17539,
+      "temp_mean": 0.9
+    },
+    {
+      "timestamp": "2026-12-29 12:00:00",
+      "horizon": 3,
+      "forecast": 16832,
+      "lower": 15779,
+      "upper": 17553,
+      "temp_mean": 1.4
+    },
+    {
+      "timestamp": "2026-12-29 13:00:00",
+      "horizon": 3,
+      "forecast": 16777,
+      "lower": 15686,
+      "upper": 17500,
+      "temp_mean": 1.7
+    },
+    {
+      "timestamp": "2026-12-29 14:00:00",
+      "horizon": 3,
+      "forecast": 16938,
+      "lower": 15917,
+      "upper": 17585,
+      "temp_mean": 1.8
+    },
+    {
+      "timestamp": "2026-12-29 15:00:00",
+      "horizon": 3,
+      "forecast": 17053,
+      "lower": 15988,
+      "upper": 17700,
+      "temp_mean": 1.5
+    },
+    {
+      "timestamp": "2026-12-29 16:00:00",
+      "horizon": 3,
+      "forecast": 17812,
+      "lower": 16827,
+      "upper": 18432,
+      "temp_mean": 0.8
+    },
+    {
+      "timestamp": "2026-12-29 17:00:00",
+      "horizon": 3,
+      "forecast": 18158,
+      "lower": 17259,
+      "upper": 18776,
+      "temp_mean": 0.1
+    },
+    {
+      "timestamp": "2026-12-29 18:00:00",
+      "horizon": 3,
+      "forecast": 17675,
+      "lower": 16811,
+      "upper": 18234,
+      "temp_mean": -0.4
+    },
+    {
+      "timestamp": "2026-12-29 19:00:00",
+      "horizon": 3,
+      "forecast": 17331,
+      "lower": 16628,
+      "upper": 17875,
+      "temp_mean": -0.9
+    },
+    {
+      "timestamp": "2026-12-29 20:00:00",
+      "horizon": 3,
+      "forecast": 17176,
+      "lower": 16418,
+      "upper": 17611,
+      "temp_mean": -1.1
+    },
+    {
+      "timestamp": "2026-12-29 21:00:00",
+      "horizon": 3,
+      "forecast": 16624,
+      "lower": 15901,
+      "upper": 17108,
+      "temp_mean": -1.2
+    },
+    {
+      "timestamp": "2026-12-29 22:00:00",
+      "horizon": 3,
+      "forecast": 15945,
+      "lower": 15237,
+      "upper": 16457,
+      "temp_mean": -1.3
+    },
+    {
+      "timestamp": "2026-12-29 23:00:00",
+      "horizon": 3,
+      "forecast": 15342,
+      "lower": 14743,
+      "upper": 15887,
+      "temp_mean": -1.4
+    },
+    {
+      "timestamp": "2026-12-30 00:00:00",
+      "horizon": 4,
+      "forecast": 14941,
+      "lower": 14406,
+      "upper": 15629,
+      "temp_mean": -1.5
+    },
+    {
+      "timestamp": "2026-12-30 01:00:00",
+      "horizon": 4,
+      "forecast": 14507,
+      "lower": 13998,
+      "upper": 15220,
+      "temp_mean": -1.5
+    },
+    {
+      "timestamp": "2026-12-30 02:00:00",
+      "horizon": 4,
+      "forecast": 14304,
+      "lower": 13763,
+      "upper": 14974,
+      "temp_mean": -1.6
+    },
+    {
+      "timestamp": "2026-12-30 03:00:00",
+      "horizon": 4,
+      "forecast": 14193,
+      "lower": 13651,
+      "upper": 14841,
+      "temp_mean": -1.8
+    },
+    {
+      "timestamp": "2026-12-30 04:00:00",
+      "horizon": 4,
+      "forecast": 14230,
+      "lower": 13710,
+      "upper": 14882,
+      "temp_mean": -2.1
+    },
+    {
+      "timestamp": "2026-12-30 05:00:00",
+      "horizon": 4,
+      "forecast": 14452,
+      "lower": 13793,
+      "upper": 15083,
+      "temp_mean": -2.3
+    },
+    {
+      "timestamp": "2026-12-30 06:00:00",
+      "horizon": 4,
+      "forecast": 15225,
+      "lower": 14579,
+      "upper": 15790,
+      "temp_mean": -2.5
+    },
+    {
+      "timestamp": "2026-12-30 07:00:00",
+      "horizon": 4,
+      "forecast": 16096,
+      "lower": 15418,
+      "upper": 16681,
+      "temp_mean": -2.6
+    },
+    {
+      "timestamp": "2026-12-30 08:00:00",
+      "horizon": 4,
+      "forecast": 16607,
+      "lower": 15874,
+      "upper": 17219,
+      "temp_mean": -2.6
+    },
+    {
+      "timestamp": "2026-12-30 09:00:00",
+      "horizon": 4,
+      "forecast": 16560,
+      "lower": 15643,
+      "upper": 17244,
+      "temp_mean": -2.0
+    },
+    {
+      "timestamp": "2026-12-30 10:00:00",
+      "horizon": 4,
+      "forecast": 16494,
+      "lower": 15425,
+      "upper": 17246,
+      "temp_mean": -0.9
+    },
+    {
+      "timestamp": "2026-12-30 11:00:00",
+      "horizon": 4,
+      "forecast": 16508,
+      "lower": 15430,
+      "upper": 17259,
+      "temp_mean": 0.2
+    },
+    {
+      "timestamp": "2026-12-30 12:00:00",
+      "horizon": 4,
+      "forecast": 16528,
+      "lower": 15400,
+      "upper": 17346,
+      "temp_mean": 1.0
+    },
+    {
+      "timestamp": "2026-12-30 13:00:00",
+      "horizon": 4,
+      "forecast": 16423,
+      "lower": 15281,
+      "upper": 17229,
+      "temp_mean": 1.6
+    },
+    {
+      "timestamp": "2026-12-30 14:00:00",
+      "horizon": 4,
+      "forecast": 16558,
+      "lower": 15451,
+      "upper": 17313,
+      "temp_mean": 1.8
+    },
+    {
+      "timestamp": "2026-12-30 15:00:00",
+      "horizon": 4,
+      "forecast": 16913,
+      "lower": 15795,
+      "upper": 17615,
+      "temp_mean": 1.5
+    },
+    {
+      "timestamp": "2026-12-30 16:00:00",
+      "horizon": 4,
+      "forecast": 17687,
+      "lower": 16601,
+      "upper": 18405,
+      "temp_mean": 0.4
+    },
+    {
+      "timestamp": "2026-12-30 17:00:00",
+      "horizon": 4,
+      "forecast": 18013,
+      "lower": 17046,
+      "upper": 18644,
+      "temp_mean": -0.5
+    },
+    {
+      "timestamp": "2026-12-30 18:00:00",
+      "horizon": 4,
+      "forecast": 17515,
+      "lower": 16689,
+      "upper": 18167,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2026-12-30 19:00:00",
+      "horizon": 4,
+      "forecast": 17239,
+      "lower": 16454,
+      "upper": 17791,
+      "temp_mean": -0.8
+    },
+    {
+      "timestamp": "2026-12-30 20:00:00",
+      "horizon": 4,
+      "forecast": 17145,
+      "lower": 16311,
+      "upper": 17591,
+      "temp_mean": -1.2
+    },
+    {
+      "timestamp": "2026-12-30 21:00:00",
+      "horizon": 4,
+      "forecast": 16491,
+      "lower": 15774,
+      "upper": 17036,
+      "temp_mean": -1.6
+    },
+    {
+      "timestamp": "2026-12-30 22:00:00",
+      "horizon": 4,
+      "forecast": 15787,
+      "lower": 15095,
+      "upper": 16358,
+      "temp_mean": -1.8
+    },
+    {
+      "timestamp": "2026-12-30 23:00:00",
+      "horizon": 4,
+      "forecast": 15179,
+      "lower": 14580,
+      "upper": 15768,
+      "temp_mean": -2.0
+    },
+    {
+      "timestamp": "2026-12-31 00:00:00",
+      "horizon": 5,
+      "forecast": 14760,
+      "lower": 14188,
+      "upper": 15525,
+      "temp_mean": -2.1
+    },
+    {
+      "timestamp": "2026-12-31 01:00:00",
+      "horizon": 5,
+      "forecast": 14343,
+      "lower": 13733,
+      "upper": 15094,
+      "temp_mean": -2.1
+    },
+    {
+      "timestamp": "2026-12-31 02:00:00",
+      "horizon": 5,
+      "forecast": 14135,
+      "lower": 13549,
+      "upper": 14882,
+      "temp_mean": -2.2
+    },
+    {
+      "timestamp": "2026-12-31 03:00:00",
+      "horizon": 5,
+      "forecast": 13996,
+      "lower": 13411,
+      "upper": 14736,
+      "temp_mean": -2.3
+    },
+    {
+      "timestamp": "2026-12-31 04:00:00",
+      "horizon": 5,
+      "forecast": 13968,
+      "lower": 13370,
+      "upper": 14723,
+      "temp_mean": -2.4
+    },
+    {
+      "timestamp": "2026-12-31 05:00:00",
+      "horizon": 5,
+      "forecast": 14203,
+      "lower": 13548,
+      "upper": 14821,
+      "temp_mean": -2.6
+    },
+    {
+      "timestamp": "2026-12-31 06:00:00",
+      "horizon": 5,
+      "forecast": 15026,
+      "lower": 14377,
+      "upper": 15658,
+      "temp_mean": -2.7
+    },
+    {
+      "timestamp": "2026-12-31 07:00:00",
+      "horizon": 5,
+      "forecast": 15493,
+      "lower": 14823,
+      "upper": 16147,
+      "temp_mean": -2.5
+    },
+    {
+      "timestamp": "2026-12-31 08:00:00",
+      "horizon": 5,
+      "forecast": 16032,
+      "lower": 15216,
+      "upper": 16705,
+      "temp_mean": -2.0
+    },
+    {
+      "timestamp": "2026-12-31 09:00:00",
+      "horizon": 5,
+      "forecast": 16268,
+      "lower": 15248,
+      "upper": 17082,
+      "temp_mean": -1.3
+    },
+    {
+      "timestamp": "2026-12-31 10:00:00",
+      "horizon": 5,
+      "forecast": 16459,
+      "lower": 15305,
+      "upper": 17352,
+      "temp_mean": -0.4
+    },
+    {
+      "timestamp": "2026-12-31 11:00:00",
+      "horizon": 5,
+      "forecast": 16423,
+      "lower": 15237,
+      "upper": 17314,
+      "temp_mean": 0.6
+    },
+    {
+      "timestamp": "2026-12-31 12:00:00",
+      "horizon": 5,
+      "forecast": 16328,
+      "lower": 15141,
+      "upper": 17344,
+      "temp_mean": 1.4
+    },
+    {
+      "timestamp": "2026-12-31 13:00:00",
+      "horizon": 5,
+      "forecast": 16366,
+      "lower": 15196,
+      "upper": 17317,
+      "temp_mean": 1.9
+    },
+    {
+      "timestamp": "2026-12-31 14:00:00",
+      "horizon": 5,
+      "forecast": 16575,
+      "lower": 15419,
+      "upper": 17492,
+      "temp_mean": 2.0
+    },
+    {
+      "timestamp": "2026-12-31 15:00:00",
+      "horizon": 5,
+      "forecast": 16791,
+      "lower": 15612,
+      "upper": 17593,
+      "temp_mean": 1.8
+    },
+    {
+      "timestamp": "2026-12-31 16:00:00",
+      "horizon": 5,
+      "forecast": 17248,
+      "lower": 16141,
+      "upper": 17987,
+      "temp_mean": 1.4
+    },
+    {
+      "timestamp": "2026-12-31 17:00:00",
+      "horizon": 5,
+      "forecast": 17510,
+      "lower": 16496,
+      "upper": 18226,
+      "temp_mean": 0.8
+    },
+    {
+      "timestamp": "2026-12-31 18:00:00",
+      "horizon": 5,
+      "forecast": 17154,
+      "lower": 16239,
+      "upper": 17869,
+      "temp_mean": 0.2
+    },
+    {
+      "timestamp": "2026-12-31 19:00:00",
+      "horizon": 5,
+      "forecast": 16875,
+      "lower": 16025,
+      "upper": 17471,
+      "temp_mean": -0.3
+    },
+    {
+      "timestamp": "2026-12-31 20:00:00",
+      "horizon": 5,
+      "forecast": 16765,
+      "lower": 15907,
+      "upper": 17265,
+      "temp_mean": -0.6
+    },
+    {
+      "timestamp": "2026-12-31 21:00:00",
+      "horizon": 5,
+      "forecast": 16120,
+      "lower": 15359,
+      "upper": 16782,
+      "temp_mean": -0.8
+    },
+    {
+      "timestamp": "2026-12-31 22:00:00",
+      "horizon": 5,
+      "forecast": 15336,
+      "lower": 14608,
+      "upper": 16018,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2026-12-31 23:00:00",
+      "horizon": 5,
+      "forecast": 14930,
+      "lower": 14247,
+      "upper": 15638,
+      "temp_mean": -1.3
+    },
+    {
+      "timestamp": "2027-01-01 00:00:00",
+      "horizon": 6,
+      "forecast": 14582,
+      "lower": 13979,
+      "upper": 15404,
+      "temp_mean": -1.6
+    },
+    {
+      "timestamp": "2027-01-01 01:00:00",
+      "horizon": 6,
+      "forecast": 14201,
+      "lower": 13577,
+      "upper": 15022,
+      "temp_mean": -1.9
+    },
+    {
+      "timestamp": "2027-01-01 02:00:00",
+      "horizon": 6,
+      "forecast": 13960,
+      "lower": 13386,
+      "upper": 14787,
+      "temp_mean": -2.1
+    },
+    {
+      "timestamp": "2027-01-01 03:00:00",
+      "horizon": 6,
+      "forecast": 13781,
+      "lower": 13206,
+      "upper": 14554,
+      "temp_mean": -2.4
+    },
+    {
+      "timestamp": "2027-01-01 04:00:00",
+      "horizon": 6,
+      "forecast": 13797,
+      "lower": 13205,
+      "upper": 14497,
+      "temp_mean": -2.5
+    },
+    {
+      "timestamp": "2027-01-01 05:00:00",
+      "horizon": 6,
+      "forecast": 13873,
+      "lower": 13149,
+      "upper": 14476,
+      "temp_mean": -2.6
+    },
+    {
+      "timestamp": "2027-01-01 06:00:00",
+      "horizon": 6,
+      "forecast": 14255,
+      "lower": 13571,
+      "upper": 14925,
+      "temp_mean": -2.6
+    },
+    {
+      "timestamp": "2027-01-01 07:00:00",
+      "horizon": 6,
+      "forecast": 14425,
+      "lower": 13708,
+      "upper": 15057,
+      "temp_mean": -2.5
+    },
+    {
+      "timestamp": "2027-01-01 08:00:00",
+      "horizon": 6,
+      "forecast": 14833,
+      "lower": 14005,
+      "upper": 15615,
+      "temp_mean": -2.1
+    },
+    {
+      "timestamp": "2027-01-01 09:00:00",
+      "horizon": 6,
+      "forecast": 15284,
+      "lower": 14265,
+      "upper": 16235,
+      "temp_mean": -1.7
+    },
+    {
+      "timestamp": "2027-01-01 10:00:00",
+      "horizon": 6,
+      "forecast": 15639,
+      "lower": 14520,
+      "upper": 16645,
+      "temp_mean": -1.2
+    },
+    {
+      "timestamp": "2027-01-01 11:00:00",
+      "horizon": 6,
+      "forecast": 15903,
+      "lower": 14675,
+      "upper": 16988,
+      "temp_mean": -0.7
+    },
+    {
+      "timestamp": "2027-01-01 12:00:00",
+      "horizon": 6,
+      "forecast": 15946,
+      "lower": 14635,
+      "upper": 17067,
+      "temp_mean": -0.3
+    },
+    {
+      "timestamp": "2027-01-01 13:00:00",
+      "horizon": 6,
+      "forecast": 15842,
+      "lower": 14554,
+      "upper": 16919,
+      "temp_mean": -0.1
+    },
+    {
+      "timestamp": "2027-01-01 14:00:00",
+      "horizon": 6,
+      "forecast": 15939,
+      "lower": 14714,
+      "upper": 16942,
+      "temp_mean": -0.2
+    },
+    {
+      "timestamp": "2027-01-01 15:00:00",
+      "horizon": 6,
+      "forecast": 16352,
+      "lower": 15103,
+      "upper": 17332,
+      "temp_mean": -0.4
+    },
+    {
+      "timestamp": "2027-01-01 16:00:00",
+      "horizon": 6,
+      "forecast": 17095,
+      "lower": 15913,
+      "upper": 18052,
+      "temp_mean": -0.9
+    },
+    {
+      "timestamp": "2027-01-01 17:00:00",
+      "horizon": 6,
+      "forecast": 17358,
+      "lower": 16374,
+      "upper": 18262,
+      "temp_mean": -1.4
+    },
+    {
+      "timestamp": "2027-01-01 18:00:00",
+      "horizon": 6,
+      "forecast": 16967,
+      "lower": 16080,
+      "upper": 17751,
+      "temp_mean": -2.0
+    },
+    {
+      "timestamp": "2027-01-01 19:00:00",
+      "horizon": 6,
+      "forecast": 16593,
+      "lower": 15664,
+      "upper": 17204,
+      "temp_mean": -2.4
+    },
+    {
+      "timestamp": "2027-01-01 20:00:00",
+      "horizon": 6,
+      "forecast": 16415,
+      "lower": 15451,
+      "upper": 16976,
+      "temp_mean": -2.7
+    },
+    {
+      "timestamp": "2027-01-01 21:00:00",
+      "horizon": 6,
+      "forecast": 15892,
+      "lower": 15077,
+      "upper": 16557,
+      "temp_mean": -2.9
+    },
+    {
+      "timestamp": "2027-01-01 22:00:00",
+      "horizon": 6,
+      "forecast": 15383,
+      "lower": 14568,
+      "upper": 16124,
+      "temp_mean": -3.1
+    },
+    {
+      "timestamp": "2027-01-01 23:00:00",
+      "horizon": 6,
+      "forecast": 14958,
+      "lower": 14171,
+      "upper": 15709,
+      "temp_mean": -3.3
+    },
+    {
+      "timestamp": "2027-01-02 00:00:00",
+      "horizon": 7,
+      "forecast": 14918,
+      "lower": 14256,
+      "upper": 15856,
+      "temp_mean": -3.5
+    },
+    {
+      "timestamp": "2027-01-02 01:00:00",
+      "horizon": 7,
+      "forecast": 14470,
+      "lower": 13761,
+      "upper": 15342,
+      "temp_mean": -3.5
+    },
+    {
+      "timestamp": "2027-01-02 02:00:00",
+      "horizon": 7,
+      "forecast": 14273,
+      "lower": 13577,
+      "upper": 15169,
+      "temp_mean": -3.6
+    },
+    {
+      "timestamp": "2027-01-02 03:00:00",
+      "horizon": 7,
+      "forecast": 14136,
+      "lower": 13417,
+      "upper": 15058,
+      "temp_mean": -3.7
+    },
+    {
+      "timestamp": "2027-01-02 04:00:00",
+      "horizon": 7,
+      "forecast": 14157,
+      "lower": 13416,
+      "upper": 15076,
+      "temp_mean": -3.8
+    },
+    {
+      "timestamp": "2027-01-02 05:00:00",
+      "horizon": 7,
+      "forecast": 14242,
+      "lower": 13519,
+      "upper": 15094,
+      "temp_mean": -4.1
+    },
+    {
+      "timestamp": "2027-01-02 06:00:00",
+      "horizon": 7,
+      "forecast": 14828,
+      "lower": 14110,
+      "upper": 15599,
+      "temp_mean": -4.2
+    },
+    {
+      "timestamp": "2027-01-02 07:00:00",
+      "horizon": 7,
+      "forecast": 15556,
+      "lower": 14794,
+      "upper": 16309,
+      "temp_mean": -4.1
+    },
+    {
+      "timestamp": "2027-01-02 08:00:00",
+      "horizon": 7,
+      "forecast": 16018,
+      "lower": 15082,
+      "upper": 16822,
+      "temp_mean": -3.8
+    },
+    {
+      "timestamp": "2027-01-02 09:00:00",
+      "horizon": 7,
+      "forecast": 16332,
+      "lower": 15131,
+      "upper": 17388,
+      "temp_mean": -3.3
+    },
+    {
+      "timestamp": "2027-01-02 10:00:00",
+      "horizon": 7,
+      "forecast": 16396,
+      "lower": 15204,
+      "upper": 17503,
+      "temp_mean": -2.7
+    },
+    {
+      "timestamp": "2027-01-02 11:00:00",
+      "horizon": 7,
+      "forecast": 16386,
+      "lower": 14978,
+      "upper": 17632,
+      "temp_mean": -2.0
+    },
+    {
+      "timestamp": "2027-01-02 12:00:00",
+      "horizon": 7,
+      "forecast": 16141,
+      "lower": 14829,
+      "upper": 17243,
+      "temp_mean": -1.4
+    },
+    {
+      "timestamp": "2027-01-02 13:00:00",
+      "horizon": 7,
+      "forecast": 16187,
+      "lower": 14866,
+      "upper": 17367,
+      "temp_mean": -1.1
+    },
+    {
+      "timestamp": "2027-01-02 14:00:00",
+      "horizon": 7,
+      "forecast": 16426,
+      "lower": 15070,
+      "upper": 17593,
+      "temp_mean": -1.0
+    },
+    {
+      "timestamp": "2027-01-02 15:00:00",
+      "horizon": 7,
+      "forecast": 16844,
+      "lower": 15458,
+      "upper": 18089,
+      "temp_mean": -1.2
+    },
+    {
+      "timestamp": "2027-01-02 16:00:00",
+      "horizon": 7,
+      "forecast": 17472,
+      "lower": 16270,
+      "upper": 18638,
+      "temp_mean": -1.5
+    },
+    {
+      "timestamp": "2027-01-02 17:00:00",
+      "horizon": 7,
+      "forecast": 18025,
+      "lower": 16883,
+      "upper": 19092,
+      "temp_mean": -2.1
+    },
+    {
+      "timestamp": "2027-01-02 18:00:00",
+      "horizon": 7,
+      "forecast": 17531,
+      "lower": 16512,
+      "upper": 18586,
+      "temp_mean": -2.6
+    },
+    {
+      "timestamp": "2027-01-02 19:00:00",
+      "horizon": 7,
+      "forecast": 17327,
+      "lower": 16265,
+      "upper": 18121,
+      "temp_mean": -3.0
+    },
+    {
+      "timestamp": "2027-01-02 20:00:00",
+      "horizon": 7,
+      "forecast": 17022,
+      "lower": 15896,
+      "upper": 17755,
+      "temp_mean": -3.1
+    },
+    {
+      "timestamp": "2027-01-02 21:00:00",
+      "horizon": 7,
+      "forecast": 16545,
+      "lower": 15503,
+      "upper": 17367,
+      "temp_mean": -3.1
+    },
+    {
+      "timestamp": "2027-01-02 22:00:00",
+      "horizon": 7,
+      "forecast": 16020,
+      "lower": 15033,
+      "upper": 16763,
+      "temp_mean": -3.1
+    },
+    {
+      "timestamp": "2027-01-02 23:00:00",
+      "horizon": 7,
+      "forecast": 15170,
+      "lower": 14296,
+      "upper": 15951,
+      "temp_mean": -3.3
+    }
+  ]
+}
